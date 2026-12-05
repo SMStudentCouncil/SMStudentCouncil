@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติและวิสัยทัศน์ - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #141FA0;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-muted: #6b7280;
+            --bg-page: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --line-color: #e5e7eb;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ================= 1. แถบเมนูด้านบน ================= */
+        .navbar {
+            background-color: #ffffff;
+            padding: 16px 48px;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links > li,
+        .nav-links .dropdown {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links > li > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.5;
+            text-decoration: none;
+            color: #475569;
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-shadow: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links > li > a:hover,
+        .nav-links > li > a.active {
+            color: #141FA0;
+            font-weight: 700;
+        }
+
+        .nav-links .caret {
+            font-size: 0.78rem;
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        /* ================= 2. แบนเนอร์ด้านบน ================= */
+        .page-hero {
+            position: relative;
+            margin-top: 68px;
+            width: 100%;
+            min-height: 400px;
+            background: linear-gradient(180deg, rgba(8, 12, 32, 0.52) 0%, rgba(8, 12, 32, 0.72) 100%),
+                        url('images/background4.png') center 35%/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .hero-center-group {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 56px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+        }
+
+        .hero-crest {
+            flex-shrink: 0;
+            width: 136px;
+            height: 136px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+        }
+
+        .hero-divider {
+            width: 1px;
+            height: 110px;
+            background-color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .hero-title-area {
+            text-align: left;
+        }
+
+        .hero-title-area h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 10px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title-area p {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* ================= 3. แถบนำทางหมวดหมู่ ================= */
+        .category-bar {
+            position: sticky;
+            top: 67px;
+            z-index: 800;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .category-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 32px;
+        }
+
+        .category-tabs a {
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 15px 0;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .category-tabs a:hover,
+        .category-tabs a.is-active {
+            color: var(--brand-blue);
+            font-weight: 600;
+            border-bottom-color: var(--brand-blue);
+        }
+
+        .academic-year {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ================= 4. โครงสร้างเนื้อหาหลัก ================= */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 32px 120px;
+        }
+
+        .content-section-block {
+            padding-top: 76px;
+            scroll-margin-top: 110px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line-color);
+            margin-bottom: 40px;
+        }
+
+        .section-head h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 4px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-head p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .section-tag {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+        }
+
+        /* ================= 5. ส่วนที่ 1: ภาพรวมและข้อมูลพื้นฐาน ================= */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .overview-text p {
+            font-size: 1.06rem;
+            line-height: 1.9;
+            color: var(--text-body);
+            margin: 0 0 24px;
+            word-break: keep-all;
+        }
+
+        .fact-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 28px;
+            border-top: 1px solid var(--line-color);
+        }
+
+        .fact-table tr {
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .fact-table th {
+            text-align: left;
+            padding: 16px 12px 16px 0;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            width: 34%;
+            vertical-align: top;
+        }
+
+        .fact-table td {
+            padding: 16px 0;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .archive-photo-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .archive-photo-box img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .archive-caption {
+            padding: 14px 18px;
+            background-color: #ffffff;
+            border-top: 1px solid var(--line-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .archive-caption strong {
+            color: var(--brand-blue);
+            font-weight: 700;
+        }
+
+        /* ================= 6. ส่วนที่ 2: วิสัยทัศน์ (Swiss Editorial Layout) ================= */
+        .vision-editorial {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .vision-label {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+            line-height: 1.6;
+        }
+
+        .vision-statement {
+            font-size: 1.32rem;
+            font-weight: 600;
+            line-height: 1.9;
+            color: var(--text-dark);
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        /* ================= 7. ส่วนที่ 3: สังกัดและการบริหารจัดการ ================= */
+        .gov-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .director-card {
+            background-color: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .director-photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background-color: var(--bg-subtle);
+            overflow: hidden;
+        }
+
+        .director-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .director-info {
+            padding: 16px 18px;
+            border-top: 1px solid var(--line-color);
+        }
+
+        .director-info .d-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+            margin-bottom: 4px;
+        }
+
+        .director-info .d-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .director-info .d-term {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .gov-paragraphs p {
+            font-size: 1.05rem;
+            line-height: 1.95;
+            color: var(--text-body);
+            margin: 0 0 22px;
+            word-break: keep-all;
+        }
+
+        .gov-paragraphs p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ================= 8. ส่วนที่ 4: ลำดับประวัติความเป็นมา ================= */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 56px;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .timeline-row:first-child {
+            padding-top: 4px;
+        }
+
+        .timeline-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .t-meta .t-period {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 6px;
+        }
+
+        .t-meta h3 {
+            font-size: 1.16rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .t-detail p {
+            font-size: 1.05rem;
+            line-height: 1.95;
+            color: var(--text-body);
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        /* รองรับหน้าจอแท็บเล็ตและมือถือ */
+        @media (max-width: 960px) {
+            .overview-grid,
+            .vision-editorial,
+            .gov-layout,
+            .timeline-row {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .director-card {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            .page-hero {
+                min-height: 320px;
+            }
+            .hero-center-group {
+                flex-direction: column;
+                text-align: center;
+                padding: 44px 20px;
+                gap: 20px;
+            }
+            .hero-crest {
+                width: 104px;
+                height: 104px;
+            }
+            .hero-divider {
+                display: none;
+            }
+            .hero-title-area {
+                text-align: center;
+            }
+            .hero-title-area h1 {
+                font-size: 2rem;
+            }
+            .category-inner {
+                padding: 0 20px;
+            }
+            .content-wrapper {
+                padding: 12px 20px 80px;
+            }
+            .vision-statement {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูนำทาง -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
+            <span>STREEMANDAPITAK STUDENT COUNCIL</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="complain.html">ร้องเรียน</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="active" style="cursor: default;">เกี่ยวกับเรา <span class="caret">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="history.html">ประวัติและวิสัยทัศน์</a></li>
+                    <li><a href="members.html">ทำเนียบคณะกรรมการ</a></li>
+                    <li><a href="policies.html">นโยบายสภานักเรียน</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- แบนเนอร์ภาพ background4 -->
+    <header class="page-hero">
+        <div class="hero-center-group">
+            <div class="hero-crest">
+                <img src="images/logoschool.png" alt="ตราโรงเรียนสตรีมารดาพิทักษ์">
+            </div>
+
+            <div class="hero-divider"></div>
+
+            <div class="hero-title-area">
+                <h1>ประวัติและวิสัยทัศน์โรงเรียน</h1>
+                <p>รากฐานทางการศึกษาในเครือคณะรักกางเขน แห่ง จันทบุรี ตั้งแต่ปีพุทธศักราช 2443 จนถึงปัจจุบัน</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- แถบนำทางหมวดหมู่ -->
+    <div class="category-bar">
+        <div class="category-inner">
+            <div class="category-tabs">
+                <a href="#overview" class="cat-link is-active">ข้อมูลพื้นฐาน</a>
+                <a href="#vision" class="cat-link">วิสัยทัศน์</a>
+                <a href="#governance" class="cat-link">สังกัดและการบริหาร</a>
+                <a href="#chronicle" class="cat-link">ลำดับประวัติความเป็นมา</a>
+            </div>
+            <span class="academic-year">ก่อตั้ง พ.ศ. 2443</span>
+        </div>
+    </div>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="content-wrapper">
+
+        <!-- ส่วนที่ 1: ข้อมูลพื้นฐาน -->
+        <section class="content-section-block" id="overview">
+            <div class="section-head">
+                <div>
+                    <h2>ข้อมูลพื้นฐานของโรงเรียน</h2>
+                    <p>อัตลักษณ์และข้อมูลทั่วไปของโรงเรียนสตรีมารดาพิทักษ์ จังหวัดจันทบุรี</p>
+                </div>
+                <span class="section-tag">โรงเรียนเอกชนในระบบ</span>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>
+                        โรงเรียนสตรีมารดาพิทักษ์ เป็นสถาบันการศึกษาในเครือคณะรักกางเขน แห่ง จันทบุรี ที่มุ่งเน้นการพัฒนานักเรียนทั้งด้านวิชาการ คุณธรรม จริยธรรม และทักษะการอยู่ร่วมกันในสังคมมาอย่างยาวนานกว่าหนึ่งศตวรรษ
+                    </p>
+
+                    <table class="fact-table">
+                        <tr>
+                            <th>ชื่อสถานศึกษา</th>
+                            <td>โรงเรียนสตรีมารดาพิทักษ์</td>
+                        </tr>
+                        <tr>
+                            <th>ที่ตั้ง</th>
+                            <td>เลขที่ 108 หมู่ 5 ตำบลจันทนิมิต อำเภอเมืองจันทบุรี จังหวัดจันทบุรี 22000</td>
+                        </tr>
+                        <tr>
+                            <th>ระดับชั้นที่เปิดสอน</th>
+                            <td>ชั้นอนุบาลปีที่ 1 – ชั้นมัธยมศึกษาปีที่ 6</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="archive-photo-box">
+                    <img src="images/oldschool.png" alt="อาคารประวัติศาสตร์โรงเรียนสตรีมารดาพิทักษ์">
+                    <div class="archive-caption">
+                        <span>ภาพบันทึกประวัติศาสตร์โรงเรียน</span>
+                        <strong>พ.ศ. 2443</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: วิสัยทัศน์ -->
+        <section class="content-section-block" id="vision">
+            <div class="section-head">
+                <div>
+                    <h2>วิสัยทัศน์โรงเรียน</h2>
+                    <p>เป้าหมายและทิศทางการพัฒนาผู้เรียนของโรงเรียนสตรีมารดาพิทักษ์</p>
+                </div>
+                <span class="section-tag">อัตลักษณ์การศึกษาคาทอลิก</span>
+            </div>
+
+            <div class="vision-editorial">
+                <div class="vision-label">
+                    วิสัยทัศน์สถานศึกษา<br>
+                    โรงเรียนสตรีมารดาพิทักษ์
+                </div>
+                <p class="vision-statement">
+                    “โรงเรียนสตรีมารดาพิทักษ์ เป็นชุมชนแห่งการเรียนรู้และนวัตกรรม ผู้เรียนมีคุณธรรมจริยธรรมตามอัตลักษณ์การศึกษาคาทอลิก มีทักษะแห่งศตวรรษที่ 21 และการบูรณาการข้ามศาสตร์ น้อมนำหลักปรัชญาของเศรษฐกิจพอเพียงมาใช้ในการดำเนินชีวิต เป็นพลเมืองดี มีจิตสำนึกต่อสังคมและสิ่งแวดล้อม”
+                </p>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: สังกัดและการบริหาร -->
+        <section class="content-section-block" id="governance">
+            <div class="section-head">
+                <div>
+                    <h2>สังกัดและโครงสร้างการบริหารจัดการ</h2>
+                    <p>ระบบการกำกับดูแลและผู้บริหารสถานศึกษา</p>
+                </div>
+                <span class="section-tag">คณะรักกางเขน แห่ง จันทบุรี</span>
+            </div>
+
+            <div class="gov-layout">
+                <div class="director-card">
+                    <div class="director-photo">
+                        <img src="images/sisterlumyong.png" alt="ซิสเตอร์ ดร.ลำยงค์ อุ้นวุ้น">
+                    </div>
+                    <div class="director-info">
+                        <div class="d-label">ผู้อำนวยการโรงเรียนคนปัจจุบัน</div>
+                        <div class="d-name">ซิสเตอร์ ดร.ลำยงค์ อุ้นวุ้น</div>
+                        <div class="d-term">ดำรงตำแหน่ง พ.ศ. 2553 – ปัจจุบัน</div>
+                    </div>
+                </div>
+
+                <div class="gov-paragraphs">
+                    <p>
+                        โรงเรียนสตรีมารดาพิทักษ์ เป็นโรงเรียนในสภาการศึกษาคาทอลิกแห่งประเทศไทย ในเครือคณะรักกางเขน แห่ง จันทบุรี สังกัดสำนักบริหารงานคณะกรรมการส่งเสริมการศึกษาเอกชน กระทรวงศึกษาธิการ สำนักงานเขตพื้นที่การศึกษาจันทบุรี เขต 1 เป็นโรงเรียนสหศึกษา เปิดทำการสอนตั้งแต่ชั้นอนุบาลปีที่ 1 ถึงชั้นมัธยมศึกษาปีที่ 6 ตามหลักสูตรกระทรวงศึกษาธิการ
+                    </p>
+                    <p>
+                        โรงเรียนสตรีมารดาพิทักษ์มีการบริหารจัดการศึกษาโดยมุขนายกมิสซังโรมันคาทอลิก สังฆมณฑลกรุงเทพฯ เป็นผู้รับใบอนุญาต ดำเนินการบริหารจัดการศึกษาโดยนักบวชคณะรักกางเขน แห่ง จันทบุรี เป็นผู้ลงนามแทนผู้รับใบอนุญาต เป็นผู้จัดการและผู้อำนวยการ ซึ่งหมุนเวียนสับเปลี่ยนไปตามวาระและความเหมาะสม
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 4: ลำดับประวัติความเป็นมา -->
+        <section class="content-section-block" id="chronicle">
+            <div class="section-head">
+                <div>
+                    <h2>ลำดับประวัติความเป็นมา</h2>
+                    <p>วิวัฒนาการและการเติบโตของสถานศึกษาตั้งแต่ยุคแรกเริ่มจนถึงปัจจุบัน</p>
+                </div>
+                <span class="section-tag">พ.ศ. 2443 – 2493</span>
+            </div>
+
+            <div class="timeline-list">
+                <article class="timeline-row">
+                    <div class="t-meta">
+                        <div class="t-period">พ.ศ. 2443 – 2480</div>
+                        <h3>จุดเริ่มต้นและโรงเรียนมารียาลัย</h3>
+                    </div>
+                    <div class="t-detail">
+                        <p>
+                            โรงเรียนสตรีมารดาพิทักษ์ มีวิวัฒนาการมาจากโรงเรียนของวัดแม่พระปฏิสนธินิรมลจันทบุรี ซึ่งเกิดขึ้นพร้อมกับตัววัดตั้งแต่ปี พ.ศ. 2443 ขณะนั้นเน้นการสอนศาสนา ต่อมาปี พ.ศ. 2450 ได้จัดตั้งเป็นโรงเรียนชื่อว่า "โรงเรียนมารียาลัย" ดำเนินการสอนวิชาตามหลักสูตรของกระทรวงศึกษาธิการ โดยคณะเจษฎาจารย์ "เซนต์คาเบรียล" ซึ่งทำการสอนได้สองปีก็เลิกกิจการ ต่อมา พ.ศ. 2454 ได้จัดตั้งโรงเรียนขึ้นใหม่ในรูปของโรงเรียนประชาบาล และในปี พ.ศ. 2480 ได้ขออนุญาตจัดตั้งเป็นโรงเรียนราษฎร์ ดำเนินการสอนได้ 3 ปีก็ต้องหยุดทำการสอนนานถึง 5 ปี เนื่องจากเกิดกรณีพิพาทอินโดจีน
+                        </p>
+                    </div>
+                </article>
+
+                <article class="timeline-row">
+                    <div class="t-meta">
+                        <div class="t-period">พ.ศ. 2488</div>
+                        <h3>กำเนิดชื่อ "โรงเรียนมารดาพิทักษ์"</h3>
+                    </div>
+                    <div class="t-detail">
+                        <p>
+                            มีการเปลี่ยนชื่อจาก "โรงเรียนมารียาลัย" เป็น "โรงเรียนมารดาพิทักษ์" โดยมี บาทหลวงบุญชู ระงับพิษ เจ้าอาวาสในขณะนั้นขอจัดตั้งโรงเรียนขึ้นใหม่ เปิดทำการสอนถึงชั้นประถมศึกษาปีที่ 4 จากนั้นสองปีต่อมาได้รับอนุญาตให้ขยายถึงชั้นมัธยมศึกษาปีที่ 3 (ประถมศึกษาปีที่ 7)
+                        </p>
+                    </div>
+                </article>
+
+                <article class="timeline-row">
+                    <div class="t-meta">
+                        <div class="t-period">พ.ศ. 2491</div>
+                        <h3>ขยายพื้นที่สู่ที่ตั้งปัจจุบัน</h3>
+                    </div>
+                    <div class="t-detail">
+                        <p>
+                            "โรงเรียนมารดาพิทักษ์" ได้แยกออกมาสร้างอาคารไม้หลังใหม่ 1 หลัง ณ บริเวณที่ตั้งโรงเรียนปัจจุบัน บนเนื้อที่ 19 ไร่ 1 งาน 30 ตารางวา ซึ่งเป็นพื้นที่ติดต่อกับวัดแต่คนละด้านกับโรงเรียนมารดาพิทักษ์ ใช้ชื่อว่า "โรงเรียนมารดาพิทักษ์แผนกมัธยม" เปิดทำการสอนตั้งแต่ชั้นมัธยมศึกษาปีที่ 1–3 มีจำนวนนักเรียน 96 คน กิจการดำเนินไปด้วยดี ได้รับความไว้วางใจและความนิยมจากผู้ปกครอง ทั้งด้านวิชาการ และด้านความประพฤติของนักเรียน
+                        </p>
+                    </div>
+                </article>
+
+                <article class="timeline-row">
+                    <div class="t-meta">
+                        <div class="t-period">พ.ศ. 2493</div>
+                        <h3>จัดตั้ง "โรงเรียนสตรีมารดาพิทักษ์"</h3>
+                    </div>
+                    <div class="t-detail">
+                        <p>
+                            ได้รับอนุญาตให้ขยายชั้นเรียนถึงมัธยมศึกษาปีที่ 6 มีจำนวนนักเรียน 404 คน เนื่องจากอาคารเรียนของ "โรงเรียนมารดาพิทักษ์" กับ "โรงเรียนมารดาพิทักษ์แผนกมัธยม" ตั้งอยู่ในบริเวณวัดเช่นเดียวกันและโรงเรียนมีการขยายตัวเพิ่มขึ้น ดังนั้นเพื่อไม่ให้เกิดความสับสน กระทรวงศึกษาธิการ จึงแนะนำให้ "โรงเรียนมารดาพิทักษ์แผนกมัธยม" ขออนุญาตเปิดรับนักเรียนระดับประถมศึกษา เป็นแบบสหศึกษา ส่วนมัธยมศึกษารับเฉพาะนักเรียนหญิงเท่านั้น และตั้งชื่อใหม่ว่า "โรงเรียนสตรีมารดาพิทักษ์" ได้รับอนุญาตเมื่อวันที่ 29 พฤษภาคม พ.ศ. 2491 มีจำนวนนักเรียน 674 คน พร้อมทั้งขอโอนครูสตรีและนักเรียนหญิงจากโรงเรียนมารดาพิทักษ์ มาอยู่ที่โรงเรียนสตรีมารดาพิทักษ์ด้วย
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const sections = document.querySelectorAll('.content-section-block');
+        const catLinks = document.querySelectorAll('.cat-link');
+
+        window.addEventListener('scroll', () => {
+            let currentId = 'overview';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 160) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            catLinks.forEach(link => {
+                link.classList.remove('is-active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('is-active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

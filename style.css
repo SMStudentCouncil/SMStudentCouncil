@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sarabun', sans-serif;
+}
+
+/* ซ่อนแถบเลื่อน (Scrollbar) แต่ยังใช้เมาส์ไถขึ้น-ลงได้ปกติ */
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* ================= 1. แถบเมนู (Navbar) ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 48px;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.35s ease;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #141FA0;
+    font-weight: 800;
+    font-size: 1.05rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.nav-brand img {
+    width: 36px;
+    height: auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links > li {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.5;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.nav-links > li > a:hover,
+.nav-links > li > a.active {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.nav-links .caret {
+    font-size: 0.78rem;
+    line-height: 1;
+    transform: translateY(1px);
+}
+
+/* สถานะเมื่อเลื่อนหน้าจอลงมา */
+.navbar.scrolled {
+    background-color: #ffffff;
+    padding: 16px 48px;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar.scrolled .nav-brand {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.navbar.scrolled .nav-links > li > a {
+    color: #475569;
+    text-shadow: none;
+    font-weight: 400;
+}
+
+.navbar.scrolled .nav-links > li > a:hover,
+.navbar.scrolled .nav-links > li > a.active {
+    color: #141FA0;
+    font-weight: 700;
+}
+
+/* ================= Dropdown Menu (ชี้แล้วเมนูลงมา) ================= */
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 210px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 1001;
+}
+
+.dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(8px);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 18px;
+    color: #334155 !important;
+    font-size: 0.95rem;
+    font-weight: 400 !important;
+    text-shadow: none !important;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f1f5f9;
+    color: #141FA0 !important;
+    font-weight: 600 !important;
+}
+
+/* ================= 2. หน้าปก (Hero Cover) ================= */
+.cover {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    animation: crossfade 18s infinite ease-in-out;
+}
+
+.slide-1 { animation-delay: 0s; }
+.slide-2 { animation-delay: 6s; }
+.slide-3 { animation-delay: 12s; }
+
+@keyframes crossfade {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    33% { opacity: 1; }
+    43% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+}
+
+.cover-box {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.logo {
+    width: 220px;
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.text-group {
+    text-align: left;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    color: #141FA0;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+.description {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= 3. ส่วนเนื้อหาด้านล่าง ================= */
+.content-section {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.content-section h2 {
+    font-size: 2.2rem;
+    color: #141FA0;
+    margin-bottom: 12px;
+}
+
+.content-section p {
+    font-size: 1.15rem;
+    color: #334155;
+}
+
+/* ================= 4. รองรับหน้าจอมือถือ ================= */
+@media (max-width: 768px) {
+    .navbar, .navbar.scrolled {
+        padding: 14px 20px;
+    }
+    .nav-brand span {
+        display: none;
+    }
+    .nav-links {
+        gap: 16px;
+    }
+    .nav-links > li > a {
+        font-size: 0.95rem;
+    }
+    .cover-box {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .text-group {
+        text-align: center;
+    }
+    .logo {
+        width: 150px;
+    }
+    .title {
+        font-size: 2.2rem;
+    }
+    .description {
+        font-size: 1.1rem;
+    }
+}

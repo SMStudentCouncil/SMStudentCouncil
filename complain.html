@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รับเรื่องร้องเรียน - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            padding: 16px 48px;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links > li,
+        .nav-links .dropdown {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links > li > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.5;
+            text-decoration: none;
+            color: #475569;
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-shadow: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links > li > a:hover,
+        .nav-links > li > a.active {
+            color: #141FA0;
+            font-weight: 700;
+        }
+
+        .nav-links .caret {
+            font-size: 0.78rem;
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        .split-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 69px;
+        }
+
+        /* ================= ฝั่งซ้าย: ข้อความเรียบง่ายและจัดเรียงคำสวยงาม ================= */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(rgba(15, 23, 42, 0.84), rgba(20, 31, 160, 0.86)),
+                        url('images/background1.png') center/cover no-repeat;
+            color: #ffffff;
+            padding: 72px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-content {
+            max-width: 480px;
+            width: 100%;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .left-content h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.28;
+            margin: 0 0 20px;
+        }
+
+        .left-content p {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        .info-list {
+            margin-top: 44px;
+            border-top: 1px solid rgba(255, 255, 255, 0.24);
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #cbd5e1;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #ffffff;
+            font-size: 1.04rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        /* ================= ฝั่งขวา: แบบฟอร์มรับเรื่อง ================= */
+        .right-panel {
+            flex: 1.2;
+            padding: 60px 70px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-box {
+            max-width: 540px;
+            width: 100%;
+        }
+
+        .form-box h2 {
+            font-size: 1.6rem;
+            color: #141FA0;
+            margin-bottom: 6px;
+        }
+
+        .form-box .sub {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+
+        .field {
+            margin-bottom: 24px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 1rem;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: #141FA0;
+            background-color: #ffffff;
+        }
+
+        .field textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: #141FA0;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0d1575;
+        }
+
+        .submit-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* ================= กล่องแสดงผลเมื่อส่งสำเร็จ ================= */
+        .success-box {
+            display: none;
+            max-width: 540px;
+            width: 100%;
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #141FA0;
+            background-color: #f8fafc;
+            border-radius: 4px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #141FA0;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .success-box h3 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .reset-btn {
+            background-color: transparent;
+            color: #141FA0;
+            border: 1.5px solid #141FA0;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background-color: #141FA0;
+            color: #ffffff;
+        }
+
+        /* แถบแจ้งเตือนกรณีเกิดข้อผิดพลาด */
+        .error-msg {
+            display: none;
+            color: #dc2626;
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            .split-container {
+                flex-direction: column;
+            }
+            .left-panel, .right-panel {
+                padding: 44px 24px;
+            }
+            .left-content h1 {
+                font-size: 2.1rem;
+            }
+            .left-content p br {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
+            <span>STREEMANDAPITAK STUDENT COUNCIL</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="complain.html" class="active">ร้องเรียน</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" style="cursor: default;">เกี่ยวกับเรา <span class="caret">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="history.html">ประวัติและวิสัยทัศน์</a></li>
+                    <li><a href="members.html">ทำเนียบคณะกรรมการ</a></li>
+                    <li><a href="policies.html">นโยบายสภานักเรียน</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="split-container">
+        <aside class="left-panel">
+            <div class="left-content">
+                <h1>ส่งเสียงของคุณถึง<br>สภานักเรียน</h1>
+                <p>
+                    พื้นที่รับฟังปัญหา ข้อเสนอแนะ และความคิดเห็น<br>
+                    ของนักเรียนโรงเรียนสตรีมารดาพิทักษ์<br>
+                    ทุกเรื่องจะถูกส่งตรงถึงคณะกรรมการสภานักเรียน<br>
+                    เพื่อร่วมกันพิจารณาและแก้ไขต่อไป
+                </p>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <strong>การรักษาความลับ</strong>
+                        ไม่จำเป็นต้องระบุชื่อ-นามสกุล หากไม่ต้องการเปิดเผยตัวตน
+                    </div>
+                    <div class="info-item">
+                        <strong>ระยะเวลาดำเนินการ</strong>
+                        สภานักเรียนจะรวบรวมและสรุปผลทุกวันศุกร์ของสัปดาห์
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="right-panel">
+            <!-- 1. ส่วนแบบฟอร์ม -->
+            <div class="form-box" id="form-container">
+                <h2>รายละเอียดเรื่องร้องเรียน</h2>
+                <p class="sub">กรุณากรอกข้อมูลให้ชัดเจนเพื่อให้สภานักเรียนดำเนินการได้ตรงจุด</p>
+
+                <div class="error-msg" id="error-msg">เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่อีกครั้ง</div>
+
+                <form id="complain-form">
+                    <div class="field">
+                        <label for="topic">หมวดหมู่เรื่อง</label>
+                        <select id="topic" name="topic" required>
+                            <option value="">เลือกหมวดหมู่ที่เกี่ยวข้อง</option>
+                            <option value="อาคารสถานที่ / ความสะอาด / สิ่งอำนวยความสะดวก">อาคารสถานที่ / ความสะอาด / สิ่งอำนวยความสะดวก</option>
+                            <option value="กิจกรรมนักเรียน / ชมรม">กิจกรรมนักเรียน / ชมรม</option>
+                            <option value="สวัสดิการ / โรงอาหาร / กฎระเบียบ">สวัสดิการ / โรงอาหาร / กฎระเบียบ</option>
+                            <option value="ข้อเสนอแนะอื่นๆ">ข้อเสนอแนะอื่นๆ</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="detail">รายละเอียด</label>
+                        <textarea id="detail" name="detail" placeholder="อธิบายปัญหา สถานที่ หรือข้อเสนอแนะ..." required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="contact">ช่องทางติดต่อกลับ (ถ้ามี)</label>
+                        <input type="text" id="contact" name="contact" placeholder="IG / Line หรือ ระดับชั้น-ห้อง">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">ส่งเรื่องร้องเรียน</button>
+                </form>
+            </div>
+
+            <!-- 2. ส่วนแสดงผลเมื่อส่งสำเร็จ -->
+            <div class="success-box" id="success-container">
+                <div class="success-icon">✓</div>
+                <h3>ส่งเรื่องร้องเรียนเรียบร้อยแล้ว</h3>
+                <p>คณะกรรมการสภานักเรียนได้รับข้อมูลของคุณเรียบร้อยแล้ว ขอขอบคุณที่ร่วมเป็นส่วนหนึ่งในการพัฒนาโรงเรียนสตรีมารดาพิทักษ์</p>
+                <button type="button" class="reset-btn" id="reset-btn">ส่งเรื่องร้องเรียนเพิ่มเติม</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyAh8V4JrCmKHN11shvoSm897_omuHG0cW7PBTRFIEVAs9vwqDECq8OW5TBknUo5uWwEg/exec';
+
+        const form = document.getElementById('complain-form');
+        const formContainer = document.getElementById('form-container');
+        const successContainer = document.getElementById('success-container');
+        const errorMsg = document.getElementById('error-msg');
+        const submitBtn = document.getElementById('submit-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
+            errorMsg.style.display = 'none';
+
+            const payload = {
+                topic: document.getElementById('topic').value,
+                detail: document.getElementById('detail').value,
+                contact: document.getElementById('contact').value
+            };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                formContainer.style.display = 'none';
+                successContainer.style.display = 'block';
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ส่งเรื่องร้องเรียน';
+            })
+            .catch(error => {
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ส่งเรื่องร้องเรียน';
+            });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            successContainer.style.display = 'none';
+            formContainer.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำเนียบคณะกรรมการ - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #141FA0;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --bg-page: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --line-color: #e5e7eb;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body, button, input, select, textarea {
+            font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ================= 1. แถบเมนูด้านบน ================= */
+        .navbar {
+            background-color: #ffffff;
+            padding: 16px 48px;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links > li,
+        .nav-links .dropdown {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links > li > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.5;
+            text-decoration: none;
+            color: #475569;
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-shadow: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links > li > a:hover,
+        .nav-links > li > a.active {
+            color: #141FA0;
+            font-weight: 700;
+        }
+
+        .nav-links .caret {
+            font-size: 0.78rem;
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        /* ================= 2. แบนเนอร์ภาพ background4 ================= */
+        .page-hero {
+            position: relative;
+            margin-top: 68px;
+            width: 100%;
+            min-height: 400px;
+            background: linear-gradient(180deg, rgba(8, 12, 32, 0.52) 0%, rgba(8, 12, 32, 0.72) 100%),
+                        url('images/background4.png') center 35%/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .hero-center-group {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 56px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+        }
+
+        .hero-crest {
+            flex-shrink: 0;
+            width: 136px;
+            height: 136px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+        }
+
+        .hero-divider {
+            width: 1px;
+            height: 110px;
+            background-color: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .hero-title-area {
+            text-align: left;
+        }
+
+        .hero-title-area h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 10px;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title-area p {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* ================= 3. แถบนำทางหมวดหมู่ ================= */
+        .category-bar {
+            position: sticky;
+            top: 67px;
+            z-index: 800;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .category-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 32px;
+        }
+
+        .category-tabs a {
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 15px 0;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .category-tabs a:hover,
+        .category-tabs a.is-active {
+            color: var(--brand-blue);
+            font-weight: 600;
+            border-bottom-color: var(--brand-blue);
+        }
+
+        .academic-year {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ================= 4. โครงสร้างเนื้อหาทำเนียบ ================= */
+        .directory-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 32px 120px;
+        }
+
+        .directory-section {
+            padding-top: 72px;
+            scroll-margin-top: 110px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line-color);
+            margin-bottom: 24px;
+        }
+
+        .section-head h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 4px;
+        }
+
+        .section-head p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .section-count {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+        }
+
+        /* ================= 5. ตารางรายชื่อ ================= */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 36px 22px;
+        }
+
+        .person-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .person-photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background-color: var(--bg-subtle);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .person-card:hover .person-photo img {
+            transform: scale(1.03);
+        }
+
+        .person-role {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+            margin-bottom: 3px;
+            line-height: 1.4;
+        }
+
+        .person-name {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.45;
+            margin-bottom: 3px;
+        }
+
+        .person-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* ================= 6. แถบตัวกรองสายชั้น & ค้นหา ================= */
+        .toolbar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .toolbar-row--end {
+            justify-content: flex-end;
+        }
+
+        .grade-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .grade-btn {
+            background-color: var(--bg-subtle);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .grade-btn:hover {
+            color: var(--text-dark);
+            background-color: #eef0f4;
+        }
+
+        .grade-btn.active {
+            background-color: var(--brand-blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .search-field {
+            min-width: 270px;
+        }
+
+        .search-field input {
+            width: 100%;
+            padding: 8px 13px;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .search-field input:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+        }
+
+        /* รองรับหน้าจอแท็บเล็ตและมือถือ */
+        @media (max-width: 1024px) {
+            .people-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            .page-hero {
+                min-height: 320px;
+            }
+            .hero-center-group {
+                flex-direction: column;
+                text-align: center;
+                padding: 44px 20px;
+                gap: 20px;
+            }
+            .hero-crest {
+                width: 104px;
+                height: 104px;
+            }
+            .hero-divider {
+                display: none;
+            }
+            .hero-title-area {
+                text-align: center;
+            }
+            .hero-title-area h1 {
+                font-size: 2rem;
+            }
+            .category-inner {
+                padding: 0 20px;
+            }
+            .directory-wrapper {
+                padding: 12px 20px 80px;
+            }
+            .people-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 14px;
+            }
+            .search-field {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูนำทาง -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
+            <span>STREEMANDAPITAK STUDENT COUNCIL</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="complain.html">ร้องเรียน</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="active" style="cursor: default;">เกี่ยวกับเรา <span class="caret">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="history.html">ประวัติและวิสัยทัศน์</a></li>
+                    <li><a href="members.html">ทำเนียบคณะกรรมการ</a></li>
+                    <li><a href="policies.html">นโยบายสภานักเรียน</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- แบนเนอร์ภาพ background4 -->
+    <header class="page-hero">
+        <div class="hero-center-group">
+            <div class="hero-crest">
+                <img src="images/logoschool.png" alt="ตราโรงเรียนสตรีมารดาพิทักษ์">
+            </div>
+
+            <div class="hero-divider"></div>
+
+            <div class="hero-title-area">
+                <h1>ทำเนียบคณะกรรมการฯ งานสภานักเรียน</h1>
+                <p>(คณะกรรมการที่ปรึกษาสภานักเรียน คณะกรรมการสภานักเรียน และคณะกรรมการระดับสายชั้น)</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- แถบนำทางหมวดหมู่ -->
+    <div class="category-bar">
+        <div class="category-inner">
+            <div class="category-tabs">
+                <a href="#advisors" class="cat-link is-active">คณะกรรมการที่ปรึกษา</a>
+                <a href="#council" class="cat-link">คณะกรรมการสภานักเรียน</a>
+                <a href="#grades" class="cat-link">คณะกรรมการระดับสายชั้น</a>
+            </div>
+            <span class="academic-year">ปีการศึกษา 2569</span>
+        </div>
+    </div>
+
+    <!-- พื้นที่เนื้อหาทำเนียบทั้งหมด -->
+    <main class="directory-wrapper">
+
+        <!-- ส่วนที่ 1: คณะกรรมการที่ปรึกษาสภานักเรียน (11 ท่าน) -->
+        <section class="directory-section" id="advisors">
+            <div class="section-head">
+                <div>
+                    <h2>คณะกรรมการที่ปรึกษาสภานักเรียน</h2>
+                    <p>คณะผู้บริหารและคุณครูที่ปรึกษางานสภานักเรียน โรงเรียนสตรีมารดาพิทักษ์</p>
+                </div>
+                <span class="section-count" id="advisor-count-label">11 ท่าน</span>
+            </div>
+
+            <!-- ช่องค้นหาส่วนที่ 1 -->
+            <div class="toolbar-row toolbar-row--end">
+                <div class="search-field">
+                    <input type="text" id="advisor-search" placeholder="ค้นหาชื่อ หรือ ตำแหน่งที่ปรึกษา...">
+                </div>
+            </div>
+
+            <div class="people-grid" id="advisor-grid">
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/sisterlumyong.png" alt="นางสาวลำยงค์ อุ้นวุ้น"></div>
+                    <div class="person-role">ประธานที่ปรึกษา</div>
+                    <div class="person-name">นางสาวลำยงค์ อุ้นวุ้น</div>
+                    <div class="person-sub">ผู้รับใบอนุญาต ผู้จัดการและผู้อำนวยการ ประธานกรรมการบริหารโรงเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/sistersaree.png" alt="นางสาวสาลี่ ตันติกุล"></div>
+                    <div class="person-role">รองประธานที่ปรึกษา</div>
+                    <div class="person-name">นางสาวสาลี่ ตันติกุล</div>
+                    <div class="person-sub">รองผู้อำนวยการโรงเรียนสตรีมารดาพิทักษ์</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/TAnanya.png" alt="นางสาวอณัญญา สุขกฤษ"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นางสาวอณัญญา สุขกฤษ</div>
+                    <div class="person-sub">หัวหน้าฝ่ายกิจการนักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นายธีรชานนท์ เฉียบแหลม"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นายธีรชานนท์ เฉียบแหลม</div>
+                    <div class="person-sub">หัวหน้างานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นางสาวเบญจมาศ นามคุณ"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นางสาวเบญจมาศ นามคุณ</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นายพงษ์ศักดิ์ วงศ์แดง"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นายพงษ์ศักดิ์ วงศ์แดง</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นางสาวลลิตา มงคลใหม่"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นางสาวลลิตา มงคลใหม่</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นายวรวิทย์ ขีดกิ่ง"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นายวรวิทย์ ขีดกิ่ง</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นายภานุเดช วัดแก้ว"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นายภานุเดช วัดแก้ว</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นายวิษณุ เชื้อแก้ว"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นายวิษณุ เชื้อแก้ว</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+
+                <div class="person-card advisor-card">
+                    <div class="person-photo"><img src="images/logoschool.png" alt="นางสุดารัตน์ บัวสาคร"></div>
+                    <div class="person-role">ที่ปรึกษา</div>
+                    <div class="person-name">นางสุดารัตน์ บัวสาคร</div>
+                    <div class="person-sub">คณะกรรมการงานสภานักเรียน</div>
+                </div>
+            </div>
+
+            <div class="no-result" id="advisor-empty">
+                ไม่พบรายชื่อหรือตำแหน่งที่ค้นหา
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: คณะกรรมการสภานักเรียน (27 คน) -->
+        <section class="directory-section" id="council">
+            <div class="section-head">
+                <div>
+                    <h2>คณะกรรมการสภานักเรียน</h2>
+                    <p>คณะกรรมการบริหารงานและดำเนินกิจกรรมสภานักเรียน</p>
+                </div>
+                <span class="section-count" id="council-count-label">27 คน</span>
+            </div>
+
+            <!-- ช่องค้นหาส่วนที่ 2 -->
+            <div class="toolbar-row toolbar-row--end">
+                <div class="search-field">
+                    <input type="text" id="council-search" placeholder="ค้นหาชื่อ ตำแหน่ง หรือ ห้องเรียน...">
+                </div>
+            </div>
+
+            <div class="people-grid" id="council-grid">
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC1.png" alt=""></div><div class="person-role">ประธานคณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวอันนา ฉัตรภูติ</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC2.png" alt=""></div><div class="person-role">รองประธานคณะกรรมการสภานักเรียน คนที่ 1</div><div class="person-name">นายณภสุ กาญจนนิมมาน</div><div class="person-sub">ชั้น ม.5/6</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC3.png" alt=""></div><div class="person-role">รองประธานคณะกรรมการสภานักเรียน คนที่ 2</div><div class="person-name">นายจิรเดช เจริญผล</div><div class="person-sub">ชั้น ม.5/6</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC4.png" alt=""></div><div class="person-role">โฆษกประจำคณะกรรมการสภานักเรียน</div><div class="person-name">นายปวเรศ ศรีอนันต์</div><div class="person-sub">ชั้น ม.6/4</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC5.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">เด็กหญิงกัญญารัตน์ กูรมะสุวรรณ</div><div class="person-sub">ชั้น ม.1/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC6.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">เด็กหญิงเขมมิกา เสนาะบรรเลง</div><div class="person-sub">ชั้น ม.1/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC7.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">เด็กหญิงณัฐปภัสร์ ศรีขำกูล</div><div class="person-sub">ชั้น ม.2/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC8.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">เด็กหญิงศิรินทร์ชญา ชัยพรรค</div><div class="person-sub">ชั้น ม.3/7</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC9.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นายภควรรธน์ กลิ่นชั้น</div><div class="person-sub">ชั้น ม.4/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC10.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาววิรากานต์ คนึงเพียร</div><div class="person-sub">ชั้น ม.4/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC11.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวนันทัชพร ชำนาญสวน</div><div class="person-sub">ชั้น ม.4/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC12.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวภานภางค์ ดวงนภา</div><div class="person-sub">ชั้น ม.4/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC13.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นายต่อตระกูล วัฒนา</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC14.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวณัชธนาพักตร์ ปิ่นอนุกูล</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC15.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวบุปผา พนาเจริญไพบูลย์</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC16.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวนีรชา อิ่มรัตน์</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC17.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวพีรดา จำนงค์สุทธิ์</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC18.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวกชกร หมูหล้า</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC19.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวกุลกันยา ศุภพัฒน์</div><div class="person-sub">ชั้น ม.5/2</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC20.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวปุณยนุช งามศรี</div><div class="person-sub">ชั้น ม.6/6</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC21.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวศิวพร แซ่ลี้</div><div class="person-sub">ชั้น ม.5/6</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC22.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวนาราธิป น้อยกรณ์</div><div class="person-sub">ชั้น ม.6/4</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC23.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวณัฐกมล ศรีมา</div><div class="person-sub">ชั้น ม.6/4</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC24.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวศิริกาญจน์ ยังคำ</div><div class="person-sub">ชั้น ม.6/4</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC25.png" alt=""></div><div class="person-role">คณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวสิราวรรณ ตั้งวัฒนาพรชัย</div><div class="person-sub">ชั้น ม.6/4</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC26.png" alt=""></div><div class="person-role">เลขานุการคณะกรรมการสภานักเรียน</div><div class="person-name">นายอิทธิพล ศรีพันธ์</div><div class="person-sub">ชั้น ม.5/1</div></div>
+                <div class="person-card council-card"><div class="person-photo"><img src="images/SMSCimages/SMSC27.png" alt=""></div><div class="person-role">ผู้ช่วยเลขานุการคณะกรรมการสภานักเรียน</div><div class="person-name">นางสาวนัชชนันทน์ กิตติวงศ์รักษา</div><div class="person-sub">ชั้น ม.5/6</div></div>
+            </div>
+
+            <div class="no-result" id="council-empty">
+                ไม่พบรายชื่อ ตำแหน่ง หรือห้องเรียนที่ค้นหา
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: คณะกรรมการระดับสายชั้น (42 คน) -->
+        <section class="directory-section" id="grades">
+            <div class="section-head">
+                <div>
+                    <h2>คณะกรรมการระดับสายชั้น</h2>
+                    <p>ตัวแทนคณะกรรมการนักเรียนประจำระดับชั้นมัธยมศึกษาปีที่ 1 – 6</p>
+                </div>
+                <span class="section-count" id="grade-count-label">42 คน</span>
+            </div>
+
+            <!-- แถบตัวกรองและค้นหาส่วนที่ 3 -->
+            <div class="toolbar-row">
+                <div class="grade-tabs">
+                    <button type="button" class="grade-btn active" data-grade="all">ทั้งหมด</button>
+                    <button type="button" class="grade-btn" data-grade="m1">ม.1</button>
+                    <button type="button" class="grade-btn" data-grade="m2">ม.2</button>
+                    <button type="button" class="grade-btn" data-grade="m3">ม.3</button>
+                    <button type="button" class="grade-btn" data-grade="m4">ม.4</button>
+                    <button type="button" class="grade-btn" data-grade="m5">ม.5</button>
+                    <button type="button" class="grade-btn" data-grade="m6">ม.6</button>
+                </div>
+
+                <div class="search-field">
+                    <input type="text" id="member-search" placeholder="ค้นหาชื่อ หรือ ห้องเรียน...">
+                </div>
+            </div>
+
+            <div class="people-grid" id="grade-grid">
+                <!-- รายชื่อทั้ง 42 คนสร้างจากสคริปต์ด้านล่าง -->
+            </div>
+
+            <div class="no-result" id="empty-state">
+                ไม่พบรายชื่อหรือห้องเรียนที่ค้นหา
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const gradeRepresentatives = [
+            // ม.1 (8 คน)
+            { grade: 'm1', role: 'ประธานสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 1', room: 'ชั้น ม.1/1' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 2', room: 'ชั้น ม.1/2' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 3', room: 'ชั้น ม.1/3' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 4', room: 'ชั้น ม.1/4' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 5', room: 'ชั้น ม.1/5' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 6', room: 'ชั้น ม.1/6' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 7', room: 'ชั้น ม.1/7' },
+            { grade: 'm1', role: 'กรรมการสายชั้น ม.1', name: 'ชื่อ - นามสกุล คนที่ 8', room: 'ชั้น ม.1/8' },
+            // ม.2 (8 คน)
+            { grade: 'm2', role: 'ประธานสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 9', room: 'ชั้น ม.2/1' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 10', room: 'ชั้น ม.2/2' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 11', room: 'ชั้น ม.2/3' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 12', room: 'ชั้น ม.2/4' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 13', room: 'ชั้น ม.2/5' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 14', room: 'ชั้น ม.2/6' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 15', room: 'ชั้น ม.2/7' },
+            { grade: 'm2', role: 'กรรมการสายชั้น ม.2', name: 'ชื่อ - นามสกุล คนที่ 16', room: 'ชั้น ม.2/8' },
+            // ม.3 (8 คน)
+            { grade: 'm3', role: 'ประธานสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 17', room: 'ชั้น ม.3/1' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 18', room: 'ชั้น ม.3/2' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 19', room: 'ชั้น ม.3/3' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 20', room: 'ชั้น ม.3/4' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 21', room: 'ชั้น ม.3/5' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 22', room: 'ชั้น ม.3/6' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 23', room: 'ชั้น ม.3/7' },
+            { grade: 'm3', role: 'กรรมการสายชั้น ม.3', name: 'ชื่อ - นามสกุล คนที่ 24', room: 'ชั้น ม.3/8' },
+            // ม.4 (6 คน)
+            { grade: 'm4', role: 'ประธานสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 25', room: 'ชั้น ม.4/1' },
+            { grade: 'm4', role: 'กรรมการสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 26', room: 'ชั้น ม.4/2' },
+            { grade: 'm4', role: 'กรรมการสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 27', room: 'ชั้น ม.4/3' },
+            { grade: 'm4', role: 'กรรมการสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 28', room: 'ชั้น ม.4/4' },
+            { grade: 'm4', role: 'กรรมการสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 29', room: 'ชั้น ม.4/5' },
+            { grade: 'm4', role: 'กรรมการสายชั้น ม.4', name: 'ชื่อ - นามสกุล คนที่ 30', room: 'ชั้น ม.4/6' },
+            // ม.5 (6 คน)
+            { grade: 'm5', role: 'ประธานสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 31', room: 'ชั้น ม.5/1' },
+            { grade: 'm5', role: 'กรรมการสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 32', room: 'ชั้น ม.5/2' },
+            { grade: 'm5', role: 'กรรมการสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 33', room: 'ชั้น ม.5/3' },
+            { grade: 'm5', role: 'กรรมการสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 34', room: 'ชั้น ม.5/4' },
+            { grade: 'm5', role: 'กรรมการสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 35', room: 'ชั้น ม.5/5' },
+            { grade: 'm5', role: 'กรรมการสายชั้น ม.5', name: 'ชื่อ - นามสกุล คนที่ 36', room: 'ชั้น ม.5/6' },
+            // ม.6 (6 คน รวมครบ 42 คน)
+            { grade: 'm6', role: 'ประธานสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 37', room: 'ชั้น ม.6/1' },
+            { grade: 'm6', role: 'กรรมการสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 38', room: 'ชั้น ม.6/2' },
+            { grade: 'm6', role: 'กรรมการสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 39', room: 'ชั้น ม.6/3' },
+            { grade: 'm6', role: 'กรรมการสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 40', room: 'ชั้น ม.6/4' },
+            { grade: 'm6', role: 'กรรมการสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 41', room: 'ชั้น ม.6/5' },
+            { grade: 'm6', role: 'กรรมการสายชั้น ม.6', name: 'ชื่อ - นามสกุล คนที่ 42', room: 'ชั้น ม.6/6' }
+        ];
+
+        const gradeGrid = document.getElementById('grade-grid');
+        gradeRepresentatives.forEach((person) => {
+            const card = document.createElement('div');
+            card.className = 'person-card grade-card';
+            card.setAttribute('data-grade', person.grade);
+            card.innerHTML = `
+                <div class="person-photo">
+                    <img src="${person.photo || 'images/logoschool.png'}" alt="${person.name}">
+                </div>
+                <div class="person-role">${person.role}</div>
+                <div class="person-name">${person.name}</div>
+                <div class="person-sub">${person.room}</div>
+            `;
+            gradeGrid.appendChild(card);
+        });
+
+        // ไฮไลต์แท็บหมวดหมู่ตามตำแหน่งหน้าจอ
+        const sections = document.querySelectorAll('.directory-section');
+        const catLinks = document.querySelectorAll('.cat-link');
+
+        window.addEventListener('scroll', () => {
+            let currentId = 'advisors';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 160) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            catLinks.forEach(link => {
+                link.classList.remove('is-active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('is-active');
+                }
+            });
+        });
+
+        // ฟังก์ชันค้นหาสำหรับส่วนที่ 1 (คณะกรรมการที่ปรึกษา)
+        const advisorSearchInput = document.getElementById('advisor-search');
+        const advisorCountLabel = document.getElementById('advisor-count-label');
+        const advisorEmpty = document.getElementById('advisor-empty');
+
+        advisorSearchInput.addEventListener('input', () => {
+            const keyword = advisorSearchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.advisor-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                if (card.textContent.toLowerCase().includes(keyword)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            advisorCountLabel.textContent = `${visibleCount} ท่าน`;
+            advisorEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+
+        // ฟังก์ชันค้นหาสำหรับส่วนที่ 2 (คณะกรรมการสภานักเรียน)
+        const councilSearchInput = document.getElementById('council-search');
+        const councilCountLabel = document.getElementById('council-count-label');
+        const councilEmpty = document.getElementById('council-empty');
+
+        councilSearchInput.addEventListener('input', () => {
+            const keyword = councilSearchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.council-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                if (card.textContent.toLowerCase().includes(keyword)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            councilCountLabel.textContent = `${visibleCount} คน`;
+            councilEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+
+        // ฟังก์ชันกรองสายชั้นและค้นหาสำหรับส่วนที่ 3 (คณะกรรมการระดับสายชั้น)
+        const gradeBtns = document.querySelectorAll('.grade-btn');
+        const searchInput = document.getElementById('member-search');
+        const emptyState = document.getElementById('empty-state');
+        const gradeCountLabel = document.getElementById('grade-count-label');
+        let activeGrade = 'all';
+
+        function filterMembers() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.grade-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const matchGrade = (activeGrade === 'all' || card.getAttribute('data-grade') === activeGrade);
+                const matchKeyword = card.textContent.toLowerCase().includes(keyword);
+
+                if (matchGrade && matchKeyword) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            gradeCountLabel.textContent = `${visibleCount} คน`;
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        gradeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                gradeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeGrade = btn.getAttribute('data-grade');
+                filterMembers();
+            });
+        });
+
+        searchInput.addEventListener('input', filterMembers);
+    </script>
+
+</body>
+</html>
