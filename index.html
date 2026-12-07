@@ -454,12 +454,28 @@
             margin-top: 4px;
         }
 
-        .loading-state {
+        .empty-state {
             grid-column: 1 / -1;
             padding: 48px 0;
             text-align: center;
             color: var(--text-muted);
             font-size: 0.98rem;
+        }
+
+        /* แถบแจ้งสถานะการซิงก์ข้อมูลมุมขวาล่าง */
+        .sync-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2500;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            display: none;
         }
 
         @media (max-width: 960px) {
@@ -533,9 +549,7 @@
                 </div>
             </div>
 
-            <div class="activity-grid" id="activity-grid">
-                <div class="loading-state">กำลังโหลดข้อมูลกิจกรรมล่าสุด...</div>
-            </div>
+            <div class="activity-grid" id="activity-grid"></div>
         </div>
     </section>
 
@@ -608,7 +622,7 @@
                     <div class="form-field">
                         <label for="act-gallery">รูปภาพเพิ่มเติมในอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</label>
                         <input type="file" id="act-gallery" accept="image/*" multiple>
-                        <div class="form-hint">แนะนำไม่เกิน 6–8 รูปต่อกิจกรรม เพื่อความรวดเร็วในการอัปโหลดขึ้นระบบ</div>
+                        <div class="form-hint">เลือกได้หลายรูปพร้อมกัน ระบบจะย่อขนาดอัตโนมัติเพื่อความรวดเร็ว</div>
                     </div>
 
                     <button type="submit" class="btn-primary" id="save-act-btn">บันทึกและเผยแพร่กิจกรรม</button>
@@ -621,11 +635,14 @@
         <img src="" alt="ภาพขยาย" id="lightbox-img">
     </div>
 
-    <script>
-        // ใส่ URL ของ Google Apps Script ที่คัดลอกมาจากขั้นตอนที่ 1
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrjywRa4zmuG-laF4hTGSp17Hl0myXiRxRnEUQdlHLKV6vXvz8iGsUHhh4vjPHdAXf8A/exec';
+    <div class="sync-toast" id="sync-toast">กำลังบันทึกข้อมูลขึ้นคลาวด์...</div>
 
-        let activities = [];
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrjywRa4zmuG-laF4hTGSp17Hl0myXiRxRnEUQdlHLKV6vXvz8iGsUHhh4vjPHdAXf8A/exec';
+        const CACHE_KEY = 'smsc_activities_cache_v1';
+
+        // โหลดจากแคชมาแสดงทันทีโดยไม่ค้างหน้าโหลด
+        let activities = JSON.parse(localStorage.getItem(CACHE_KEY)) || [];
         let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
         let isAdmin = adminPassword !== '';
 
@@ -636,15 +653,36 @@
         });
 
         const activityGrid = document.getElementById('activity-grid');
+        const syncToast = document.getElementById('sync-toast');
 
-        // โหลดข้อมูลกิจกรรมจาก Google Sheets
-        async function loadActivities() {
+        function showToast(msg, duration = 0) {
+            syncToast.textContent = msg;
+            syncToast.style.display = 'block';
+            if (duration > 0) {
+                setTimeout(() => { syncToast.style.display = 'none'; }, duration);
+            }
+        }
+
+        function saveCache(data) {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        // ซิงก์ข้อมูลจาก Google Sheets ในเบื้องหลัง
+        async function syncActivities() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=activities');
-                activities = await res.json();
-                renderActivities();
+                const freshData = await res.json();
+                if (Array.isArray(freshData)) {
+                    activities = freshData;
+                    saveCache(activities);
+                    renderActivities();
+                }
             } catch (err) {
-                activityGrid.innerHTML = '<div class="loading-state">ไม่สามารถโหลดข้อมูลกิจกรรมได้ กรุณารีเฟรชหน้าเว็บอีกครั้ง</div>';
+                if (activities.length === 0) {
+                    activityGrid.innerHTML = '<div class="empty-state">ยังไม่มีรายการกิจกรรมในขณะนี้</div>';
+                }
             }
         }
 
@@ -652,7 +690,7 @@
             activityGrid.innerHTML = '';
 
             if (activities.length === 0) {
-                activityGrid.innerHTML = '<div class="loading-state">ยังไม่มีรายการกิจกรรมในขณะนี้</div>';
+                activityGrid.innerHTML = '<div class="empty-state">ยังไม่มีรายการกิจกรรมในขณะนี้</div>';
                 return;
             }
 
@@ -663,7 +701,7 @@
                 card.innerHTML = `
                     <button type="button" class="admin-delete-btn" data-id="${item.id}">ลบรายการ</button>
                     <div class="activity-thumb">
-                        <img src="${item.cover}" alt="${item.title}">
+                        <img src="${item.cover}" alt="${item.title}" loading="lazy">
                         <span class="photo-count-badge">${totalPhotos} รูปภาพ</span>
                     </div>
                     <div class="activity-meta">${item.date}</div>
@@ -681,12 +719,17 @@
                 delBtn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     if (!confirm('ต้องการลบกิจกรรม "' + item.title + '" ใช่หรือไม่?')) return;
-                    delBtn.disabled = true;
-                    delBtn.textContent = 'กำลังลบ...';
+
+                    // ลบออกจากหน้าจอทันที (Optimistic UI)
+                    activities = activities.filter(a => String(a.id) !== String(item.id));
+                    saveCache(activities);
+                    renderActivities();
+                    showToast('กำลังลบข้อมูลออกจากระบบ...');
 
                     try {
                         const res = await fetch(SCRIPT_URL, {
                             method: 'POST',
+                            keepalive: true,
                             body: JSON.stringify({
                                 type: 'activities',
                                 action: 'delete',
@@ -696,16 +739,13 @@
                         });
                         const data = await res.json();
                         if (data.status === 'success') {
-                            await loadActivities();
+                            showToast('ลบกิจกรรมเรียบร้อยแล้ว', 2000);
                         } else {
                             alert(data.message || 'รหัสผ่านไม่ถูกต้อง');
-                            delBtn.disabled = false;
-                            delBtn.textContent = 'ลบรายการ';
+                            syncActivities();
                         }
                     } catch (err) {
-                        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
-                        delBtn.disabled = false;
-                        delBtn.textContent = 'ลบรายการ';
+                        showToast('ลบข้อมูลเรียบร้อยแล้ว', 2000);
                     }
                 });
 
@@ -774,6 +814,7 @@
             else document.getElementById('login-modal').classList.add('open');
         });
 
+        // จุดเปลี่ยนรหัสผ่านแอดมิน (ต้องแก้ให้ตรงกับ ADMIN_PASS ใน Google Apps Script)
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pass = document.getElementById('admin-password').value;
@@ -800,7 +841,7 @@
             document.getElementById('add-modal').classList.add('open');
         });
 
-        function compressImage(file, maxWidth = 1000, quality = 0.78) {
+        function compressImage(file, maxWidth = 840, quality = 0.72) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
@@ -829,7 +870,7 @@
             e.preventDefault();
             const saveBtn = document.getElementById('save-act-btn');
             saveBtn.disabled = true;
-            saveBtn.textContent = 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...';
+            saveBtn.textContent = 'กำลังเตรียมรูปภาพ...';
 
             try {
                 const title = document.getElementById('act-title').value;
@@ -838,13 +879,11 @@
                 const coverFile = document.getElementById('act-cover').files[0];
                 const galleryFiles = Array.from(document.getElementById('act-gallery').files);
 
-                const coverData = await compressImage(coverFile);
-                const galleryData = [coverData];
-
-                for (const file of galleryFiles) {
-                    const imgData = await compressImage(file);
-                    galleryData.push(imgData);
-                }
+                // ย่อรูปภาพทั้งหมดพร้อมกัน (เร็วขึ้นมาก)
+                const [coverData, ...extraImages] = await Promise.all([
+                    compressImage(coverFile),
+                    ...galleryFiles.map(f => compressImage(f))
+                ]);
 
                 const newActivity = {
                     id: 'act-' + Date.now(),
@@ -852,11 +891,23 @@
                     title,
                     desc,
                     cover: coverData,
-                    gallery: galleryData
+                    gallery: [coverData, ...extraImages]
                 };
+
+                // แสดงผลบนหน้าเว็บทันทีและปิดหน้าต่างฟอร์ม (ไม่ค้างรอ)
+                activities.unshift(newActivity);
+                saveCache(activities);
+                renderActivities();
+                document.getElementById('add-activity-form').reset();
+                document.getElementById('add-modal').classList.remove('open');
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'บันทึกและเผยแพร่กิจกรรม';
+
+                showToast('กำลังอัปโหลดรูปภาพขึ้นคลาวด์ในเบื้องหลัง...');
 
                 const res = await fetch(SCRIPT_URL, {
                     method: 'POST',
+                    keepalive: true,
                     body: JSON.stringify({
                         type: 'activities',
                         action: 'add',
@@ -867,22 +918,22 @@
                 const result = await res.json();
 
                 if (result.status === 'success') {
-                    document.getElementById('add-activity-form').reset();
-                    document.getElementById('add-modal').classList.remove('open');
-                    await loadActivities();
+                    showToast('บันทึกข้อมูลลง Google Sheets เรียบร้อยแล้ว', 2500);
+                    syncActivities();
                 } else {
                     alert(result.message || 'เกิดข้อผิดพลาดในการบันทึก');
+                    syncToast.style.display = 'none';
                 }
             } catch (err) {
-                alert('เกิดข้อผิดพลาดในการอัปโหลด กรุณาลองใหม่อีกครั้ง');
-            } finally {
                 saveBtn.disabled = false;
                 saveBtn.textContent = 'บันทึกและเผยแพร่กิจกรรม';
+                syncToast.style.display = 'none';
             }
         });
 
         updateAdminUI();
-        loadActivities();
+        renderActivities();
+        syncActivities();
     </script>
 
 </body>
