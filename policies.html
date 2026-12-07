@@ -1041,7 +1041,6 @@
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ-RBZwOSp4lcJXKYJs7B9a3aqQLNI9a8CZtA2jIaEA3XK3I9AshFcXJx-R90BfsA36Q/exec';
         const CACHE_KEY = 'smsc_policies_cache_v1';
 
-        // โหลดจากแคชมาแสดงทันทีโดยไม่ค้างหน้าโหลด
         let policies = JSON.parse(localStorage.getItem(CACHE_KEY)) || [];
         let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
         let isAdmin = adminPassword !== '';
@@ -1071,7 +1070,6 @@
             return '<span class="status-badge status-pending">ยังไม่เริ่ม</span>';
         }
 
-        // ซิงก์ข้อมูลจาก Google Sheets ในเบื้องหลัง
         async function syncPolicies() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=policies');
@@ -1148,7 +1146,6 @@
                     e.stopPropagation();
                     if (!confirm('ต้องการลบนโยบาย "' + item.title + '" ใช่หรือไม่?')) return;
 
-                    // ลบออกจากหน้าจอทันที
                     policies = policies.filter(p => String(p.id) !== String(item.id));
                     saveCache(policies);
                     renderPolicies();
@@ -1302,7 +1299,6 @@
             else document.getElementById('login-modal').classList.add('open');
         });
 
-        // จุดเปลี่ยนรหัสผ่านแอดมิน (ต้องแก้ให้ตรงกับ ADMIN_PASS ใน Google Apps Script)
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pass = document.getElementById('admin-password').value;
@@ -1353,7 +1349,6 @@
 
         document.getElementById('policy-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const saveBtn = document.getElementById('save-policy-btn');
             const editId = document.getElementById('edit-id').value;
             const action = editId ? 'edit' : 'add';
 
@@ -1366,7 +1361,6 @@
                 images: [...currentFormImages]
             };
 
-            // อัปเดตบนหน้าเว็บทันทีและปิดหน้าต่างฟอร์ม (ไม่ค้างรอ)
             if (editId) {
                 const idx = policies.findIndex(p => String(p.id) === String(editId));
                 if (idx >= 0) policies[idx] = entry;

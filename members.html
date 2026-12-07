@@ -376,7 +376,6 @@
             border-radius: 6px;
         }
 
-        /* รองรับหน้าจอแท็บเล็ตและมือถือ */
         @media (max-width: 1024px) {
             .people-grid {
                 grid-template-columns: repeat(4, 1fr);
@@ -427,7 +426,6 @@
 </head>
 <body>
 
-    <!-- แถบเมนูนำทาง -->
     <nav class="navbar">
         <a href="index.html" class="nav-brand">
             <img src="images/LogoSchool/logoschool.png" alt="โลโก้สภานักเรียน">
@@ -447,7 +445,6 @@
         </ul>
     </nav>
 
-    <!-- แบนเนอร์ภาพ background4 -->
     <header class="page-hero">
         <div class="hero-center-group">
             <div class="hero-crest">
@@ -463,7 +460,6 @@
         </div>
     </header>
 
-    <!-- แถบนำทางหมวดหมู่ -->
     <div class="category-bar">
         <div class="category-inner">
             <div class="category-tabs">
@@ -475,7 +471,6 @@
         </div>
     </div>
 
-    <!-- พื้นที่เนื้อหาทำเนียบทั้งหมด -->
     <main class="directory-wrapper">
 
         <!-- ส่วนที่ 1: คณะกรรมการที่ปรึกษาสภานักเรียน (11 ท่าน) -->
@@ -488,7 +483,6 @@
                 <span class="section-count" id="advisor-count-label">11 ท่าน</span>
             </div>
 
-            <!-- ช่องค้นหาส่วนที่ 1 -->
             <div class="toolbar-row toolbar-row--end">
                 <div class="search-field">
                     <input type="text" id="advisor-search" placeholder="ค้นหาชื่อ หรือ ตำแหน่งที่ปรึกษา...">
@@ -497,28 +491,28 @@
 
             <div class="people-grid" id="advisor-grid">
                 <div class="person-card advisor-card">
-                    <div class="person-photo"><img src="images/sisterlumyong.png" alt="นางสาวลำยงค์ อุ้นวุ้น"></div>
+                    <div class="person-photo"><img src="images/SMSCimages/sisterlumyong.png" alt="นางสาวลำยงค์ อุ้นวุ้น"></div>
                     <div class="person-role">ประธานที่ปรึกษา</div>
                     <div class="person-name">นางสาวลำยงค์ อุ้นวุ้น</div>
                     <div class="person-sub">ผู้รับใบอนุญาต ผู้จัดการและผู้อำนวยการ ประธานกรรมการบริหารโรงเรียน</div>
                 </div>
 
                 <div class="person-card advisor-card">
-                    <div class="person-photo"><img src="images/sistersaree.png" alt="นางสาวสาลี่ ตันติกุล"></div>
+                    <div class="person-photo"><img src="images/SMSCimages/sistersaree.png" alt="นางสาวสาลี่ ตันติกุล"></div>
                     <div class="person-role">รองประธานที่ปรึกษา</div>
                     <div class="person-name">นางสาวสาลี่ ตันติกุล</div>
                     <div class="person-sub">รองผู้อำนวยการโรงเรียนสตรีมารดาพิทักษ์</div>
                 </div>
 
                 <div class="person-card advisor-card">
-                    <div class="person-photo"><img src="images/TAnanya.png" alt="นางสาวอณัญญา สุขกฤษ"></div>
+                    <div class="person-photo"><img src="images/SMSCimages/TAnanya.png" alt="นางสาวอณัญญา สุขกฤษ"></div>
                     <div class="person-role">ที่ปรึกษา</div>
                     <div class="person-name">นางสาวอณัญญา สุขกฤษ</div>
                     <div class="person-sub">หัวหน้าฝ่ายกิจการนักเรียน</div>
                 </div>
 
                 <div class="person-card advisor-card">
-                    <div class="person-photo"><img src="images/logoschool.png" alt="นายธีรชานนท์ เฉียบแหลม"></div>
+                    <div class="person-photo"><img src="images/LogoSchool/logoschool.png" alt="นายธีรชานนท์ เฉียบแหลม"></div>
                     <div class="person-role">ที่ปรึกษา</div>
                     <div class="person-name">นายธีรชานนท์ เฉียบแหลม</div>
                     <div class="person-sub">หัวหน้างานสภานักเรียน</div>
@@ -589,7 +583,6 @@
                 <span class="section-count" id="council-count-label">27 คน</span>
             </div>
 
-            <!-- ช่องค้นหาส่วนที่ 2 -->
             <div class="toolbar-row toolbar-row--end">
                 <div class="search-field">
                     <input type="text" id="council-search" placeholder="ค้นหาชื่อ ตำแหน่ง หรือ ห้องเรียน...">
@@ -641,7 +634,6 @@
                 <span class="section-count" id="grade-count-label">42 คน</span>
             </div>
 
-            <!-- แถบตัวกรองและค้นหาส่วนที่ 3 -->
             <div class="toolbar-row">
                 <div class="grade-tabs">
                     <button type="button" class="grade-btn active" data-grade="all">ทั้งหมด</button>
@@ -658,9 +650,7 @@
                 </div>
             </div>
 
-            <div class="people-grid" id="grade-grid">
-                <!-- รายชื่อทั้ง 42 คนสร้างจากสคริปต์ด้านล่าง -->
-            </div>
+            <div class="people-grid" id="grade-grid"></div>
 
             <div class="no-result" id="empty-state">
                 ไม่พบรายชื่อหรือห้องเรียนที่ค้นหา
@@ -737,7 +727,6 @@
             gradeGrid.appendChild(card);
         });
 
-        // ไฮไลต์แท็บหมวดหมู่ตามตำแหน่งหน้าจอ
         const sections = document.querySelectorAll('.directory-section');
         const catLinks = document.querySelectorAll('.cat-link');
 
@@ -757,7 +746,6 @@
             });
         });
 
-        // ฟังก์ชันค้นหาสำหรับส่วนที่ 1 (คณะกรรมการที่ปรึกษา)
         const advisorSearchInput = document.getElementById('advisor-search');
         const advisorCountLabel = document.getElementById('advisor-count-label');
         const advisorEmpty = document.getElementById('advisor-empty');
@@ -780,7 +768,6 @@
             advisorEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
         });
 
-        // ฟังก์ชันค้นหาสำหรับส่วนที่ 2 (คณะกรรมการสภานักเรียน)
         const councilSearchInput = document.getElementById('council-search');
         const councilCountLabel = document.getElementById('council-count-label');
         const councilEmpty = document.getElementById('council-empty');
@@ -803,7 +790,6 @@
             councilEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
         });
 
-        // ฟังก์ชันกรองสายชั้นและค้นหาสำหรับส่วนที่ 3 (คณะกรรมการระดับสายชั้น)
         const gradeBtns = document.querySelectorAll('.grade-btn');
         const searchInput = document.getElementById('member-search');
         const emptyState = document.getElementById('empty-state');

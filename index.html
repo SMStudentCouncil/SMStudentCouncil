@@ -624,7 +624,6 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ-RBZwOSp4lcJXKYJs7B9a3aqQLNI9a8CZtA2jIaEA3XK3I9AshFcXJx-R90BfsA36Q/exec';
 
-        // ล้างแคชเก่าที่ค้างออก
         localStorage.removeItem('smsc_activities_cache_v1');
 
         let activities = [];
@@ -639,7 +638,6 @@
 
         const activityGrid = document.getElementById('activity-grid');
 
-        // โหลดข้อมูลกิจกรรมจาก Google Sheets โดยตรง
         async function loadActivities() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=activities');
@@ -827,7 +825,6 @@
             });
         }
 
-        // รอให้อัปโหลดรูปขึ้น Google Drive และบันทึกเข้า Google Sheets จนเสร็จสมบูรณ์ก่อนปิดหน้าต่าง
         document.getElementById('add-activity-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const saveBtn = document.getElementById('save-act-btn');
