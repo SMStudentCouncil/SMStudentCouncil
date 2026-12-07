@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
-    <link rel="icon" type="image/png" href="images/logoschool.png">    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/logoschool.png">
+    <link rel="stylesheet" href="style.css">
     <style>
         :root {
             --brand-blue: #141FA0;
@@ -23,7 +24,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* จัดระดับลูกศร Dropdown ให้ตรงกับทุกหน้า */
         .nav-links > li > a {
             display: inline-flex;
             align-items: center;
@@ -36,7 +36,7 @@
             transform: translateY(1px);
         }
 
-        /* ================= ส่วนกิจกรรมล่าสุด (Swiss Editorial Grid) ================= */
+        /* ================= ส่วนกิจกรรมล่าสุด ================= */
         .activities-section {
             background-color: var(--bg-page);
             padding: 96px 32px 120px;
@@ -86,7 +86,6 @@
             color: var(--brand-blue);
         }
 
-        /* ตารางแสดงกิจกรรม 3 คอลัมน์ */
         .activity-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -138,9 +137,6 @@
         }
 
         .activity-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             font-size: 0.84rem;
             color: var(--brand-blue);
             font-weight: 600;
@@ -181,7 +177,6 @@
             color: var(--brand-blue);
         }
 
-        /* ปุ่มลบสำหรับแอดมิน */
         .admin-delete-btn {
             display: none;
             position: absolute;
@@ -202,7 +197,6 @@
             display: inline-block;
         }
 
-        /* ปุ่มควบคุมแอดมิน */
         .btn-primary {
             background-color: var(--brand-blue);
             color: #ffffff;
@@ -217,6 +211,11 @@
 
         .btn-primary:hover {
             background-color: #0d1575;
+        }
+
+        .btn-primary:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
         }
 
         .btn-outline {
@@ -236,7 +235,7 @@
             color: var(--brand-blue);
         }
 
-        /* ================= ส่วนท้ายเว็บ (Footer & Admin Trigger) ================= */
+        /* ================= ส่วนท้ายเว็บ & Modal ================= */
         .site-footer {
             background-color: var(--bg-subtle);
             border-top: 1px solid var(--line-color);
@@ -269,7 +268,6 @@
             color: var(--brand-blue);
         }
 
-        /* ================= หน้าต่าง Modal อ่านข่าว & ดูอัลบั้มรูป ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -324,10 +322,6 @@
             color: var(--text-muted);
             cursor: pointer;
             padding: 4px;
-        }
-
-        .close-modal-btn:hover {
-            color: var(--text-dark);
         }
 
         .modal-body {
@@ -397,7 +391,6 @@
             opacity: 0.88;
         }
 
-        /* Lightbox ขยายรูปเต็มจอ */
         .lightbox {
             display: none;
             position: fixed;
@@ -420,7 +413,6 @@
             object-fit: contain;
         }
 
-        /* ฟอร์มใน Modal แอดมิน */
         .form-field {
             margin-bottom: 18px;
         }
@@ -462,7 +454,14 @@
             margin-top: 4px;
         }
 
-        /* รองรับมือถือและแท็บเล็ต */
+        .loading-state {
+            grid-column: 1 / -1;
+            padding: 48px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
         @media (max-width: 960px) {
             .activity-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -484,7 +483,6 @@
 </head>
 <body>
 
-    <!-- แถบเมนูนำทาง -->
     <nav class="navbar" id="navbar">
         <a href="index.html" class="nav-brand">
             <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
@@ -504,7 +502,6 @@
         </ul>
     </nav>
 
-    <!-- ส่วนหน้าปก (Hero Cover) -->
     <header class="cover" id="home">
         <div class="bg-container">
             <img src="images/background1.png" alt="พื้นหลัง 1" class="bg-slide slide-1">
@@ -522,7 +519,6 @@
         </div>
     </header>
 
-    <!-- ส่วนงานกิจกรรมล่าสุด -->
     <section class="activities-section" id="activities">
         <div class="activities-container">
             <div class="section-head">
@@ -533,17 +529,16 @@
                 <div class="head-actions">
                     <span class="section-tag" id="year-label">ปีการศึกษา 2569</span>
                     <button type="button" class="btn-primary" id="open-add-btn" style="display: none;">+ เพิ่มกิจกรรมใหม่</button>
-                    <button type="button" class="btn-outline" id="export-btn" style="display: none;">คัดลอกโค้ดข้อมูลสำหรับอัปเดตเว็บ</button>
                     <button type="button" class="btn-outline" id="logout-btn" style="display: none;">ออกจากโหมดแอดมิน</button>
                 </div>
             </div>
 
-            <!-- ตารางรายการกิจกรรม -->
-            <div class="activity-grid" id="activity-grid"></div>
+            <div class="activity-grid" id="activity-grid">
+                <div class="loading-state">กำลังโหลดข้อมูลกิจกรรมล่าสุด...</div>
+            </div>
         </div>
     </section>
 
-    <!-- ส่วนท้ายเว็บ -->
     <footer class="site-footer">
         <div class="footer-inner">
             <span>คณะกรรมการสภานักเรียน โรงเรียนสตรีมารดาพิทักษ์</span>
@@ -551,7 +546,7 @@
         </div>
     </footer>
 
-    <!-- Modal 1: อ่านรายละเอียดกิจกรรมและดูรูปภาพทั้งหมด -->
+    <!-- Modal 1: อ่านรายละเอียดกิจกรรม -->
     <div class="modal-backdrop" id="detail-modal">
         <div class="modal-dialog">
             <div class="modal-header">
@@ -581,7 +576,7 @@
         </div>
     </div>
 
-    <!-- Modal 3: ฟอร์มเพิ่มกิจกรรมใหม่ -->
+    <!-- Modal 3: เพิ่มกิจกรรมใหม่ -->
     <div class="modal-backdrop" id="add-modal">
         <div class="modal-dialog">
             <div class="modal-header">
@@ -613,7 +608,7 @@
                     <div class="form-field">
                         <label for="act-gallery">รูปภาพเพิ่มเติมในอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</label>
                         <input type="file" id="act-gallery" accept="image/*" multiple>
-                        <div class="form-hint">สามารถกด Ctrl หรือลากคลุมเพื่อเลือกรูปภาพหลายรูปพร้อมกันได้</div>
+                        <div class="form-hint">แนะนำไม่เกิน 6–8 รูปต่อกิจกรรม เพื่อความรวดเร็วในการอัปโหลดขึ้นระบบ</div>
                     </div>
 
                     <button type="submit" class="btn-primary" id="save-act-btn">บันทึกและเผยแพร่กิจกรรม</button>
@@ -622,58 +617,51 @@
         </div>
     </div>
 
-    <!-- Lightbox ขยายรูปเต็มจอ -->
     <div class="lightbox" id="lightbox">
         <img src="" alt="ภาพขยาย" id="lightbox-img">
     </div>
 
     <script>
-        // 1. ตั้งค่ารหัสผ่านแอดมิน และคีย์จัดเก็บข้อมูล
-        const ADMIN_PASS = 'smsc2569';
-        const STORAGE_KEY = 'smsc_activities_2569';
+        // ใส่ URL ของ Google Apps Script ที่คัดลอกมาจากขั้นตอนที่ 1
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrjywRa4zmuG-laF4hTGSp17Hl0myXiRxRnEUQdlHLKV6vXvz8iGsUHhh4vjPHdAXf8A/exec';
 
-        // 2. ข้อมูลกิจกรรมเริ่มต้น (แสดงผลทันทีเมื่อเปิดเว็บครั้งแรก)
-        const defaultActivities = [
-            {
-                id: 'act-1',
-                date: 'ปีการศึกษา 2569',
-                title: 'คณะกรรมการสภานักเรียนโรงเรียนสตรีมารดาพิทักษ์ ประจำปีการศึกษา 2569',
-                desc: 'คณะกรรมการสภานักเรียนโรงเรียนสตรีมารดาพิทักษ์ พร้อมปฏิบัติหน้าที่เป็นสื่อกลางระหว่างนักเรียนกับคณะผู้บริหารและคุณครู เพื่อร่วมกันพัฒนาโรงเรียนและจัดกิจกรรมสร้างสรรค์ตลอดปีการศึกษา 2569',
-                cover: 'images/background1.png',
-                gallery: ['images/background1.png', 'images/background2.png', 'images/background3.png']
-            }
-        ];
+        let activities = [];
+        let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
+        let isAdmin = adminPassword !== '';
 
-        // โหลดข้อมูลจาก localStorage (หากยังไม่มีให้ใช้ค่าเริ่มต้น)
-        let activities = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultActivities;
-        let isAdmin = sessionStorage.getItem('smsc_is_admin') === 'true';
-
-        // เปลี่ยนแถบเมนูเมื่อเลื่อนหน้าจอ
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 80) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            if (window.scrollY > 80) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
         });
 
-        // แสดงผลรายการกิจกรรม
         const activityGrid = document.getElementById('activity-grid');
+
+        // โหลดข้อมูลกิจกรรมจาก Google Sheets
+        async function loadActivities() {
+            try {
+                const res = await fetch(SCRIPT_URL + '?type=activities');
+                activities = await res.json();
+                renderActivities();
+            } catch (err) {
+                activityGrid.innerHTML = '<div class="loading-state">ไม่สามารถโหลดข้อมูลกิจกรรมได้ กรุณารีเฟรชหน้าเว็บอีกครั้ง</div>';
+            }
+        }
+
         function renderActivities() {
             activityGrid.innerHTML = '';
 
             if (activities.length === 0) {
-                activityGrid.innerHTML = '<p style="color:#6b7280; grid-column: 1/-1;">ยังไม่มีรายการกิจกรรมในขณะนี้</p>';
+                activityGrid.innerHTML = '<div class="loading-state">ยังไม่มีรายการกิจกรรมในขณะนี้</div>';
                 return;
             }
 
-            activities.forEach((item, index) => {
+            activities.forEach((item) => {
                 const totalPhotos = item.gallery && item.gallery.length > 0 ? item.gallery.length : 1;
                 const card = document.createElement('article');
                 card.className = 'activity-item';
                 card.innerHTML = `
-                    <button type="button" class="admin-delete-btn" data-index="${index}">ลบรายการ</button>
+                    <button type="button" class="admin-delete-btn" data-id="${item.id}">ลบรายการ</button>
                     <div class="activity-thumb">
                         <img src="${item.cover}" alt="${item.title}">
                         <span class="photo-count-badge">${totalPhotos} รูปภาพ</span>
@@ -684,20 +672,40 @@
                     <span class="read-more-link">ดูรายละเอียดและรูปภาพ →</span>
                 `;
 
-                // คลิกเปิดดูรายละเอียด (ยกเว้นปุ่มลบ)
                 card.addEventListener('click', (e) => {
                     if (e.target.classList.contains('admin-delete-btn')) return;
                     openDetailModal(item);
                 });
 
-                // ปุ่มลบกิจกรรม
                 const delBtn = card.querySelector('.admin-delete-btn');
-                delBtn.addEventListener('click', (e) => {
+                delBtn.addEventListener('click', async (e) => {
                     e.stopPropagation();
-                    if (confirm('ต้องการลบกิจกรรม "' + item.title + '" ใช่หรือไม่?')) {
-                        activities.splice(index, 1);
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
-                        renderActivities();
+                    if (!confirm('ต้องการลบกิจกรรม "' + item.title + '" ใช่หรือไม่?')) return;
+                    delBtn.disabled = true;
+                    delBtn.textContent = 'กำลังลบ...';
+
+                    try {
+                        const res = await fetch(SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                type: 'activities',
+                                action: 'delete',
+                                password: adminPassword,
+                                id: item.id
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.status === 'success') {
+                            await loadActivities();
+                        } else {
+                            alert(data.message || 'รหัสผ่านไม่ถูกต้อง');
+                            delBtn.disabled = false;
+                            delBtn.textContent = 'ลบรายการ';
+                        }
+                    } catch (err) {
+                        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                        delBtn.disabled = false;
+                        delBtn.textContent = 'ลบรายการ';
                     }
                 });
 
@@ -705,7 +713,6 @@
             });
         }
 
-        // เปิดหน้าต่างอ่านรายละเอียดและอัลบั้มรูป
         const detailModal = document.getElementById('detail-modal');
         const detailModalBody = document.getElementById('detail-modal-body');
 
@@ -724,7 +731,6 @@
             detailModal.classList.add('open');
         }
 
-        // ขยายรูปเต็มจอ
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         window.openLightbox = function(src) {
@@ -733,7 +739,6 @@
         };
         lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-        // ปิด Modal ทั้งหมด
         document.querySelectorAll('.close-modal-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.getElementById(btn.dataset.close).classList.remove('open');
@@ -746,9 +751,7 @@
             });
         });
 
-        // ระบบแอดมิน (ล็อกอิน / ออกจากระบบ / อัปเดต UI)
         const openAddBtn = document.getElementById('open-add-btn');
-        const exportBtn = document.getElementById('export-btn');
         const logoutBtn = document.getElementById('logout-btn');
         const yearLabel = document.getElementById('year-label');
 
@@ -756,32 +759,28 @@
             if (isAdmin) {
                 document.body.classList.add('is-admin');
                 openAddBtn.style.display = 'inline-block';
-                exportBtn.style.display = 'inline-block';
                 logoutBtn.style.display = 'inline-block';
                 yearLabel.style.display = 'none';
             } else {
                 document.body.classList.remove('is-admin');
                 openAddBtn.style.display = 'none';
-                exportBtn.style.display = 'none';
                 logoutBtn.style.display = 'none';
                 yearLabel.style.display = 'inline-block';
             }
         }
 
         document.getElementById('admin-login-trigger').addEventListener('click', () => {
-            if (isAdmin) {
-                document.getElementById('add-modal').classList.add('open');
-            } else {
-                document.getElementById('login-modal').classList.add('open');
-            }
+            if (isAdmin) document.getElementById('add-modal').classList.add('open');
+            else document.getElementById('login-modal').classList.add('open');
         });
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pass = document.getElementById('admin-password').value;
-            if (pass === ADMIN_PASS) {
+            if (pass === 'smsc2569') {
+                adminPassword = pass;
                 isAdmin = true;
-                sessionStorage.setItem('smsc_is_admin', 'true');
+                sessionStorage.setItem('smsc_admin_pass', pass);
                 document.getElementById('login-modal').classList.remove('open');
                 document.getElementById('login-form').reset();
                 updateAdminUI();
@@ -792,7 +791,8 @@
 
         logoutBtn.addEventListener('click', () => {
             isAdmin = false;
-            sessionStorage.removeItem('smsc_is_admin');
+            adminPassword = '';
+            sessionStorage.removeItem('smsc_admin_pass');
             updateAdminUI();
         });
 
@@ -800,7 +800,6 @@
             document.getElementById('add-modal').classList.add('open');
         });
 
-        // ฟังก์ชันย่อขนาดรูปภาพอัตโนมัติก่อนบันทึก (ป้องกันพื้นที่เต็ม)
         function compressImage(file, maxWidth = 1000, quality = 0.78) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -826,12 +825,11 @@
             });
         }
 
-        // บันทึกกิจกรรมใหม่
         document.getElementById('add-activity-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const saveBtn = document.getElementById('save-act-btn');
             saveBtn.disabled = true;
-            saveBtn.textContent = 'กำลังประมวลผลรูปภาพ...';
+            saveBtn.textContent = 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...';
 
             try {
                 const title = document.getElementById('act-title').value;
@@ -857,31 +855,34 @@
                     gallery: galleryData
                 };
 
-                activities.unshift(newActivity);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
-                renderActivities();
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        type: 'activities',
+                        action: 'add',
+                        password: adminPassword,
+                        item: newActivity
+                    })
+                });
+                const result = await res.json();
 
-                document.getElementById('add-activity-form').reset();
-                document.getElementById('add-modal').classList.remove('open');
+                if (result.status === 'success') {
+                    document.getElementById('add-activity-form').reset();
+                    document.getElementById('add-modal').classList.remove('open');
+                    await loadActivities();
+                } else {
+                    alert(result.message || 'เกิดข้อผิดพลาดในการบันทึก');
+                }
             } catch (err) {
-                alert('ไม่สามารถบันทึกรูปภาพได้ เนื่องจากขนาดไฟล์รวมใหญ่เกินไป กรุณาลดจำนวนรูปภาพลง');
+                alert('เกิดข้อผิดพลาดในการอัปโหลด กรุณาลองใหม่อีกครั้ง');
             } finally {
                 saveBtn.disabled = false;
                 saveBtn.textContent = 'บันทึกและเผยแพร่กิจกรรม';
             }
         });
 
-        // คัดลอกโค้ดข้อมูลสำหรับอัปเดตลงไฟล์ถาวร
-        exportBtn.addEventListener('click', () => {
-            const codeText = 'const defaultActivities = ' + JSON.stringify(activities, null, 4) + ';';
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert('คัดลอกโค้ดข้อมูลกิจกรรมเรียบร้อยแล้ว นำไปวางทับตัวแปร defaultActivities ในไฟล์ index.html เพื่ออัปเดตถาวรได้เลยครับ');
-            });
-        });
-
-        // เริ่มต้นทำงาน
         updateAdminUI();
-        renderActivities();
+        loadActivities();
     </script>
 
 </body>

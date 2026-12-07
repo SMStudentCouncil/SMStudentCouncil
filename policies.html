@@ -33,7 +33,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ================= 1. แถบเมนูด้านบน (เหมือนทุกหน้า 100%) ================= */
+        /* ================= 1. แถบเมนูด้านบน ================= */
         .navbar {
             background-color: #ffffff;
             padding: 16px 48px;
@@ -86,7 +86,7 @@
             transform: translateY(1px);
         }
 
-        /* ================= 2. แบนเนอร์ด้านบน (ธีมเดียวกับทุกหน้า) ================= */
+        /* ================= 2. แบนเนอร์ด้านบน ================= */
         .page-hero {
             position: relative;
             margin-top: 68px;
@@ -221,21 +221,21 @@
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 16px;
-            padding-bottom: 18px;
+            padding-bottom: 20px;
             border-bottom: 1px solid var(--line-color);
-            margin-bottom: 40px;
+            margin-bottom: 44px;
         }
 
         .section-head h2 {
-            font-size: 1.65rem;
+            font-size: 1.85rem;
             font-weight: 700;
             color: var(--text-dark);
-            margin: 0 0 4px;
+            margin: 0 0 6px;
             letter-spacing: -0.01em;
         }
 
         .section-head p {
-            font-size: 0.92rem;
+            font-size: 0.96rem;
             color: var(--text-muted);
             margin: 0;
         }
@@ -248,12 +248,11 @@
         }
 
         .section-tag {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--brand-blue);
         }
 
-        /* ================= 5. หน้าต่างพื้นที่รอลงนโยบาย ================= */
         .policy-placeholder {
             border: 1px dashed #cbd5e1;
             background-color: var(--bg-subtle);
@@ -290,44 +289,98 @@
             word-break: keep-all;
         }
 
-        /* ================= 6. รายการนโยบายแบบ Swiss Editorial ================= */
-        .policy-list {
+        /* ================= 5. ตารางแสดงนโยบาย 3 คอลัมน์ (เหมือนหน้ากิจกรรมล่าสุด) ================= */
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 32px;
+        }
+
+        .policy-card {
+            position: relative;
             display: flex;
             flex-direction: column;
-        }
-
-        .policy-row {
-            position: relative;
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 56px;
-            padding: 36px 0;
+            cursor: pointer;
             border-bottom: 1px solid var(--line-color);
+            padding-bottom: 28px;
         }
 
-        .policy-row:first-child {
-            padding-top: 4px;
+        .policy-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 18px;
         }
 
-        .policy-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
+        .policy-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
         }
 
-        .policy-meta .policy-num {
-            font-size: 0.88rem;
-            font-weight: 700;
+        .policy-card:hover .policy-thumb img {
+            transform: scale(1.03);
+        }
+
+        /* กรณีไม่ได้อัปโหลดรูปภาพ จะแสดงหน้าปกกราฟิกเรียบหรูแทน */
+        .policy-no-cover {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
             color: var(--brand-blue);
-            margin-bottom: 8px;
         }
 
-        .policy-meta h3 {
-            font-size: 1.2rem;
+        .policy-no-cover img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            margin-bottom: 8px;
+            opacity: 0.85;
+        }
+
+        .policy-no-cover span {
+            font-size: 0.82rem;
             font-weight: 700;
-            color: var(--text-dark);
-            margin: 0 0 14px;
-            line-height: 1.45;
-            word-break: keep-all;
+            letter-spacing: 0.02em;
+        }
+
+        .photo-count-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(15, 23, 42, 0.82);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .policy-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .policy-cat-text {
+            font-size: 0.84rem;
+            color: var(--brand-blue);
+            font-weight: 700;
         }
 
         /* ป้ายสถานะ 3 ระดับ */
@@ -335,9 +388,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 3px;
             border: 1px solid transparent;
         }
@@ -376,92 +429,82 @@
             background-color: #15803d;
         }
 
-        .policy-detail p {
-            font-size: 1.05rem;
-            line-height: 1.95;
+        .policy-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.45;
+            margin: 0 0 10px;
+            word-break: keep-all;
+            transition: color 0.2s;
+        }
+
+        .policy-card:hover .policy-card-title {
+            color: var(--brand-blue);
+        }
+
+        .policy-excerpt {
+            font-size: 0.95rem;
             color: var(--text-body);
-            margin: 0;
-            white-space: pre-line;
+            line-height: 1.7;
+            margin: 0 0 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             word-break: keep-all;
         }
 
-        /* ตารางรูปภาพตัวอย่าง 3 ช่องในแต่ละนโยบาย */
-        .policy-gallery-strip {
-            margin-top: 22px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            max-width: 660px;
-        }
-
-        .policy-thumb-card {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            border: 1px solid var(--line-color);
-            border-radius: 4px;
-            overflow: hidden;
-            background-color: var(--bg-subtle);
-            cursor: pointer;
-        }
-
-        .policy-thumb-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.35s ease;
-        }
-
-        .policy-thumb-card:hover img {
-            transform: scale(1.04);
-        }
-
-        /* แถบทับรูปที่ 3 เมื่อมีรูปมากกว่า 3 รูป */
-        .more-photos-overlay {
-            position: absolute;
-            inset: 0;
-            background-color: rgba(15, 23, 42, 0.68);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
+        .read-more-link {
+            margin-top: auto;
+            font-size: 0.88rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .view-all-photos-btn {
-            display: inline-block;
-            margin-top: 12px;
-            background: none;
-            border: none;
-            padding: 0;
             color: var(--brand-blue);
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
         }
 
-        .view-all-photos-btn:hover {
-            text-decoration: underline;
-        }
-
-        .policy-admin-controls {
+        /* ปุ่มแก้ไขและลบมุมบนซ้ายสำหรับการ์ดในโหมดแอดมิน */
+        .admin-card-actions {
             display: none;
-            margin-top: 18px;
-            gap: 8px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            gap: 6px;
         }
 
-        body.is-admin .policy-admin-controls {
+        body.is-admin .admin-card-actions {
             display: flex;
         }
 
-        /* ปุ่มแอดมิน */
+        .admin-mini-edit {
+            background-color: rgba(15, 23, 42, 0.88);
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .admin-mini-del {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        /* ปุ่มหลัก */
         .btn-primary {
             background-color: var(--brand-blue);
             color: #ffffff;
             border: none;
-            padding: 9px 18px;
+            padding: 10px 18px;
             font-size: 0.9rem;
             font-weight: 600;
             border-radius: 4px;
@@ -482,8 +525,8 @@
             background-color: #ffffff;
             color: var(--text-dark);
             border: 1px solid #cbd5e1;
-            padding: 8px 14px;
-            font-size: 0.85rem;
+            padding: 9px 16px;
+            font-size: 0.88rem;
             font-weight: 600;
             border-radius: 4px;
             cursor: pointer;
@@ -495,23 +538,7 @@
             color: var(--brand-blue);
         }
 
-        .btn-danger {
-            background-color: #ffffff;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-            padding: 8px 14px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-danger:hover {
-            background-color: #fef2f2;
-        }
-
-        /* ================= 7. ส่วนท้ายเว็บ & Modal แอดมิน / อัลบั้ม ================= */
+        /* ================= 6. ส่วนท้ายเว็บ & Modal ================= */
         .site-footer {
             background-color: var(--bg-subtle);
             border-top: 1px solid var(--line-color);
@@ -563,7 +590,7 @@
         .modal-dialog {
             background-color: #ffffff;
             width: 100%;
-            max-width: 780px;
+            max-width: 860px;
             border-radius: 4px;
             border: 1px solid var(--line-color);
             overflow: hidden;
@@ -604,6 +631,79 @@
             padding: 28px;
         }
 
+        /* รายละเอียดนโยบายใน Modal (เหมือนหน้ากิจกรรม) */
+        .detail-top-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .detail-cat {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+        }
+
+        .detail-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 0 0 18px;
+            color: var(--text-dark);
+            word-break: keep-all;
+        }
+
+        .detail-cover {
+            width: 100%;
+            max-height: 440px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--line-color);
+            margin-bottom: 22px;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .detail-desc {
+            font-size: 1.04rem;
+            line-height: 1.9;
+            color: var(--text-body);
+            white-space: pre-line;
+            margin: 0 0 32px;
+            word-break: keep-all;
+        }
+
+        .gallery-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line-color);
+            margin: 0 0 18px;
+        }
+
+        .detail-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .detail-gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--line-color);
+            cursor: zoom-in;
+            transition: opacity 0.2s;
+        }
+
+        .detail-gallery img:hover {
+            opacity: 0.88;
+        }
+
+        /* ฟอร์มแอดมิน */
         .form-field {
             margin-bottom: 18px;
         }
@@ -648,7 +748,6 @@
             margin-top: 4px;
         }
 
-        /* ตารางตัวอย่างรูปภาพในฟอร์มแอดมิน (ลบทีละรูปได้) */
         .admin-preview-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -672,6 +771,18 @@
             display: block;
         }
 
+        .cover-tag {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            background-color: var(--brand-blue);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
         .remove-single-img {
             position: absolute;
             top: 4px;
@@ -689,28 +800,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        /* ตารางรูปภาพใน Modal อัลบั้ม */
-        .album-modal-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-top: 20px;
-        }
-
-        .album-modal-grid img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid var(--line-color);
-            cursor: zoom-in;
-            transition: opacity 0.2s;
-        }
-
-        .album-modal-grid img:hover {
-            opacity: 0.88;
         }
 
         /* Lightbox ขยายรูปเต็มจอ */
@@ -736,11 +825,9 @@
             object-fit: contain;
         }
 
-        /* รองรับหน้าจอแท็บเล็ตและมือถือ */
         @media (max-width: 960px) {
-            .policy-row {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .policy-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
@@ -776,15 +863,13 @@
             .content-wrapper {
                 padding: 12px 20px 80px;
             }
-            .policy-placeholder {
-                min-height: 280px;
-                padding: 44px 20px;
+            .policy-grid {
+                grid-template-columns: 1fr;
             }
-            .policy-gallery-strip {
+            .detail-gallery {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .admin-preview-grid,
-            .album-modal-grid {
+            .admin-preview-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -792,7 +877,6 @@
 </head>
 <body>
 
-    <!-- แถบเมนูนำทาง -->
     <nav class="navbar">
         <a href="index.html" class="nav-brand">
             <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
@@ -812,7 +896,6 @@
         </ul>
     </nav>
 
-    <!-- แบนเนอร์ภาพ background4 -->
     <header class="page-hero">
         <div class="hero-center-group">
             <div class="hero-crest">
@@ -828,7 +911,6 @@
         </div>
     </header>
 
-    <!-- แถบนำทางหมวดหมู่ -->
     <div class="category-bar">
         <div class="category-inner">
             <div class="category-tabs">
@@ -838,31 +920,24 @@
         </div>
     </div>
 
-    <!-- พื้นที่เนื้อหาหลัก -->
     <main class="content-wrapper">
-
         <section class="content-section-block" id="policy-board">
             <div class="section-head">
                 <div>
                     <h2>นโยบายและแนวทางการดำเนินงาน</h2>
-                    <p>รายละเอียดนโยบายและติดตามสถานะการดำเนินงานของคณะกรรมการสภานักเรียน</p>
+                    <p>คลิกที่นโยบายแต่ละรายการเพื่ออ่านรายละเอียดฉบับเต็มและติดตามความคืบหน้า</p>
                 </div>
                 <div class="head-actions">
-                    <span class="section-tag" id="policy-status-tag">อยู่ระหว่างการอัปเดตข้อมูล</span>
+                    <span class="section-tag" id="policy-status-tag">กำลังโหลดข้อมูล...</span>
                     <button type="button" class="btn-primary" id="open-add-policy-btn" style="display: none;">+ เพิ่มนโยบายใหม่</button>
-                    <button type="button" class="btn-outline" id="export-policy-btn" style="display: none;">คัดลอกโค้ดข้อมูลสำหรับอัปเดตเว็บ</button>
                     <button type="button" class="btn-outline" id="logout-policy-btn" style="display: none;">ออกจากโหมดแอดมิน</button>
                 </div>
             </div>
 
-            <!-- พื้นที่แสดงผลนโยบาย (หรือหน้าต่างว่างเมื่อยังไม่มีนโยบาย) -->
             <div id="policy-container"></div>
-
         </section>
-
     </main>
 
-    <!-- ส่วนท้ายเว็บ -->
     <footer class="site-footer">
         <div class="footer-inner">
             <span>คณะกรรมการสภานักเรียน โรงเรียนสตรีมารดาพิทักษ์</span>
@@ -870,7 +945,18 @@
         </div>
     </footer>
 
-    <!-- Modal 1: ล็อกอินแอดมิน -->
+    <!-- Modal 1: อ่านรายละเอียดนโยบายและดูรูปภาพทั้งหมด -->
+    <div class="modal-backdrop" id="detail-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>รายละเอียดนโยบาย</h3>
+                <button type="button" class="close-modal-btn" data-close="detail-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal 2: ล็อกอินแอดมิน -->
     <div class="modal-backdrop" id="login-modal">
         <div class="modal-dialog small-dialog">
             <div class="modal-header">
@@ -889,7 +975,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: เพิ่ม / แก้ไขนโยบาย -->
+    <!-- Modal 3: เพิ่ม / แก้ไขนโยบาย -->
     <div class="modal-backdrop" id="policy-modal">
         <div class="modal-dialog">
             <div class="modal-header">
@@ -898,7 +984,7 @@
             </div>
             <div class="modal-body">
                 <form id="policy-form">
-                    <input type="hidden" id="edit-index" value="-1">
+                    <input type="hidden" id="edit-id" value="">
 
                     <div class="form-field">
                         <label for="pol-status">สถานะการดำเนินงาน</label>
@@ -925,9 +1011,9 @@
                     </div>
 
                     <div class="form-field">
-                        <label for="pol-images">รูปภาพประกอบนโยบาย (เลือกได้หลายรูปพร้อมกัน)</label>
+                        <label for="pol-images">รูปภาพประกอบนโยบาย (รูปแรกจะเป็นภาพหน้าปกหลัก)</label>
                         <input type="file" id="pol-images" accept="image/*" multiple>
-                        <div class="form-hint">สามารถกด Ctrl หรือลากคลุมเพื่อเลือกรูปภาพหลายรูปพร้อมกันได้</div>
+                        <div class="form-hint">เลือกได้หลายรูปพร้อมกัน รูปแรกสุดจะแสดงเป็นภาพปกบนการ์ดนโยบาย</div>
                         <div class="admin-preview-grid" id="admin-preview-grid"></div>
                     </div>
 
@@ -937,56 +1023,39 @@
         </div>
     </div>
 
-    <!-- Modal 3: ดูรูปภาพทั้งหมดของนโยบาย -->
-    <div class="modal-backdrop" id="album-modal">
-        <div class="modal-dialog">
-            <div class="modal-header">
-                <h3 id="album-modal-title">ภาพประกอบนโยบาย</h3>
-                <button type="button" class="close-modal-btn" data-close="album-modal">&times;</button>
-            </div>
-            <div class="modal-body" id="album-modal-body"></div>
-        </div>
-    </div>
-
-    <!-- Lightbox ขยายรูปเต็มจอ -->
     <div class="lightbox" id="lightbox">
         <img src="" alt="ภาพขยาย" id="lightbox-img">
     </div>
 
     <script>
-        // 1. ตั้งค่ารหัสผ่านแอดมิน และคีย์จัดเก็บข้อมูล (ใช้รหัสเดียวกับหน้าแรก)
-        const ADMIN_PASS = 'smsc2569';
-        const STORAGE_KEY = 'smsc_policies_2569';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrjywRa4zmuG-laF4hTGSp17Hl0myXiRxRnEUQdlHLKV6vXvz8iGsUHhh4vjPHdAXf8A/exec';
 
-        // 2. ข้อมูลนโยบายเริ่มต้น (เว้นว่างไว้เพื่อแสดงหน้าต่างรอลงข้อมูล)
-        const defaultPolicies = [];
-
-        let policies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultPolicies;
-        let isAdmin = sessionStorage.getItem('smsc_is_admin') === 'true';
+        let policies = [];
+        let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
+        let isAdmin = adminPassword !== '';
         let currentFormImages = [];
 
         const policyContainer = document.getElementById('policy-container');
         const statusTag = document.getElementById('policy-status-tag');
 
-        // แปลงรหัสสถานะเป็นป้ายแสดงผล
         function getStatusBadgeHTML(status) {
-            if (status === 'progress') {
-                return '<span class="status-badge status-progress">กำลังดำเนินการ</span>';
-            }
-            if (status === 'done') {
-                return '<span class="status-badge status-done">เสร็จสิ้น</span>';
-            }
+            if (status === 'progress') return '<span class="status-badge status-progress">กำลังดำเนินการ</span>';
+            if (status === 'done') return '<span class="status-badge status-done">เสร็จสิ้น</span>';
             return '<span class="status-badge status-pending">ยังไม่เริ่ม</span>';
         }
 
-        // ดึงรายการรูปภาพทั้งหมดของแต่ละนโยบาย (รองรับทั้งข้อมูลเก่าและใหม่)
-        function getPolicyImages(item) {
-            if (Array.isArray(item.images) && item.images.length > 0) return item.images;
-            if (item.image) return [item.image];
-            return [];
+        // โหลดข้อมูลนโยบายจาก Google Sheets
+        async function loadPolicies() {
+            try {
+                const res = await fetch(SCRIPT_URL + '?type=policies');
+                policies = await res.json();
+                renderPolicies();
+            } catch (err) {
+                statusTag.textContent = 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้';
+            }
         }
 
-        // แสดงผลหน้าต่างเปล่าหรือรายการนโยบาย
+        // แสดงผลนโยบายรูปแบบการ์ด 3 คอลัมน์มีภาพหลักเหมือนหน้ากิจกรรมล่าสุด
         function renderPolicies() {
             if (policies.length === 0) {
                 statusTag.textContent = 'อยู่ระหว่างการอัปเดตข้อมูล';
@@ -1001,105 +1070,126 @@
             }
 
             statusTag.textContent = `จำนวน ${policies.length} นโยบายหลัก`;
-            const listEl = document.createElement('div');
-            listEl.className = 'policy-list';
+            const gridEl = document.createElement('div');
+            gridEl.className = 'policy-grid';
 
             policies.forEach((item, index) => {
                 const numStr = String(index + 1).padStart(2, '0');
-                const imgs = getPolicyImages(item);
-                let gallerySectionHTML = '';
+                const imgs = Array.isArray(item.images) ? item.images : [];
+                const hasCover = imgs.length > 0;
 
-                if (imgs.length > 0) {
-                    const previewImgs = imgs.slice(0, 3);
-                    const remaining = imgs.length - 3;
+                const thumbContentHTML = hasCover
+                    ? `<img src="${imgs[0]}" alt="${item.title}">
+                       <span class="photo-count-badge">${imgs.length} รูปภาพ</span>`
+                    : `<div class="policy-no-cover">
+                           <img src="images/logoschool.png" alt="ตราโรงเรียน">
+                           <span>นโยบายที่ ${numStr}</span>
+                       </div>`;
 
-                    const cardsHTML = previewImgs.map((src, i) => {
-                        const isLastWithMore = (i === 2 && remaining > 0);
-                        const overlayHTML = isLastWithMore
-                            ? `<div class="more-photos-overlay">+${remaining} รูป</div>`
-                            : '';
-                        const clickAction = isLastWithMore
-                            ? `openAlbumModal(${index})`
-                            : `openLightbox('${src}')`;
-
-                        return `
-                            <div class="policy-thumb-card" onclick="${clickAction}">
-                                <img src="${src}" alt="${item.title}">
-                                ${overlayHTML}
-                            </div>
-                        `;
-                    }).join('');
-
-                    const viewAllBtnHTML = imgs.length > 1
-                        ? `<button type="button" class="view-all-photos-btn" onclick="openAlbumModal(${index})">ดูรูปภาพทั้งหมด (${imgs.length} รูป) →</button>`
-                        : '';
-
-                    gallerySectionHTML = `
-                        <div class="policy-gallery-strip">${cardsHTML}</div>
-                        ${viewAllBtnHTML}
-                    `;
-                }
-
-                const row = document.createElement('article');
-                row.className = 'policy-row';
-                row.innerHTML = `
-                    <div class="policy-meta">
-                        <div class="policy-num">นโยบายที่ ${numStr} • ${item.category}</div>
-                        <h3>${item.title}</h3>
+                const card = document.createElement('article');
+                card.className = 'policy-card';
+                card.innerHTML = `
+                    <div class="admin-card-actions">
+                        <button type="button" class="admin-mini-edit" data-index="${index}">แก้ไข</button>
+                        <button type="button" class="admin-mini-del" data-id="${item.id}" data-title="${item.title}">ลบ</button>
+                    </div>
+                    <div class="policy-thumb">
+                        ${thumbContentHTML}
+                    </div>
+                    <div class="policy-top-meta">
+                        <span class="policy-cat-text">นโยบายที่ ${numStr} • ${item.category}</span>
                         ${getStatusBadgeHTML(item.status)}
-                        <div class="policy-admin-controls">
-                            <button type="button" class="btn-outline edit-pol-btn" data-index="${index}">แก้ไข</button>
-                            <button type="button" class="btn-danger del-pol-btn" data-index="${index}">ลบ</button>
-                        </div>
                     </div>
-                    <div class="policy-detail">
-                        <p>${item.desc}</p>
-                        ${gallerySectionHTML}
-                    </div>
+                    <h3 class="policy-card-title">${item.title}</h3>
+                    <p class="policy-excerpt">${item.desc}</p>
+                    <span class="read-more-link">ดูรายละเอียดนโยบาย →</span>
                 `;
-                listEl.appendChild(row);
+
+                // คลิกที่การ์ดเพื่อเปิดอ่านรายละเอียดฉบับเต็มและดูรูปภาพทั้งหมด
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.admin-card-actions')) return;
+                    openDetailModal(index);
+                });
+
+                // ปุ่มแก้ไข
+                card.querySelector('.admin-mini-edit').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditModal(index);
+                });
+
+                // ปุ่มลบ
+                const delBtn = card.querySelector('.admin-mini-del');
+                delBtn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (!confirm('ต้องการลบนโยบาย "' + item.title + '" ใช่หรือไม่?')) return;
+                    delBtn.disabled = true;
+                    delBtn.textContent = 'กำลังลบ...';
+
+                    try {
+                        const res = await fetch(SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                type: 'policies',
+                                action: 'delete',
+                                password: adminPassword,
+                                id: item.id
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.status === 'success') {
+                            await loadPolicies();
+                        } else {
+                            alert(data.message || 'รหัสผ่านไม่ถูกต้อง');
+                            delBtn.disabled = false;
+                            delBtn.textContent = 'ลบ';
+                        }
+                    } catch (err) {
+                        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                        delBtn.disabled = false;
+                        delBtn.textContent = 'ลบ';
+                    }
+                });
+
+                gridEl.appendChild(card);
             });
 
             policyContainer.innerHTML = '';
-            policyContainer.appendChild(listEl);
-
-            // ผูกปุ่มแก้ไขและลบ
-            document.querySelectorAll('.edit-pol-btn').forEach(btn => {
-                btn.addEventListener('click', () => openEditModal(Number(btn.dataset.index)));
-            });
-
-            document.querySelectorAll('.del-pol-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const idx = Number(btn.dataset.index);
-                    if (confirm('ต้องการลบนโยบาย "' + policies[idx].title + '" ใช่หรือไม่?')) {
-                        policies.splice(idx, 1);
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(policies));
-                        renderPolicies();
-                    }
-                });
-            });
+            policyContainer.appendChild(gridEl);
         }
 
-        // เปิดหน้าต่างอัลบั้มรูปทั้งหมดของนโยบาย
-        const albumModal = document.getElementById('album-modal');
-        const albumModalTitle = document.getElementById('album-modal-title');
-        const albumModalBody = document.getElementById('album-modal-body');
+        // เปิดหน้าต่างอ่านรายละเอียดนโยบายและดูรูปภาพทั้งหมด
+        const detailModal = document.getElementById('detail-modal');
+        const detailModalBody = document.getElementById('detail-modal-body');
 
-        window.openAlbumModal = function(index) {
+        function openDetailModal(index) {
             const item = policies[index];
-            const imgs = getPolicyImages(item);
-            albumModalTitle.textContent = item.title;
+            const numStr = String(index + 1).padStart(2, '0');
+            const imgs = Array.isArray(item.images) ? item.images : [];
 
-            const gridHTML = imgs.map(src => `<img src="${src}" alt="${item.title}" onclick="openLightbox('${src}')">`).join('');
-            albumModalBody.innerHTML = `
-                <div style="margin-bottom: 12px;">${getStatusBadgeHTML(item.status)}</div>
-                <p style="font-size: 0.98rem; line-height: 1.85; color: #374151; white-space: pre-line; margin: 0;">${item.desc}</p>
-                <div class="album-modal-grid">${gridHTML}</div>
+            const coverHTML = imgs.length > 0
+                ? `<img src="${imgs[0]}" alt="${item.title}" class="detail-cover" onclick="openLightbox('${imgs[0]}')">`
+                : '';
+
+            const gallerySectionHTML = imgs.length > 0
+                ? `<div class="gallery-title">ภาพประกอบและผลการดำเนินงาน (${imgs.length} ภาพ)</div>
+                   <div class="detail-gallery">
+                       ${imgs.map(src => `<img src="${src}" alt="${item.title}" onclick="openLightbox('${src}')">`).join('')}
+                   </div>`
+                : '';
+
+            detailModalBody.innerHTML = `
+                <div class="detail-top-bar">
+                    <span class="detail-cat">นโยบายที่ ${numStr} • ${item.category}</span>
+                    ${getStatusBadgeHTML(item.status)}
+                </div>
+                <h2 class="detail-title">${item.title}</h2>
+                ${coverHTML}
+                <p class="detail-desc">${item.desc}</p>
+                ${gallerySectionHTML}
             `;
-            albumModal.classList.add('open');
-        };
+            detailModal.classList.add('open');
+        }
 
-        // Lightbox ขยายรูปเต็มจอ
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         window.openLightbox = function(src) {
@@ -1108,7 +1198,6 @@
         };
         lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-        // ย่อขนาดรูปภาพก่อนบันทึก
         function compressImage(file, maxWidth = 960, quality = 0.76) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -1134,7 +1223,6 @@
             });
         }
 
-        // แสดงรูปตัวอย่างทั้งหมดในฟอร์มแอดมิน
         const polImagesInput = document.getElementById('pol-images');
         const adminPreviewGrid = document.getElementById('admin-preview-grid');
 
@@ -1143,9 +1231,11 @@
             currentFormImages.forEach((src, i) => {
                 const box = document.createElement('div');
                 box.className = 'admin-preview-item';
+                const coverBadge = i === 0 ? '<span class="cover-tag">ภาพปกหลัก</span>' : '';
                 box.innerHTML = `
                     <img src="${src}" alt="รูปที่ ${i + 1}">
-                    <button type="button" class="remove-single-img" title="ลบรูปนี้" data-img-index="${i}">&times;</button>
+                    ${coverBadge}
+                    <button type="button" class="remove-single-img" title="ลบรูปนี้">&times;</button>
                 `;
                 box.querySelector('.remove-single-img').addEventListener('click', () => {
                     currentFormImages.splice(i, 1);
@@ -1158,7 +1248,6 @@
         polImagesInput.addEventListener('change', async (e) => {
             const files = Array.from(e.target.files);
             if (files.length === 0) return;
-
             for (const file of files) {
                 const compressed = await compressImage(file);
                 currentFormImages.push(compressed);
@@ -1167,41 +1256,35 @@
             renderAdminPreviews();
         });
 
-        // ระบบแอดมิน
         const openAddBtn = document.getElementById('open-add-policy-btn');
-        const exportBtn = document.getElementById('export-policy-btn');
         const logoutBtn = document.getElementById('logout-policy-btn');
 
         function updateAdminUI() {
             if (isAdmin) {
                 document.body.classList.add('is-admin');
                 openAddBtn.style.display = 'inline-block';
-                exportBtn.style.display = 'inline-block';
                 logoutBtn.style.display = 'inline-block';
                 statusTag.style.display = 'none';
             } else {
                 document.body.classList.remove('is-admin');
                 openAddBtn.style.display = 'none';
-                exportBtn.style.display = 'none';
                 logoutBtn.style.display = 'none';
                 statusTag.style.display = 'inline-block';
             }
         }
 
         document.getElementById('admin-login-trigger').addEventListener('click', () => {
-            if (isAdmin) {
-                openNewModal();
-            } else {
-                document.getElementById('login-modal').classList.add('open');
-            }
+            if (isAdmin) openNewModal();
+            else document.getElementById('login-modal').classList.add('open');
         });
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pass = document.getElementById('admin-password').value;
-            if (pass === ADMIN_PASS) {
+            if (pass === 'smsc2569') {
+                adminPassword = pass;
                 isAdmin = true;
-                sessionStorage.setItem('smsc_is_admin', 'true');
+                sessionStorage.setItem('smsc_admin_pass', pass);
                 document.getElementById('login-modal').classList.remove('open');
                 document.getElementById('login-form').reset();
                 updateAdminUI();
@@ -1212,14 +1295,14 @@
 
         logoutBtn.addEventListener('click', () => {
             isAdmin = false;
-            sessionStorage.removeItem('smsc_is_admin');
+            adminPassword = '';
+            sessionStorage.removeItem('smsc_admin_pass');
             updateAdminUI();
         });
 
-        // เปิดฟอร์มเพิ่มนโยบายใหม่
         function openNewModal() {
             document.getElementById('policy-modal-title').textContent = 'เพิ่มนโยบายสภานักเรียน';
-            document.getElementById('edit-index').value = '-1';
+            document.getElementById('edit-id').value = '';
             document.getElementById('policy-form').reset();
             document.getElementById('pol-status').value = 'pending';
             currentFormImages = [];
@@ -1227,29 +1310,33 @@
             document.getElementById('policy-modal').classList.add('open');
         }
 
-        // เปิดฟอร์มแก้ไขนโยบายเดิม
         function openEditModal(index) {
             const item = policies[index];
             document.getElementById('policy-modal-title').textContent = 'แก้ไขนโยบายสภานักเรียน';
-            document.getElementById('edit-index').value = index;
+            document.getElementById('edit-id').value = item.id;
             document.getElementById('pol-status').value = item.status || 'pending';
             document.getElementById('pol-category').value = item.category;
             document.getElementById('pol-title').value = item.title;
             document.getElementById('pol-desc').value = item.desc;
             polImagesInput.value = '';
-
-            currentFormImages = [...getPolicyImages(item)];
+            currentFormImages = Array.isArray(item.images) ? [...item.images] : [];
             renderAdminPreviews();
             document.getElementById('policy-modal').classList.add('open');
         }
 
         openAddBtn.addEventListener('click', openNewModal);
 
-        // บันทึกนโยบาย
-        document.getElementById('policy-form').addEventListener('submit', (e) => {
+        document.getElementById('policy-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const editIndex = Number(document.getElementById('edit-index').value);
-            const newEntry = {
+            const saveBtn = document.getElementById('save-policy-btn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'กำลังบันทึกข้อมูลและรูปภาพ...';
+
+            const editId = document.getElementById('edit-id').value;
+            const action = editId ? 'edit' : 'add';
+
+            const entry = {
+                id: editId || ('pol-' + Date.now()),
                 status: document.getElementById('pol-status').value,
                 category: document.getElementById('pol-category').value.trim(),
                 title: document.getElementById('pol-title').value.trim(),
@@ -1258,29 +1345,31 @@
             };
 
             try {
-                if (editIndex >= 0) {
-                    policies[editIndex] = newEntry;
-                } else {
-                    policies.push(newEntry);
-                }
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        type: 'policies',
+                        action: action,
+                        password: adminPassword,
+                        item: entry
+                    })
+                });
+                const result = await res.json();
 
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(policies));
-                renderPolicies();
-                document.getElementById('policy-modal').classList.remove('open');
+                if (result.status === 'success') {
+                    document.getElementById('policy-modal').classList.remove('open');
+                    await loadPolicies();
+                } else {
+                    alert(result.message || 'เกิดข้อผิดพลาดในการบันทึก');
+                }
             } catch (err) {
-                alert('ไม่สามารถบันทึกรูปภาพได้ เนื่องจากจำนวนรูปภาพรวมมีขนาดใหญ่เกินไป กรุณาลดจำนวนรูปภาพลง');
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'บันทึกนโยบาย';
             }
         });
 
-        // คัดลอกโค้ดข้อมูลสำหรับอัปเดตลงไฟล์ถาวร
-        exportBtn.addEventListener('click', () => {
-            const codeText = 'const defaultPolicies = ' + JSON.stringify(policies, null, 4) + ';';
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert('คัดลอกโค้ดข้อมูลนโยบายเรียบร้อยแล้ว นำไปวางทับตัวแปร defaultPolicies ในไฟล์ policies.html เพื่ออัปเดตถาวรได้เลยครับ');
-            });
-        });
-
-        // ปิด Modal ทั้งหมด
         document.querySelectorAll('.close-modal-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.getElementById(btn.dataset.close).classList.remove('open');
@@ -1293,9 +1382,8 @@
             });
         });
 
-        // เริ่มต้นทำงาน
         updateAdminUI();
-        renderPolicies();
+        loadPolicies();
     </script>
 
 </body>
