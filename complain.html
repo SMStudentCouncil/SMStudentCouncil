@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ร้องเรียนและเสนอแนะ - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
-    <link rel="icon" type="image/png" href="images/logoschool.png">
+    <link rel="icon" type="image/png" href="images/LogoSchool/logoschool.png">
     <link rel="stylesheet" href="style.css">
     <style>
         body {
@@ -74,7 +74,7 @@
         .left-panel {
             flex: 1;
             background: linear-gradient(rgba(15, 23, 42, 0.84), rgba(20, 31, 160, 0.86)),
-                        url('images/background1.png') center/cover no-repeat;
+                        url('images/Background/background1.png') center/cover no-repeat;
             color: #ffffff;
             padding: 72px 60px;
             display: flex;
@@ -307,12 +307,12 @@
 
     <nav class="navbar">
         <a href="index.html" class="nav-brand">
-            <img src="images/logoschool.png" alt="โลโก้สภานักเรียน">
+            <img src="images/LogoSchool/logoschool.png" alt="โลโก้สภานักเรียน">
             <span>STREEMANDAPITAK STUDENT COUNCIL</span>
         </a>
         <ul class="nav-links">
             <li><a href="index.html">หน้าหลัก</a></li>
-            <li><a href="complain.html" class="active">ร้องเรียน</a></li>
+            <li><a href="complain.html" class="active">เสียงจากนักเรียน</a></li>
             <li class="dropdown">
                 <a href="javascript:void(0)" style="cursor: default;">เกี่ยวกับเรา <span class="caret">▾</span></a>
                 <ul class="dropdown-menu">
@@ -351,7 +351,7 @@
         <main class="right-panel">
             <!-- 1. ส่วนแบบฟอร์ม -->
             <div class="form-box" id="form-container">
-                <h2>รายละเอียดเรื่องร้องเรียน</h2>
+                <h2>รายละเอียดเรื่องร้องเรียนและเสนอแนะ</h2>
                 <p class="sub">กรุณากรอกข้อมูลให้ชัดเจนเพื่อให้สภานักเรียนดำเนินการได้ตรงจุด</p>
 
                 <div class="error-msg" id="error-msg">เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่อีกครั้ง</div>
@@ -378,16 +378,16 @@
                         <input type="text" id="contact" name="contact" placeholder="IG / Line หรือ ระดับชั้น-ห้อง">
                     </div>
 
-                    <button type="submit" class="submit-btn" id="submit-btn">ส่งเรื่องร้องเรียน</button>
+                    <button type="submit" class="submit-btn" id="submit-btn">ส่งเรื่อง</button>
                 </form>
             </div>
 
             <!-- 2. ส่วนแสดงผลเมื่อส่งสำเร็จ -->
             <div class="success-box" id="success-container">
                 <div class="success-icon">✓</div>
-                <h3>ส่งเรื่องร้องเรียนเรียบร้อยแล้ว</h3>
+                <h3>ส่งเรื่องเรียบร้อยแล้ว</h3>
                 <p>คณะกรรมการสภานักเรียนได้รับข้อมูลของคุณเรียบร้อยแล้ว ขอขอบคุณที่ร่วมเป็นส่วนหนึ่งในการพัฒนาโรงเรียนสตรีมารดาพิทักษ์</p>
-                <button type="button" class="reset-btn" id="reset-btn">ส่งเรื่องร้องเรียนเพิ่มเติม</button>
+                <button type="button" class="reset-btn" id="reset-btn">ส่งเรื่องร้องเรียนและเสนอแนะเพิ่มเติม</button>
             </div>
         </main>
     </div>
@@ -430,7 +430,7 @@
                 successContainer.style.display = 'block';
                 form.reset();
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'ส่งเรื่องร้องเรียน';
+                submitBtn.textContent = 'ส่งเรื่อง';
             }, 350);
         });
 
