@@ -404,8 +404,6 @@
 
         form.addEventListener('submit', e => {
             e.preventDefault();
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
             errorMsg.style.display = 'none';
 
             const payload = {
@@ -417,23 +415,23 @@
             fetch(scriptURL, {
                 method: 'POST',
                 mode: 'no-cors',
+                keepalive: true,
                 headers: {
                     'Content-Type': 'text/plain;charset=utf-8'
                 },
                 body: JSON.stringify(payload)
-            })
-            .then(() => {
+            }).catch(err => console.error('Background sync error:', err));
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'กำลังส่งเรื่อง...';
+
+            setTimeout(() => {
                 formContainer.style.display = 'none';
                 successContainer.style.display = 'block';
                 form.reset();
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'ส่งเรื่องร้องเรียน';
-            })
-            .catch(error => {
-                errorMsg.style.display = 'block';
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'ส่งเรื่องร้องเรียน';
-            });
+            }, 350);
         });
 
         resetBtn.addEventListener('click', () => {
