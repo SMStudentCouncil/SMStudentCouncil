@@ -325,3 +325,65 @@ body::-webkit-scrollbar {
         font-size: 1.1rem;
     }
 }
+
+/* ================= ปุ่มช่องทางโซเชียลสภานักเรียน (มุมขวาล่าง) ================= */
+.social-float-dock {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-float-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #141FA0;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-float-btn svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
+
+.social-float-btn.ig:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-3px);
+}
+
+.social-float-btn.fb:hover {
+    background-color: #1877F2;
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .social-float-dock {
+        right: 14px;
+        bottom: 18px;
+        gap: 8px;
+    }
+    .social-float-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .social-float-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
