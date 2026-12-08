@@ -1,0 +1,386 @@
+/* ==========================================================================
+   RESPONSIVE OVERRIDES FOR TABLET (iPad) & MOBILE
+   ไฟล์เสริมสำหรับปรับการแสดงผลบน iPad และโทรศัพท์มือถือโดยเฉพาะ
+   ========================================================================== */
+
+/* 1. ปรับการแสดงผลทั่วไปบนแท็บเล็ตและมือถือ (<= 1024px) */
+@media (max-width: 1024px) {
+    /* ป้องกันหน้าเว็บเลื่อนซ้าย-ขวาเกินขอบจอ */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* ปรับระยะขอบ Navbar ให้พอดีกับ iPad */
+    .navbar,
+    .navbar.scrolled {
+        padding: 14px 28px !important;
+    }
+
+    .nav-links {
+        gap: 20px !important;
+    }
+
+    /* หน้าทำเนียบ (members.html): ปรับตารางจาก 6 คอลัมน์ เป็น 3 คอลัมน์บน iPad */
+    .people-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 28px 18px !important;
+    }
+
+    /* หน้าแรก & นโยบาย: ปรับตารางจาก 3 คอลัมน์ เป็น 2 คอลัมน์บน iPad */
+    .activity-grid,
+    .policy-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 28px 20px !important;
+    }
+
+    /* หน้าประวัติ (history.html): ปรับคอลัมน์เนื้อหาให้สมดุลบน iPad */
+    .overview-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    .vision-editorial,
+    .gov-layout,
+    .timeline-row {
+        grid-template-columns: 220px 1fr !important;
+        gap: 32px !important;
+    }
+
+    /* หน้าร้องเรียน (complain.html): ลดช่องว่างซ้าย-ขวาบน iPad */
+    .left-panel,
+    .right-panel {
+        padding: 48px 36px !important;
+    }
+}
+
+/* 2. ปรับการแสดงผลบนโทรศัพท์มือถือและ iPad แนวตั้ง (<= 768px) */
+@media (max-width: 768px) {
+    /* แถบเมนูด้านบน (Navbar) */
+    .navbar,
+    .navbar.scrolled {
+        padding: 12px 16px !important;
+        min-height: 58px;
+    }
+
+    .nav-brand {
+        gap: 8px !important;
+    }
+
+    .nav-brand img {
+        width: 30px !important;
+    }
+
+    /* ซ่อนตัวหนังสือภาษาอังกฤษยาวๆ บนมือถือ เหลือแค่โลโก้เพื่อไม่ให้เบียดเมนู */
+    .nav-brand span {
+        display: none !important;
+    }
+
+    .nav-links {
+        gap: 14px !important;
+    }
+
+    .nav-links > li > a {
+        font-size: 0.92rem !important;
+    }
+
+    /* จัดตำแหน่ง Dropdown บนมือถือไม่ให้ล้นขอบซ้าย */
+    .dropdown-menu {
+        right: -8px !important;
+        min-width: 195px !important;
+        max-width: calc(100vw - 24px);
+    }
+
+    .dropdown-menu li a {
+        padding: 12px 16px !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* ปรับระยะห่างด้านบนให้พอดีกับความสูง Navbar มือถือ (58px) */
+    .page-hero {
+        margin-top: 58px !important;
+        min-height: 280px !important;
+    }
+
+    .split-container {
+        flex-direction: column !important;
+        padding-top: 58px !important;
+    }
+
+    /* แถบหมวดหมู่ Sticky ให้เกาะติดใต้ Navbar มือถือพอดีไม่ซ้อนทับ */
+    .category-bar {
+        top: 58px !important;
+    }
+
+    .category-inner {
+        padding: 0 16px !important;
+        gap: 16px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .category-tabs {
+        gap: 20px !important;
+    }
+
+    .category-tabs a {
+        padding: 12px 0 !important;
+        font-size: 0.88rem !important;
+    }
+
+    .academic-year {
+        display: none !important;
+    }
+
+    /* หน้าปกหน้าแรก (index.html) */
+    .cover {
+        min-height: 100svh !important;
+        padding: 80px 20px 40px !important;
+    }
+
+    .cover-box {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 18px !important;
+        width: 100% !important;
+    }
+
+    .logo {
+        width: 135px !important;
+    }
+
+    .text-group {
+        text-align: center !important;
+    }
+
+    .title {
+        font-size: 1.95rem !important;
+        line-height: 1.2 !important;
+        word-break: break-word;
+    }
+
+    .description {
+        font-size: 1.02rem !important;
+    }
+
+    /* แบนเนอร์หน้าย่อย (history, members, policies) */
+    .hero-center-group {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 36px 20px !important;
+        gap: 16px !important;
+    }
+
+    .hero-crest {
+        width: 92px !important;
+        height: 92px !important;
+    }
+
+    .hero-divider {
+        display: none !important;
+    }
+
+    .hero-title-area {
+        text-align: center !important;
+    }
+
+    .hero-title-area h1 {
+        font-size: 1.65rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .hero-title-area p {
+        font-size: 0.92rem !important;
+    }
+
+    /* โครงสร้างเนื้อหาหลักทุกหน้า */
+    .content-wrapper,
+    .directory-wrapper {
+        padding: 8px 16px 72px !important;
+    }
+
+    .content-section-block,
+    .directory-section {
+        padding-top: 48px !important;
+        scroll-margin-top: 112px !important;
+    }
+
+    .section-head {
+        margin-bottom: 24px !important;
+        padding-bottom: 14px !important;
+    }
+
+    .section-head h2 {
+        font-size: 1.4rem !important;
+    }
+
+    .section-head p {
+        font-size: 0.88rem !important;
+    }
+
+    /* หน้าประวัติ (history.html): เรียงเป็นคอลัมน์เดียวบนมือถือ */
+    .vision-editorial,
+    .gov-layout,
+    .timeline-row {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .director-card {
+        max-width: 260px !important;
+        margin: 0 auto !important;
+    }
+
+    .vision-statement {
+        font-size: 1.08rem !important;
+        line-height: 1.8 !important;
+    }
+
+    .fact-table th {
+        width: 38% !important;
+        font-size: 0.86rem !important;
+    }
+
+    .fact-table td {
+        font-size: 0.9rem !important;
+    }
+
+    /* หน้าทำเนียบ (members.html): ปุ่มกรองสายชั้นและช่องค้นหา */
+    .toolbar-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .grade-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .grade-btn {
+        flex-shrink: 0 !important;
+        padding: 7px 13px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .search-field {
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .people-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 22px 14px !important;
+    }
+
+    .person-name {
+        font-size: 0.9rem !important;
+    }
+
+    .person-role {
+        font-size: 0.76rem !important;
+    }
+
+    /* หน้ากิจกรรมและนโยบาย (index.html, policies.html) */
+    .activities-section {
+        padding: 56px 16px 72px !important;
+    }
+
+    .activity-grid,
+    .policy-grid {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+
+    /* หน้าร้องเรียน (complain.html) */
+    .left-panel,
+    .right-panel {
+        padding: 36px 20px !important;
+    }
+
+    .left-content h1 {
+        font-size: 1.85rem !important;
+    }
+
+    .left-content p {
+        font-size: 0.96rem !important;
+    }
+
+    .left-content p br {
+        display: none !important;
+    }
+
+    .form-box h2 {
+        font-size: 1.35rem !important;
+    }
+
+    .submit-btn {
+        width: 100% !important;
+    }
+
+    /* หน้าต่าง Modal และแกลเลอรีรูปภาพบนมือถือ */
+    .modal-backdrop {
+        padding: 16px 12px !important;
+    }
+
+    .modal-header {
+        padding: 16px 18px !important;
+    }
+
+    .modal-header h3 {
+        font-size: 1.1rem !important;
+    }
+
+    .modal-body {
+        padding: 18px !important;
+    }
+
+    .detail-title {
+        font-size: 1.3rem !important;
+    }
+
+    .detail-gallery {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .admin-preview-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* ป้องกัน Safari บน iPhone/iPad ซูมหน้าจออัตโนมัติเวลากดพิมพ์ในช่องกรอกข้อมูล */
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* ส่วนท้ายเว็บ (Footer) */
+    .site-footer {
+        padding: 28px 16px !important;
+    }
+
+    .footer-inner {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 10px !important;
+    }
+}
+
+/* 3. จอมือถือขนาดเล็กมาก (<= 380px เช่น iPhone SE / จอเล็ก) */
+@media (max-width: 380px) {
+    .nav-links {
+        gap: 10px !important;
+    }
+
+    .nav-links > li > a {
+        font-size: 0.85rem !important;
+    }
+
+    .title {
+        font-size: 1.65rem !important;
+    }
+}
