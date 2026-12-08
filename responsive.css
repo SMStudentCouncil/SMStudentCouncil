@@ -5,13 +5,11 @@
 
 /* 1. ปรับการแสดงผลทั่วไปบนแท็บเล็ตและมือถือ (<= 1024px) */
 @media (max-width: 1024px) {
-    /* ป้องกันหน้าเว็บเลื่อนซ้าย-ขวาเกินขอบจอ */
     html, body {
         max-width: 100%;
         overflow-x: hidden;
     }
 
-    /* ปรับระยะขอบ Navbar ให้พอดีกับ iPad */
     .navbar,
     .navbar.scrolled {
         padding: 14px 28px !important;
@@ -31,10 +29,10 @@
     .activity-grid,
     .policy-grid {
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 28px 20px !important;
+        gap: 24px 18px !important;
     }
 
-    /* หน้าประวัติ (history.html): ปรับคอลัมน์เนื้อหาให้สมดุลบน iPad */
+    /* หน้าประวัติ (history.html) */
     .overview-grid {
         grid-template-columns: 1fr !important;
         gap: 32px !important;
@@ -47,7 +45,7 @@
         gap: 32px !important;
     }
 
-    /* หน้าร้องเรียน (complain.html): ลดช่องว่างซ้าย-ขวาบน iPad */
+    /* หน้าร้องเรียน (complain.html) */
     .left-panel,
     .right-panel {
         padding: 48px 36px !important;
@@ -71,7 +69,6 @@
         width: 30px !important;
     }
 
-    /* ซ่อนตัวหนังสือภาษาอังกฤษยาวๆ บนมือถือ เหลือแค่โลโก้เพื่อไม่ให้เบียดเมนู */
     .nav-brand span {
         display: none !important;
     }
@@ -84,7 +81,6 @@
         font-size: 0.92rem !important;
     }
 
-    /* จัดตำแหน่ง Dropdown บนมือถือไม่ให้ล้นขอบซ้าย */
     .dropdown-menu {
         right: -8px !important;
         min-width: 195px !important;
@@ -96,10 +92,10 @@
         font-size: 0.95rem !important;
     }
 
-    /* ปรับระยะห่างด้านบนให้พอดีกับความสูง Navbar มือถือ (58px) */
+    /* ปรับระยะห่างด้านบนให้พอดีกับความสูง Navbar มือถือ */
     .page-hero {
         margin-top: 58px !important;
-        min-height: 280px !important;
+        min-height: 240px !important;
     }
 
     .split-container {
@@ -107,7 +103,6 @@
         padding-top: 58px !important;
     }
 
-    /* แถบหมวดหมู่ Sticky ให้เกาะติดใต้ Navbar มือถือพอดีไม่ซ้อนทับ */
     .category-bar {
         top: 58px !important;
     }
@@ -145,7 +140,7 @@
     }
 
     .logo {
-        width: 135px !important;
+        width: 130px !important;
     }
 
     .text-group {
@@ -153,26 +148,26 @@
     }
 
     .title {
-        font-size: 1.95rem !important;
+        font-size: 1.9rem !important;
         line-height: 1.2 !important;
         word-break: break-word;
     }
 
     .description {
-        font-size: 1.02rem !important;
+        font-size: 1rem !important;
     }
 
-    /* แบนเนอร์หน้าย่อย (history, members, policies) */
+    /* แบนเนอร์หน้าย่อย */
     .hero-center-group {
         flex-direction: column !important;
         text-align: center !important;
-        padding: 36px 20px !important;
-        gap: 16px !important;
+        padding: 28px 20px !important;
+        gap: 14px !important;
     }
 
     .hero-crest {
-        width: 92px !important;
-        height: 92px !important;
+        width: 82px !important;
+        height: 82px !important;
     }
 
     .hero-divider {
@@ -184,40 +179,40 @@
     }
 
     .hero-title-area h1 {
-        font-size: 1.65rem !important;
+        font-size: 1.55rem !important;
         line-height: 1.3 !important;
     }
 
     .hero-title-area p {
-        font-size: 0.92rem !important;
+        font-size: 0.9rem !important;
     }
 
-    /* โครงสร้างเนื้อหาหลักทุกหน้า */
+    /* โครงสร้างเนื้อหาหลัก */
     .content-wrapper,
     .directory-wrapper {
-        padding: 8px 16px 72px !important;
+        padding: 8px 14px 64px !important;
     }
 
     .content-section-block,
     .directory-section {
-        padding-top: 48px !important;
+        padding-top: 40px !important;
         scroll-margin-top: 112px !important;
     }
 
     .section-head {
-        margin-bottom: 24px !important;
-        padding-bottom: 14px !important;
+        margin-bottom: 20px !important;
+        padding-bottom: 12px !important;
     }
 
     .section-head h2 {
-        font-size: 1.4rem !important;
+        font-size: 1.35rem !important;
     }
 
     .section-head p {
-        font-size: 0.88rem !important;
+        font-size: 0.85rem !important;
     }
 
-    /* หน้าประวัติ (history.html): เรียงเป็นคอลัมน์เดียวบนมือถือ */
+    /* หน้าประวัติ (history.html) */
     .vision-editorial,
     .gov-layout,
     .timeline-row {
@@ -226,25 +221,25 @@
     }
 
     .director-card {
-        max-width: 260px !important;
+        max-width: 240px !important;
         margin: 0 auto !important;
     }
 
     .vision-statement {
-        font-size: 1.08rem !important;
-        line-height: 1.8 !important;
+        font-size: 1.05rem !important;
+        line-height: 1.75 !important;
     }
 
     .fact-table th {
         width: 38% !important;
-        font-size: 0.86rem !important;
+        font-size: 0.85rem !important;
     }
 
     .fact-table td {
-        font-size: 0.9rem !important;
+        font-size: 0.88rem !important;
     }
 
-    /* หน้าทำเนียบ (members.html): ปุ่มกรองสายชั้นและช่องค้นหา */
+    /* หน้าทำเนียบ (members.html) */
     .toolbar-row {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -272,40 +267,102 @@
 
     .people-grid {
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 22px 14px !important;
+        gap: 20px 14px !important;
     }
 
     .person-name {
-        font-size: 0.9rem !important;
+        font-size: 0.88rem !important;
     }
 
     .person-role {
-        font-size: 0.76rem !important;
+        font-size: 0.75rem !important;
     }
 
-    /* หน้ากิจกรรมและนโยบาย (index.html, policies.html) */
+    /* ======================================================================
+       หน้ากิจกรรมและนโยบาย (index.html, policies.html): ปรับขนาดให้พอดีมือถือ
+       ====================================================================== */
     .activities-section {
-        padding: 56px 16px 72px !important;
+        padding: 44px 14px 64px !important;
     }
 
+    .activities-header {
+        margin-bottom: 24px !important;
+        padding-bottom: 14px !important;
+    }
+
+    .activities-header h2 {
+        font-size: 1.4rem !important;
+    }
+
+    /* จัดเรียง 2 คอลัมน์คู่กันบนมือถือ เพื่อให้รูปไม่ใหญ่คับจอ */
     .activity-grid,
     .policy-grid {
-        grid-template-columns: 1fr !important;
-        gap: 28px !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px 12px !important;
+    }
+
+    .activity-card,
+    .policy-card {
+        gap: 8px !important;
+    }
+
+    .activity-thumb,
+    .policy-thumb {
+        border-radius: 6px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .activity-meta,
+    .policy-meta {
+        font-size: 0.72rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .activity-title,
+    .policy-title {
+        font-size: 0.94rem !important;
+        line-height: 1.35 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .activity-desc,
+    .policy-desc {
+        font-size: 0.8rem !important;
+        line-height: 1.45 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .activity-more,
+    .policy-more {
+        font-size: 0.78rem !important;
+        margin-top: 2px !important;
+    }
+
+    .policy-status {
+        top: 6px !important;
+        left: 6px !important;
+        font-size: 0.68rem !important;
+        padding: 3px 8px !important;
     }
 
     /* หน้าร้องเรียน (complain.html) */
     .left-panel,
     .right-panel {
-        padding: 36px 20px !important;
+        padding: 32px 18px !important;
     }
 
     .left-content h1 {
-        font-size: 1.85rem !important;
+        font-size: 1.75rem !important;
     }
 
     .left-content p {
-        font-size: 0.96rem !important;
+        font-size: 0.94rem !important;
     }
 
     .left-content p br {
@@ -313,32 +370,32 @@
     }
 
     .form-box h2 {
-        font-size: 1.35rem !important;
+        font-size: 1.3rem !important;
     }
 
     .submit-btn {
         width: 100% !important;
     }
 
-    /* หน้าต่าง Modal และแกลเลอรีรูปภาพบนมือถือ */
+    /* หน้าต่าง Modal และแกลเลอรีรูปภาพ */
     .modal-backdrop {
         padding: 16px 12px !important;
     }
 
     .modal-header {
-        padding: 16px 18px !important;
+        padding: 14px 16px !important;
     }
 
     .modal-header h3 {
-        font-size: 1.1rem !important;
+        font-size: 1.05rem !important;
     }
 
     .modal-body {
-        padding: 18px !important;
+        padding: 16px !important;
     }
 
     .detail-title {
-        font-size: 1.3rem !important;
+        font-size: 1.25rem !important;
     }
 
     .detail-gallery {
@@ -350,7 +407,7 @@
         grid-template-columns: repeat(2, 1fr) !important;
     }
 
-    /* ป้องกัน Safari บน iPhone/iPad ซูมหน้าจออัตโนมัติเวลากดพิมพ์ในช่องกรอกข้อมูล */
+    /* ป้องกัน Safari บน iPhone/iPad ซูมหน้าจออัตโนมัติเวลากดพิมพ์ */
     input[type="text"],
     input[type="password"],
     select,
@@ -360,18 +417,18 @@
 
     /* ส่วนท้ายเว็บ (Footer) */
     .site-footer {
-        padding: 28px 16px !important;
+        padding: 24px 16px !important;
     }
 
     .footer-inner {
         flex-direction: column !important;
         text-align: center !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 }
 
-/* 3. จอมือถือขนาดเล็กมาก (<= 380px เช่น iPhone SE / จอเล็ก) */
-@media (max-width: 380px) {
+/* 3. จอมือถือขนาดเล็กมาก (<= 390px เช่น iPhone SE / จอแคบ) */
+@media (max-width: 390px) {
     .nav-links {
         gap: 10px !important;
     }
@@ -382,5 +439,43 @@
 
     .title {
         font-size: 1.65rem !important;
+    }
+
+    /* ปรับการ์ดกิจกรรมและนโยบายเป็นแนวนอนขนาดกะทัดรัด (รูปซ้าย ข้อความขวา) บนจอเล็กมาก */
+    .activity-grid,
+    .policy-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .activity-card,
+    .policy-card {
+        display: grid !important;
+        grid-template-columns: 105px 1fr !important;
+        grid-template-rows: auto auto auto auto;
+        column-gap: 12px !important;
+        row-gap: 3px !important;
+        align-items: start;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .activity-thumb,
+    .policy-thumb {
+        grid-row: 1 / 5;
+        width: 105px !important;
+        height: 105px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .activity-meta,
+    .policy-meta,
+    .activity-title,
+    .policy-title,
+    .activity-desc,
+    .policy-desc,
+    .activity-more,
+    .policy-more {
+        grid-column: 2;
     }
 }
