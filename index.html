@@ -177,13 +177,22 @@
             color: var(--brand-blue);
         }
 
-        .admin-delete-btn {
+        /* ปุ่มแก้ไขและลบสำหรับแอดมิน */
+        .admin-card-actions {
             display: none;
             position: absolute;
             top: 10px;
             left: 10px;
             z-index: 10;
-            background-color: #dc2626;
+            gap: 6px;
+        }
+
+        body.is-admin .admin-card-actions {
+            display: flex;
+        }
+
+        .admin-mini-edit {
+            background-color: rgba(15, 23, 42, 0.88);
             color: #ffffff;
             border: none;
             padding: 5px 10px;
@@ -193,8 +202,15 @@
             cursor: pointer;
         }
 
-        body.is-admin .admin-delete-btn {
-            display: inline-block;
+        .admin-mini-del {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 3px;
+            cursor: pointer;
         }
 
         .btn-primary {
@@ -352,6 +368,7 @@
             border: 1px solid var(--line-color);
             margin-bottom: 22px;
             display: block;
+            cursor: zoom-in;
         }
 
         .detail-desc {
@@ -454,12 +471,82 @@
             margin-top: 4px;
         }
 
+        /* พรีวิวรูปภาพในหน้าต่างเพิ่ม/แก้ไข */
+        .admin-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .admin-preview-item {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: var(--bg-subtle);
+        }
+
+        .admin-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cover-tag {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            background-color: var(--brand-blue);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .remove-single-img {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: rgba(220, 38, 38, 0.92);
+            color: #ffffff;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .loading-state {
             grid-column: 1 / -1;
             padding: 48px 0;
             text-align: center;
             color: var(--text-muted);
             font-size: 0.98rem;
+        }
+
+        .sync-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2500;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            display: none;
         }
 
         @media (max-width: 960px) {
@@ -476,6 +563,9 @@
                 grid-template-columns: 1fr;
             }
             .detail-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .admin-preview-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -568,7 +658,7 @@
             <div class="modal-body">
                 <form id="login-form">
                     <div class="form-field">
-                        <label for="admin-password">รหัสผ่านสำหรับลงข้อมูลกิจกรรม</label>
+                        <label for="admin-password">รหัสผ่านสำหรับจัดการกิจกรรม</label>
                         <input type="password" id="admin-password" placeholder="กรอกรหัสผ่าน" required>
                     </div>
                     <button type="submit" class="btn-primary" style="width: 100%;">เข้าสู่ระบบ</button>
@@ -577,15 +667,17 @@
         </div>
     </div>
 
-    <!-- Modal 3: เพิ่มกิจกรรมใหม่ -->
+    <!-- Modal 3: เพิ่ม / แก้ไขกิจกรรม -->
     <div class="modal-backdrop" id="add-modal">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3>เพิ่มกิจกรรมและอัลบั้มรูปภาพ</h3>
+                <h3 id="act-modal-title">เพิ่มกิจกรรมและอัลบั้มรูปภาพ</h3>
                 <button type="button" class="close-modal-btn" data-close="add-modal">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="add-activity-form">
+                    <input type="hidden" id="edit-id" value="">
+
                     <div class="form-field">
                         <label for="act-title">ชื่อกิจกรรม / หัวข้อข่าว</label>
                         <input type="text" id="act-title" placeholder="เช่น พิธีรับตำแหน่งคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569" required>
@@ -602,14 +694,10 @@
                     </div>
 
                     <div class="form-field">
-                        <label for="act-cover">รูปภาพหน้าปก (1 รูป)</label>
-                        <input type="file" id="act-cover" accept="image/*" required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="act-gallery">รูปภาพเพิ่มเติมในอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</label>
-                        <input type="file" id="act-gallery" accept="image/*" multiple>
-                        <div class="form-hint">แนะนำไม่เกิน 6–8 รูปต่อกิจกรรม เพื่อความรวดเร็วในการอัปโหลดขึ้นระบบ</div>
+                        <label for="act-images">รูปภาพกิจกรรมและอัลบั้ม (รูปแรกสุดจะเป็นภาพหน้าปกหลัก)</label>
+                        <input type="file" id="act-images" accept="image/*" multiple>
+                        <div class="form-hint">เลือกได้หลายรูปพร้อมกัน รูปแรกสุดจะแสดงเป็นภาพปกบนการ์ดกิจกรรม</div>
+                        <div class="admin-preview-grid" id="admin-preview-grid"></div>
                     </div>
 
                     <button type="submit" class="btn-primary" id="save-act-btn">บันทึกและเผยแพร่กิจกรรม</button>
@@ -622,6 +710,8 @@
         <img src="" alt="ภาพขยาย" id="lightbox-img">
     </div>
 
+    <div class="sync-toast" id="sync-toast">กำลังบันทึกข้อมูลขึ้นคลาวด์...</div>
+
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ-RBZwOSp4lcJXKYJs7B9a3aqQLNI9a8CZtA2jIaEA3XK3I9AshFcXJx-R90BfsA36Q/exec';
 
@@ -630,6 +720,7 @@
         let activities = [];
         let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
         let isAdmin = adminPassword !== '';
+        let currentFormImages = [];
 
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
@@ -638,6 +729,15 @@
         });
 
         const activityGrid = document.getElementById('activity-grid');
+        const syncToast = document.getElementById('sync-toast');
+
+        function showToast(msg, duration = 0) {
+            syncToast.textContent = msg;
+            syncToast.style.display = 'block';
+            if (duration > 0) {
+                setTimeout(() => { syncToast.style.display = 'none'; }, duration);
+            }
+        }
 
         async function loadActivities() {
             try {
@@ -657,14 +757,20 @@
                 return;
             }
 
-            activities.forEach((item) => {
-                const totalPhotos = item.gallery && item.gallery.length > 0 ? item.gallery.length : 1;
+            activities.forEach((item, index) => {
+                const imgs = Array.isArray(item.gallery) && item.gallery.length > 0 ? item.gallery : (item.cover ? [item.cover] : []);
+                const coverSrc = item.cover || (imgs.length > 0 ? imgs[0] : 'images/LogoSchool/logoschool.png');
+                const totalPhotos = imgs.length > 0 ? imgs.length : 1;
+
                 const card = document.createElement('article');
                 card.className = 'activity-item';
                 card.innerHTML = `
-                    <button type="button" class="admin-delete-btn" data-id="${item.id}">ลบรายการ</button>
+                    <div class="admin-card-actions">
+                        <button type="button" class="admin-mini-edit" data-index="${index}">แก้ไข</button>
+                        <button type="button" class="admin-mini-del" data-id="${item.id}">ลบ</button>
+                    </div>
                     <div class="activity-thumb">
-                        <img src="${item.cover}" alt="${item.title}">
+                        <img src="${coverSrc}" alt="${item.title}" loading="lazy">
                         <span class="photo-count-badge">${totalPhotos} รูปภาพ</span>
                     </div>
                     <div class="activity-meta">${item.date}</div>
@@ -674,16 +780,22 @@
                 `;
 
                 card.addEventListener('click', (e) => {
-                    if (e.target.classList.contains('admin-delete-btn')) return;
+                    if (e.target.closest('.admin-card-actions')) return;
                     openDetailModal(item);
                 });
 
-                const delBtn = card.querySelector('.admin-delete-btn');
+                card.querySelector('.admin-mini-edit').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditModal(index);
+                });
+
+                const delBtn = card.querySelector('.admin-mini-del');
                 delBtn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     if (!confirm('ต้องการลบกิจกรรม "' + item.title + '" ใช่หรือไม่?')) return;
                     delBtn.disabled = true;
                     delBtn.textContent = 'กำลังลบ...';
+                    showToast('กำลังลบข้อมูลออกจาก Google Sheets...');
 
                     try {
                         const res = await fetch(SCRIPT_URL, {
@@ -697,16 +809,19 @@
                         });
                         const data = await res.json();
                         if (data.status === 'success') {
+                            showToast('ลบกิจกรรมเรียบร้อยแล้ว', 2000);
                             await loadActivities();
                         } else {
                             alert(data.message || 'รหัสผ่านไม่ถูกต้อง');
+                            syncToast.style.display = 'none';
                             delBtn.disabled = false;
-                            delBtn.textContent = 'ลบรายการ';
+                            delBtn.textContent = 'ลบ';
                         }
                     } catch (err) {
                         alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                        syncToast.style.display = 'none';
                         delBtn.disabled = false;
-                        delBtn.textContent = 'ลบรายการ';
+                        delBtn.textContent = 'ลบ';
                     }
                 });
 
@@ -718,13 +833,15 @@
         const detailModalBody = document.getElementById('detail-modal-body');
 
         function openDetailModal(item) {
-            const photos = (item.gallery && item.gallery.length > 0) ? item.gallery : [item.cover];
+            const photos = (Array.isArray(item.gallery) && item.gallery.length > 0) ? item.gallery : (item.cover ? [item.cover] : []);
+            const coverSrc = item.cover || (photos.length > 0 ? photos[0] : '');
+            const coverHTML = coverSrc ? `<img src="${coverSrc}" alt="${item.title}" class="detail-cover" onclick="openLightbox('${coverSrc}')">` : '';
             const galleryHTML = photos.map(src => `<img src="${src}" alt="ภาพกิจกรรม" onclick="openLightbox('${src}')">`).join('');
 
             detailModalBody.innerHTML = `
                 <div class="detail-date">${item.date}</div>
                 <h2 class="detail-title">${item.title}</h2>
-                <img src="${item.cover}" alt="${item.title}" class="detail-cover">
+                ${coverHTML}
                 <p class="detail-desc">${item.desc}</p>
                 <div class="gallery-title">ประมวลภาพกิจกรรม (${photos.length} ภาพ)</div>
                 <div class="detail-gallery">${galleryHTML}</div>
@@ -752,55 +869,6 @@
             });
         });
 
-        const openAddBtn = document.getElementById('open-add-btn');
-        const logoutBtn = document.getElementById('logout-btn');
-        const yearLabel = document.getElementById('year-label');
-
-        function updateAdminUI() {
-            if (isAdmin) {
-                document.body.classList.add('is-admin');
-                openAddBtn.style.display = 'inline-block';
-                logoutBtn.style.display = 'inline-block';
-                yearLabel.style.display = 'none';
-            } else {
-                document.body.classList.remove('is-admin');
-                openAddBtn.style.display = 'none';
-                logoutBtn.style.display = 'none';
-                yearLabel.style.display = 'inline-block';
-            }
-        }
-
-        document.getElementById('admin-login-trigger').addEventListener('click', () => {
-            if (isAdmin) document.getElementById('add-modal').classList.add('open');
-            else document.getElementById('login-modal').classList.add('open');
-        });
-
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const pass = document.getElementById('admin-password').value;
-            if (pass === 'smsc2569') {
-                adminPassword = pass;
-                isAdmin = true;
-                sessionStorage.setItem('smsc_admin_pass', pass);
-                document.getElementById('login-modal').classList.remove('open');
-                document.getElementById('login-form').reset();
-                updateAdminUI();
-            } else {
-                alert('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
-            }
-        });
-
-        logoutBtn.addEventListener('click', () => {
-            isAdmin = false;
-            adminPassword = '';
-            sessionStorage.removeItem('smsc_admin_pass');
-            updateAdminUI();
-        });
-
-        openAddBtn.addEventListener('click', () => {
-            document.getElementById('add-modal').classList.add('open');
-        });
-
         function compressImage(file, maxWidth = 840, quality = 0.72) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -826,40 +894,150 @@
             });
         }
 
+        const actImagesInput = document.getElementById('act-images');
+        const adminPreviewGrid = document.getElementById('admin-preview-grid');
+
+        function renderAdminPreviews() {
+            adminPreviewGrid.innerHTML = '';
+            currentFormImages.forEach((src, i) => {
+                const box = document.createElement('div');
+                box.className = 'admin-preview-item';
+                const coverBadge = i === 0 ? '<span class="cover-tag">ภาพปกหลัก</span>' : '';
+                box.innerHTML = `
+                    <img src="${src}" alt="รูปที่ ${i + 1}">
+                    ${coverBadge}
+                    <button type="button" class="remove-single-img" title="ลบรูปนี้">&times;</button>
+                `;
+                box.querySelector('.remove-single-img').addEventListener('click', () => {
+                    currentFormImages.splice(i, 1);
+                    renderAdminPreviews();
+                });
+                adminPreviewGrid.appendChild(box);
+            });
+        }
+
+        actImagesInput.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            const compressedList = await Promise.all(files.map(f => compressImage(f)));
+            currentFormImages.push(...compressedList);
+            actImagesInput.value = '';
+            renderAdminPreviews();
+        });
+
+        const openAddBtn = document.getElementById('open-add-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const yearLabel = document.getElementById('year-label');
+
+        function updateAdminUI() {
+            if (isAdmin) {
+                document.body.classList.add('is-admin');
+                openAddBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'inline-block';
+                yearLabel.style.display = 'none';
+            } else {
+                document.body.classList.remove('is-admin');
+                openAddBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                yearLabel.style.display = 'inline-block';
+            }
+        }
+
+        function openNewModal() {
+            document.getElementById('act-modal-title').textContent = 'เพิ่มกิจกรรมและอัลบั้มรูปภาพ';
+            document.getElementById('edit-id').value = '';
+            document.getElementById('add-activity-form').reset();
+            currentFormImages = [];
+            renderAdminPreviews();
+            document.getElementById('add-modal').classList.add('open');
+        }
+
+        function openEditModal(index) {
+            const item = activities[index];
+            document.getElementById('act-modal-title').textContent = 'แก้ไขกิจกรรมและอัลบั้มรูปภาพ';
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('act-title').value = item.title;
+            document.getElementById('act-date').value = item.date;
+            document.getElementById('act-desc').value = item.desc;
+            actImagesInput.value = '';
+
+            if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+                currentFormImages = [...item.gallery];
+            } else if (item.cover) {
+                currentFormImages = [item.cover];
+            } else {
+                currentFormImages = [];
+            }
+
+            renderAdminPreviews();
+            document.getElementById('add-modal').classList.add('open');
+        }
+
+        document.getElementById('admin-login-trigger').addEventListener('click', () => {
+            if (isAdmin) openNewModal();
+            else document.getElementById('login-modal').classList.add('open');
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('admin-password').value;
+            if (pass === 'smsc2569') {
+                adminPassword = pass;
+                isAdmin = true;
+                sessionStorage.setItem('smsc_admin_pass', pass);
+                document.getElementById('login-modal').classList.remove('open');
+                document.getElementById('login-form').reset();
+                updateAdminUI();
+            } else {
+                alert('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            isAdmin = false;
+            adminPassword = '';
+            sessionStorage.removeItem('smsc_admin_pass');
+            updateAdminUI();
+        });
+
+        openAddBtn.addEventListener('click', openNewModal);
+
         document.getElementById('add-activity-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (currentFormImages.length === 0) {
+                alert('กรุณาเลือกรูปภาพกิจกรรมอย่างน้อย 1 รูป');
+                return;
+            }
+
             const saveBtn = document.getElementById('save-act-btn');
+            const editId = document.getElementById('edit-id').value;
+            const action = editId ? 'edit' : 'add';
+
             saveBtn.disabled = true;
             saveBtn.textContent = 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...';
+            showToast('กำลังอัปโหลดรูปภาพขึ้น Google Drive กรุณารอสักครู่...');
 
             try {
-                const title = document.getElementById('act-title').value;
-                const date = document.getElementById('act-date').value;
-                const desc = document.getElementById('act-desc').value;
-                const coverFile = document.getElementById('act-cover').files[0];
-                const galleryFiles = Array.from(document.getElementById('act-gallery').files);
+                const title = document.getElementById('act-title').value.trim();
+                const date = document.getElementById('act-date').value.trim();
+                const desc = document.getElementById('act-desc').value.trim();
 
-                const [coverData, ...extraImages] = await Promise.all([
-                    compressImage(coverFile),
-                    ...galleryFiles.map(f => compressImage(f))
-                ]);
-
-                const newActivity = {
-                    id: 'act-' + Date.now(),
+                const entry = {
+                    id: editId || ('act-' + Date.now()),
                     date,
                     title,
                     desc,
-                    cover: coverData,
-                    gallery: [coverData, ...extraImages]
+                    cover: currentFormImages[0],
+                    gallery: [...currentFormImages]
                 };
 
                 const res = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     body: JSON.stringify({
                         type: 'activities',
-                        action: 'add',
+                        action: action,
                         password: adminPassword,
-                        item: newActivity
+                        item: entry
                     })
                 });
                 const result = await res.json();
@@ -867,12 +1045,15 @@
                 if (result.status === 'success') {
                     document.getElementById('add-activity-form').reset();
                     document.getElementById('add-modal').classList.remove('open');
+                    showToast('บันทึกกิจกรรมเรียบร้อยแล้ว', 2500);
                     await loadActivities();
                 } else {
                     alert(result.message || 'เกิดข้อผิดพลาดในการบันทึก');
+                    syncToast.style.display = 'none';
                 }
             } catch (err) {
                 alert('เกิดข้อผิดพลาดในการอัปโหลด กรุณาลองใหม่อีกครั้ง');
+                syncToast.style.display = 'none';
             } finally {
                 saveBtn.disabled = false;
                 saveBtn.textContent = 'บันทึกและเผยแพร่กิจกรรม';
@@ -884,18 +1065,18 @@
     </script>
 
     <!-- ปุ่มเปิด Instagram & Facebook สภานักเรียน -->
-<div class="social-float-dock" aria-label="ช่องทางติดตามสภานักเรียน">
-    <a href="https://www.instagram.com/student_council.sm/" target="_blank" rel="noopener noreferrer" class="social-float-btn ig" title="Instagram สภานักเรียน (@student_council.sm)">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-    </a>
-    <a href="https://www.facebook.com/profile.php?id=61591085354991" target="_blank" rel="noopener noreferrer" class="social-float-btn fb" title="Facebook สภานักเรียน">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-        </svg>
-    </a>
-</div>
+    <div class="social-float-dock" aria-label="ช่องทางติดตามสภานักเรียน">
+        <a href="https://www.instagram.com/student_council.sm/" target="_blank" rel="noopener noreferrer" class="social-float-btn ig" title="Instagram สภานักเรียน (@student_council.sm)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61591085354991" target="_blank" rel="noopener noreferrer" class="social-float-btn fb" title="Facebook สภานักเรียน">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+            </svg>
+        </a>
+    </div>
 
 </body>
 </html>
