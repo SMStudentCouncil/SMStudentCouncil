@@ -743,8 +743,16 @@
             try {
                 const res = await fetch(SCRIPT_URL + '?type=activities');
                 const data = await res.json();
-                // กลับลำดับข้อมูลให้กิจกรรมที่เพิ่มล่าสุดอยู่ด้านบนสุด (อันแรก)
-                activities = Array.isArray(data) ? [...data].reverse() : [];
+                if (Array.isArray(data)) {
+                    // เรียงลำดับจากโพสต์ใหม่ล่าสุด -> เก่าสุด ตามเลขเวลา (Timestamp) ใน ID
+                    activities = [...data].sort((a, b) => {
+                        const timeA = parseInt(String(a.id).replace(/\D/g, ''), 10) || 0;
+                        const timeB = parseInt(String(b.id).replace(/\D/g, ''), 10) || 0;
+                        return timeB - timeA;
+                    });
+                } else {
+                    activities = [];
+                }
                 renderActivities();
             } catch (err) {
                 activityGrid.innerHTML = '<div class="loading-state">ไม่สามารถโหลดข้อมูลกิจกรรมได้ กรุณารีเฟรชหน้าเว็บอีกครั้ง</div>';
