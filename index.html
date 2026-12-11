@@ -742,7 +742,9 @@
         async function loadActivities() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=activities');
-                activities = await res.json();
+                const data = await res.json();
+                // กลับลำดับข้อมูลให้กิจกรรมที่เพิ่มล่าสุดอยู่ด้านบนสุด (อันแรก)
+                activities = Array.isArray(data) ? [...data].reverse() : [];
                 renderActivities();
             } catch (err) {
                 activityGrid.innerHTML = '<div class="loading-state">ไม่สามารถโหลดข้อมูลกิจกรรมได้ กรุณารีเฟรชหน้าเว็บอีกครั้ง</div>';
