@@ -75,19 +75,7 @@
             border-color: #ef4444;
         }
 
-        /* ================= ฉากหลัก: ลานหิมะเคาท์ดาวน์ 2027 ================= */
-        .snow-scene {
-            position: relative;
-            width: 100%;
-            min-height: 82vh;
-            padding-top: 72px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
+        /* แคนวาสหิมะและพลุ */
         #snow-canvas,
         #fireworks-canvas {
             position: fixed;
@@ -107,7 +95,7 @@
             width: 100%;
             display: flex;
             justify-content: space-around;
-            padding: 6px 10px 0;
+            padding: 72px 10px 0;
             pointer-events: none;
         }
 
@@ -129,19 +117,20 @@
             to { opacity: 1; transform: scale(1.18); }
         }
 
-        /* ส่วนหัว: ตราโรงเรียนตรงกลาง + ป้ายไฟ 2027 */
-        .scene-header {
+        /* ส่วนหลัก: นับถอยหลัง */
+        .hero-section {
             position: relative;
             z-index: 10;
+            max-width: 820px;
+            margin: 18px auto 0;
+            padding: 20px 16px 10px;
             text-align: center;
-            margin-top: 6px;
-            padding: 0 16px;
         }
 
         .school-logo {
             display: block;
-            margin: 0 auto 8px;
-            width: 72px;
+            margin: 0 auto 12px;
+            width: 78px;
             height: auto;
             filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
         }
@@ -151,17 +140,17 @@
             background: linear-gradient(180deg, #92400e, #78350f);
             border: 3px solid #fde68a;
             border-radius: 10px;
-            padding: 5px 18px;
-            font-size: 0.92rem;
+            padding: 6px 20px;
+            font-size: 0.94rem;
             font-weight: 700;
             color: #fef3c7;
             letter-spacing: 0.03em;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .neon-2027 {
-            font-size: 5rem;
+            font-size: 5.2rem;
             font-weight: 800;
             line-height: 1;
             letter-spacing: 0.08em;
@@ -170,222 +159,77 @@
                 0 0 8px #fbbf24,
                 0 0 22px #f59e0b,
                 0 0 42px #d97706;
-            margin-bottom: 10px;
+            margin-bottom: 18px;
             user-select: none;
         }
 
-        .countdown-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(7, 16, 51, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 620px;
+            margin: 0 auto 24px;
+        }
+
+        .time-box {
+            background: rgba(7, 16, 51, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(8px);
-            padding: 7px 18px;
-            border-radius: 999px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #fde047;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* ลานหิมะเดินเล่น */
-        .snow-ground {
-            position: relative;
-            z-index: 8;
-            width: 100%;
-            max-width: 980px;
-            height: 310px;
-            margin: 18px auto 0;
-            border-radius: 50% 50% 0 0 / 28px 28px 0 0;
-            background: radial-gradient(ellipse at top, #f8fafc 0%, #dbeafe 45%, #bfdbfe 100%);
-            box-shadow: 0 -10px 35px rgba(255, 255, 255, 0.25);
-            overflow: hidden;
-            cursor: crosshair;
-            user-select: none;
-        }
-
-        /* ต้นสนข้างลาน */
-        .pine-tree {
-            position: absolute;
-            font-size: 4.5rem;
-            bottom: 35px;
-            filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.28));
-            pointer-events: none;
-            z-index: 2;
-        }
-        .pine-left { left: 16px; }
-        .pine-right { right: 16px; }
-
-        /* กองไฟอบอุ่น */
-        .campfire {
-            position: absolute;
-            right: 120px;
-            bottom: 42px;
-            font-size: 2.6rem;
-            z-index: 3;
-            pointer-events: none;
-            filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.9));
-            animation: flicker 0.55s infinite alternate ease-in-out;
-        }
-
-        @keyframes flicker {
-            from { transform: scale(0.96); }
-            to { transform: scale(1.06); }
-        }
-
-        /* ตัวละครสัตว์บนลานหิมะ */
-        .pet {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 6;
-            will-change: left, top;
-            transition: left 0.08s linear, top 0.08s linear;
-        }
-
-        .pet.is-player {
-            z-index: 10;
-        }
-
-        .pet-emoji {
-            font-size: 2.8rem;
-            line-height: 1;
-            filter: drop-shadow(0 6px 6px rgba(15, 23, 42, 0.35));
-            animation: petBounce 0.65s infinite alternate ease-in-out;
-        }
-
-        @keyframes petBounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-5px); }
-        }
-
-        .pet-name {
-            font-size: 0.74rem;
-            font-weight: 700;
-            background: rgba(15, 23, 42, 0.78);
-            color: #fef08a;
-            padding: 2px 8px;
-            border-radius: 999px;
-            margin-top: 2px;
-            white-space: nowrap;
-        }
-
-        .pet.is-player .pet-name {
-            background: #141FA0;
-            color: #ffffff;
-            border: 1.5px solid #fde047;
-        }
-
-        .pet-bubble {
-            position: absolute;
-            bottom: 108%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #ffffff;
-            color: #0f172a;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 5px 11px;
             border-radius: 14px;
-            white-space: nowrap;
-            max-width: 210px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.28);
-            pointer-events: none;
-            z-index: 15;
+            padding: 16px 6px;
         }
 
-        .pet-bubble::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 5px solid transparent;
-            border-top-color: #ffffff;
+        .time-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 6px;
+            font-variant-numeric: tabular-nums;
+            color: #fde047;
         }
 
-        /* แถบควบคุมล่างสุด (แบบในรูปตัวอย่าง) */
-        .dock-wrap {
-            position: relative;
-            z-index: 20;
-            width: 100%;
-            max-width: 980px;
-            margin: 0 auto;
-            background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 0 0 18px 18px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        .time-label {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.82);
         }
 
-        .dock-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
+        .celebrate-text {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #fde047;
+            text-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+            grid-column: 1 / -1;
+            padding: 14px 0;
         }
 
-        .dock-select,
-        .dock-input {
-            padding: 8px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            font-size: 0.92rem;
-            outline: none;
-        }
-
-        .dock-select option {
-            background: #0f172a;
-            color: #ffffff;
-        }
-
-        .dock-chat-input {
-            flex: 1;
-            min-width: 180px;
-        }
-
-        .action-chip {
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.12s ease, background 0.2s ease;
-        }
-
-        .action-chip:hover {
-            background: rgba(255, 255, 255, 0.26);
-        }
-
-        .action-chip:active {
-            transform: scale(0.95);
-        }
-
-        .action-chip.gold {
+        .btn-gold {
+            border: none;
             background: linear-gradient(135deg, #facc15, #f59e0b);
             color: #1e1b4b;
-            border: none;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-gold:active {
+            transform: scale(0.96);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         /* ================= ส่วนบอร์ดฝากคำอวยพร ================= */
         .wish-wrapper {
             position: relative;
             z-index: 10;
-            max-width: 980px;
-            margin: 32px auto 60px;
+            max-width: 820px;
+            margin: 34px auto 60px;
             padding: 0 16px;
         }
 
@@ -395,6 +239,7 @@
             backdrop-filter: blur(12px);
             border-radius: 20px;
             padding: 28px 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
         }
 
         .wish-card h2 {
@@ -429,8 +274,13 @@
             outline: none;
         }
 
+        .wish-form input::placeholder,
+        .wish-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
         .wish-form textarea {
-            height: 85px;
+            height: 90px;
             resize: vertical;
         }
 
@@ -501,10 +351,10 @@
         }
 
         @media (max-width: 640px) {
-            .neon-2027 { font-size: 3.4rem; }
-            .snow-ground { height: 260px; }
-            .pine-tree { font-size: 3.2rem; }
-            .campfire { right: 55px; font-size: 2rem; }
+            .neon-2027 { font-size: 3.5rem; }
+            .countdown-grid { gap: 8px; }
+            .time-box { padding: 14px 4px; }
+            .time-num { font-size: 1.8rem; }
             .wish-board { grid-template-columns: 1fr; }
         }
     </style>
@@ -522,55 +372,39 @@
         </div>
     </div>
 
-    <section class="snow-scene">
-        <div class="string-lights" aria-hidden="true">
-            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        </div>
+    <div class="string-lights" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
 
-        <div class="scene-header">
-            <img src="images/LogoSchool/logoschool.png" alt="โลโก้โรงเรียนสตรีมารดาพิทักษ์" class="school-logo">
-            <div class="sign-board">สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</div>
-            <div class="neon-2027" id="neon-year">2027</div>
-            <div class="countdown-pill" id="countdown-pill">กำลังคำนวณเวลา...</div>
-        </div>
+    <section class="hero-section">
+        <img src="images/LogoSchool/logoschool.png" alt="โลโก้โรงเรียนสตรีมารดาพิทักษ์" class="school-logo">
+        <div class="sign-board">สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</div>
+        <div class="neon-2027">2027</div>
 
-        <!-- ลานหิมะเดินเล่น -->
-        <div class="snow-ground" id="snow-ground">
-            <div class="pine-tree pine-left">🎄</div>
-            <div class="pine-tree pine-right">🌲</div>
-            <div class="campfire">🔥</div>
-        </div>
-
-        <!-- แถบควบคุมตัวละคร + ปุ่มเล่นสนุก -->
-        <div class="dock-wrap">
-            <div class="dock-row">
-                <select id="player-emoji-select" class="dock-select" aria-label="เลือกตัวละคร">
-                    <option value="🐱">🐱 แมว</option>
-                    <option value="🐶">🐶 หมา</option>
-                    <option value="🐰">🐰 กระต่าย</option>
-                    <option value="🐻">🐻 หมี</option>
-                    <option value="🐼">🐼 แพนด้า</option>
-                    <option value="🦊">🦊 จิ้งจอก</option>
-                    <option value="🐧">🐧 เพนกวิน</option>
-                    <option value="🐥">🐥 ลูกเจี๊ยบ</option>
-                </select>
-                <input type="text" id="player-name-input" class="dock-input" maxlength="16" placeholder="ตั้งชื่อเล่น..." value="นักเรียน ส.ม.พ.">
-                <button type="button" class="action-chip gold" id="apply-player-btn">เปลี่ยนตัวละคร</button>
-                <button type="button" class="action-chip" id="fire-btn">🎆 จุดพลุ</button>
-                <button type="button" class="action-chip" id="heart-btn">❤️ ส่งหัวใจ</button>
-                <button type="button" class="action-chip" id="warm-btn">🔥 ผิงไฟ</button>
+        <div id="timer-area" class="countdown-grid">
+            <div class="time-box">
+                <div class="time-num" id="days">00</div>
+                <div class="time-label">วัน</div>
             </div>
-
-            <form class="dock-row" id="game-chat-form">
-                <input type="text" id="game-chat-input" class="dock-input dock-chat-input" maxlength="45" placeholder="พิมพ์ข้อความคุยบนหัวตัวละคร (ใช้ปุ่มลูกศร/WASD หรือแตะพื้นหิมะเพื่อเดิน)...">
-                <button type="submit" class="action-chip gold">พูด 💬</button>
-            </form>
+            <div class="time-box">
+                <div class="time-num" id="hours">00</div>
+                <div class="time-label">ชั่วโมง</div>
+            </div>
+            <div class="time-box">
+                <div class="time-num" id="minutes">00</div>
+                <div class="time-label">นาที</div>
+            </div>
+            <div class="time-box">
+                <div class="time-num" id="seconds">00</div>
+                <div class="time-label">วินาที</div>
+            </div>
         </div>
+
+        <button type="button" class="btn-gold" id="fire-btn">🎆 กดจุดพลุฉลองปีใหม่</button>
     </section>
 
-    <!-- ส่วนบอร์ดฝากคำอวยพร (เชื่อม Google Sheets เดิม) -->
     <div class="wish-wrapper">
         <div class="wish-card">
             <h2>บอร์ดฝากคำอวยพร & เป้าหมายปี 2570</h2>
@@ -579,7 +413,7 @@
             <form id="wish-form" class="wish-form">
                 <input type="text" id="wish-name" maxlength="40" placeholder="ชื่อเล่น หรือ ระดับชั้น (เว้นว่างได้หากไม่ระบุตัวตน)">
                 <textarea id="wish-message" maxlength="250" placeholder="พิมพ์คำอวยพรหรือความในใจของคุณที่นี่..." required></textarea>
-                <button type="submit" class="action-chip gold" id="send-wish-btn" style="padding: 12px; font-size: 1rem;">ส่งข้อความขึ้นบอร์ด</button>
+                <button type="submit" class="btn-gold" id="send-wish-btn">ส่งข้อความขึ้นบอร์ด</button>
             </form>
 
             <div class="wish-board" id="wish-board">
@@ -657,7 +491,7 @@
         });
         window.addEventListener('pointerdown', () => { if (soundEnabled) getAudioCtx(); }, { once: true });
 
-        // ================= หิมะตก =================
+        // ================= หิมะตก & พลุ =================
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
         const fwCanvas = document.getElementById('fireworks-canvas');
@@ -688,7 +522,14 @@
             for (let i = 0; i < 46; i++) {
                 const angle = (Math.PI * 2 * i) / 46 + Math.random() * 0.12;
                 const speed = Math.random() * 4.8 + 1.5;
-                particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color, size: Math.random() * 2.5 + 1.5 });
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 2.5 + 1.5
+                });
             }
         }
 
@@ -724,175 +565,34 @@
         }
         animateSky();
 
-        // ================= ลานสัตว์เดินเล่น & ควบคุมเอง =================
-        const arena = document.getElementById('snow-ground');
-        const playerEmojiSelect = document.getElementById('player-emoji-select');
-        const playerNameInput = document.getElementById('player-name-input');
-        const gameChatInput = document.getElementById('game-chat-input');
-
-        function showBubble(entity, text, duration = 4200) {
-            if (entity.bubbleEl) entity.bubbleEl.remove();
-            const b = document.createElement('div');
-            b.className = 'pet-bubble';
-            b.textContent = text;
-            entity.el.appendChild(b);
-            entity.bubbleEl = b;
-            clearTimeout(entity.bubbleTimer);
-            entity.bubbleTimer = setTimeout(() => {
-                if (entity.bubbleEl) { entity.bubbleEl.remove(); entity.bubbleEl = null; }
-            }, duration);
-        }
-
-        const playerEl = document.createElement('div');
-        playerEl.className = 'pet is-player';
-        playerEl.innerHTML = `<span class="pet-emoji">🐱</span><span class="pet-name">นักเรียน ส.ม.พ.</span>`;
-        arena.appendChild(playerEl);
-
-        const player = { el: playerEl, x: 240, y: 150, targetX: null, targetY: null, speed: 3.6, facing: 1, bubbleEl: null, bubbleTimer: null };
-        showBubble(player, 'มาเคาท์ดาวน์ด้วยกันนะ!', 4500);
-
-        document.getElementById('apply-player-btn').addEventListener('click', () => {
-            const name = playerNameInput.value.trim() || 'นักเรียน ส.ม.พ.';
-            player.el.querySelector('.pet-emoji').textContent = playerEmojiSelect.value;
-            player.el.querySelector('.pet-name').textContent = name;
-            showBubble(player, 'สวัสดี! ฉันชื่อ ' + name);
-        });
-
         document.getElementById('fire-btn').addEventListener('click', () => {
             launchFirework(true);
             setTimeout(() => launchFirework(true), 220);
-            showBubble(player, 'จุดพลุเลยยย! 🎆');
         });
-
-        document.getElementById('heart-btn').addEventListener('click', () => {
-            showBubble(player, '❤️❤️❤️ ส่งหัวใจให้ทุกคน');
-        });
-
-        document.getElementById('warm-btn').addEventListener('click', () => {
-            player.targetX = Math.max(40, arena.clientWidth - 190);
-            player.targetY = arena.clientHeight - 105;
-            showBubble(player, 'ไปผิงไฟกันเถอะ~ 🔥');
-        });
-
-        document.getElementById('game-chat-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const msg = gameChatInput.value.trim();
-            if (!msg) return;
-            showBubble(player, msg, 5200);
-            gameChatInput.value = '';
-        });
-
-        arena.addEventListener('pointerdown', (e) => {
-            const rect = arena.getBoundingClientRect();
-            const maxX = Math.max(40, arena.clientWidth - 60);
-            const maxY = Math.max(60, arena.clientHeight - 75);
-            player.targetX = Math.min(maxX, Math.max(20, e.clientX - rect.left - 25));
-            player.targetY = Math.min(maxY, Math.max(50, e.clientY - rect.top - 25));
-        });
-
-        const keys = {};
-        window.addEventListener('keydown', (e) => {
-            const tag = document.activeElement.tagName.toLowerCase();
-            if (['input', 'textarea', 'select'].includes(tag)) return;
-            keys[e.key.toLowerCase()] = true;
-            if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(e.key.toLowerCase())) e.preventDefault();
-        });
-        window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-
-        const npcList = [
-            { emoji: '🐰', name: 'น้องปุ๊กปิ๊ก' },
-            { emoji: '🐻', name: 'พี่หมี' },
-            { emoji: '🦊', name: 'จิ้งจอก' }
-        ];
-        const npcPhrases = ['สวัสดีปีใหม่ 2027!', 'ปีหน้าเกรด 4 รัวๆ นะ', 'อุ่นจังเลย~', 'รอดูพลุพร้อมกัน!'];
-
-        const npcs = npcList.map((info) => {
-            const el = document.createElement('div');
-            el.className = 'pet';
-            el.innerHTML = `<span class="pet-emoji">${info.emoji}</span><span class="pet-name">${info.name}</span>`;
-            arena.appendChild(el);
-            const npc = {
-                el, x: Math.random() * 380 + 100, y: Math.random() * 100 + 110,
-                vx: (Math.random() * 0.7 + 0.3) * (Math.random() < 0.5 ? 1 : -1),
-                vy: (Math.random() * 0.35 + 0.1) * (Math.random() < 0.5 ? 1 : -1),
-                bubbleEl: null, bubbleTimer: null, cooldown: Math.floor(Math.random() * 220)
-            };
-            el.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showBubble(npc, npcPhrases[Math.floor(Math.random() * npcPhrases.length)]);
-            });
-            return npc;
-        });
-
-        function gameLoop() {
-            const maxX = Math.max(60, arena.clientWidth - 60);
-            const maxY = Math.max(80, arena.clientHeight - 75);
-
-            let dx = 0, dy = 0;
-            if (keys['arrowleft'] || keys['a']) dx -= 1;
-            if (keys['arrowright'] || keys['d']) dx += 1;
-            if (keys['arrowup'] || keys['w']) dy -= 1;
-            if (keys['arrowdown'] || keys['s']) dy += 1;
-
-            if (dx !== 0 || dy !== 0) {
-                player.targetX = null; player.targetY = null;
-                player.x = Math.min(maxX, Math.max(16, player.x + dx * player.speed));
-                player.y = Math.min(maxY, Math.max(48, player.y + dy * player.speed));
-                if (dx < 0) player.facing = -1;
-                if (dx > 0) player.facing = 1;
-            } else if (player.targetX !== null && player.targetY !== null) {
-                const tx = player.targetX - player.x, ty = player.targetY - player.y;
-                const dist = Math.hypot(tx, ty);
-                if (dist > 3) {
-                    player.x += (tx / dist) * player.speed;
-                    player.y += (ty / dist) * player.speed;
-                    if (tx < -1) player.facing = -1;
-                    if (tx > 1) player.facing = 1;
-                } else { player.targetX = null; player.targetY = null; }
-            }
-
-            player.el.style.left = player.x + 'px';
-            player.el.style.top = player.y + 'px';
-            player.el.querySelector('.pet-emoji').style.transform = player.facing < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-
-            npcs.forEach((n) => {
-                n.x += n.vx; n.y += n.vy;
-                if (n.x <= 16 || n.x >= maxX) n.vx *= -1;
-                if (n.y <= 48 || n.y >= maxY) n.vy *= -1;
-                n.el.style.left = n.x + 'px';
-                n.el.style.top = n.y + 'px';
-                n.el.querySelector('.pet-emoji').style.transform = n.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-                if (n.cooldown > 0) n.cooldown--;
-                else if (Math.hypot(n.x - player.x, n.y - player.y) < 80) {
-                    showBubble(n, npcPhrases[Math.floor(Math.random() * npcPhrases.length)]);
-                    n.cooldown = 360;
-                }
-            });
-            requestAnimationFrame(gameLoop);
-        }
-        gameLoop();
 
         // ================= นับถอยหลังสู่เที่ยงคืน 1 ม.ค. 2027 =================
         const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
-        const countdownPill = document.getElementById('countdown-pill');
         let fwTimer = null;
 
         function updateCountdown() {
             const diff = targetDate - new Date().getTime();
             if (diff <= 0) {
-                countdownPill.textContent = '🎉 สวัสดีปีใหม่ 2570 (HAPPY NEW YEAR 2027) 🎉';
+                document.getElementById('timer-area').innerHTML = '<div class="celebrate-text">HAPPY NEW YEAR 2027 🎉</div>';
                 if (!fwTimer) {
                     launchFirework(true);
-                    showBubble(player, 'สวัสดีปีใหม่ 2570!!', 6000);
-                    npcs.forEach((n) => showBubble(n, 'สวัสดีปีใหม่ 2570!!', 6000));
                     fwTimer = setInterval(() => launchFirework(true), 1100);
                 }
                 return;
             }
-            const h = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-            const m = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-            const s = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
-            countdownPill.textContent = `เหลือเวลาอีก ${h} : ${m} : ${s}`;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(d).padStart(2, '0');
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(s).padStart(2, '0');
         }
         setInterval(updateCountdown, 1000);
         updateCountdown();
@@ -915,21 +615,30 @@
 
         adminBtn.addEventListener('click', () => {
             if (adminPassword !== '') {
-                adminPassword = ''; sessionStorage.removeItem('smsc_admin_pass'); updateAdminState();
+                adminPassword = '';
+                sessionStorage.removeItem('smsc_admin_pass');
+                updateAdminState();
             } else {
                 const pass = prompt('กรอกรหัสผ่านคณะกรรมการสภานักเรียน:');
                 if (pass === 'smsc2569') {
-                    adminPassword = pass; sessionStorage.setItem('smsc_admin_pass', pass); updateAdminState();
-                } else if (pass !== null) alert('รหัสผ่านไม่ถูกต้อง');
+                    adminPassword = pass;
+                    sessionStorage.setItem('smsc_admin_pass', pass);
+                    updateAdminState();
+                } else if (pass !== null) {
+                    alert('รหัสผ่านไม่ถูกต้อง');
+                }
             }
         });
         updateAdminState();
 
         function escapeHTML(str) {
-            return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            return String(str).replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
         }
 
         const wishBoard = document.getElementById('wish-board');
+
         async function loadWishes() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=wishes');
@@ -960,17 +669,29 @@
                 const delBtn = card.querySelector('.del-wish-btn');
                 delBtn.addEventListener('click', async () => {
                     if (!confirm('ต้องการลบข้อความนี้ใช่หรือไม่?')) return;
-                    delBtn.disabled = true; delBtn.textContent = 'กำลังลบ...';
+                    delBtn.disabled = true;
+                    delBtn.textContent = 'กำลังลบ...';
                     try {
                         const res = await fetch(SCRIPT_URL, {
                             method: 'POST',
-                            body: JSON.stringify({ type: 'wishes', action: 'delete', password: adminPassword, id: item.id })
+                            body: JSON.stringify({
+                                type: 'wishes',
+                                action: 'delete',
+                                password: adminPassword,
+                                id: item.id
+                            })
                         });
                         const result = await res.json();
                         if (result.status === 'success') await loadWishes();
-                        else { alert(result.message || 'ลบไม่สำเร็จ'); delBtn.disabled = false; delBtn.textContent = 'ลบ'; }
+                        else {
+                            alert(result.message || 'ลบไม่สำเร็จ');
+                            delBtn.disabled = false;
+                            delBtn.textContent = 'ลบ';
+                        }
                     } catch (err) {
-                        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ'); delBtn.disabled = false; delBtn.textContent = 'ลบ';
+                        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                        delBtn.disabled = false;
+                        delBtn.textContent = 'ลบ';
                     }
                 });
                 wishBoard.appendChild(card);
@@ -989,21 +710,32 @@
                 message: msgInput.value.trim(),
                 time: now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
             };
-            sendBtn.disabled = true; sendBtn.textContent = 'กำลังส่งข้อความ...';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'กำลังส่งข้อความ...';
             try {
                 const res = await fetch(SCRIPT_URL, {
                     method: 'POST',
-                    body: JSON.stringify({ type: 'wishes', action: 'add', item: entry })
+                    body: JSON.stringify({
+                        type: 'wishes',
+                        action: 'add',
+                        item: entry
+                    })
                 });
                 const result = await res.json();
                 if (result.status === 'success') {
-                    nameInput.value = ''; msgInput.value = '';
+                    nameInput.value = '';
+                    msgInput.value = '';
                     launchFirework(true);
-                    showBubble(player, entry.message, 5000);
                     await loadWishes();
-                } else alert(result.message || 'ส่งข้อความไม่สำเร็จ');
-            } catch (err) { alert('เกิดข้อผิดพลาดในการเชื่อมต่อ'); }
-            finally { sendBtn.disabled = false; sendBtn.textContent = 'ส่งข้อความขึ้นบอร์ด'; }
+                } else {
+                    alert(result.message || 'ส่งข้อความไม่สำเร็จ');
+                }
+            } catch (err) {
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'ส่งข้อความขึ้นบอร์ด';
+            }
         });
 
         loadWishes();
