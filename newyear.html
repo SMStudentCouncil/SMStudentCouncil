@@ -123,15 +123,18 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
         }
 
+        /* จัดตราโรงเรียนให้อยู่ตรงกลางเป๊ะ */
         .logo {
-            width: 70px;
+            display: block;
+            margin: 0 auto 12px;
+            width: 76px;
             height: auto;
-            margin-bottom: 12px;
             filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
         }
 
         .badge {
-            display: inline-block;
+            display: block;
+            text-align: center;
             font-size: 0.82rem;
             font-weight: 600;
             color: #fde047;
@@ -200,22 +203,6 @@
             cursor: not-allowed;
         }
 
-        .btn-soft {
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            padding: 8px 16px;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .btn-soft:hover {
-            background: rgba(255, 255, 255, 0.24);
-        }
-
         .celebrate-text {
             font-size: 2.2rem;
             font-weight: 800;
@@ -225,7 +212,7 @@
             padding: 16px 0;
         }
 
-        /* ================= ส่วนมินิเกม: ลานสัตว์น้อยเคาท์ดาวน์ ================= */
+        /* ================= ส่วนมินิเกม: ลานสัตว์น้อยเคาท์ดาวน์ (ควบคุมเองได้ + แชทได้) ================= */
         .pet-card {
             padding: 24px;
             text-align: center;
@@ -240,20 +227,49 @@
 
         .pet-card .desc {
             font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.82);
             margin-bottom: 14px;
+        }
+
+        /* แถบตั้งชื่อและเลือกตัวละคร */
+        .player-setup {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 12px;
+            border-radius: 12px;
+        }
+
+        .player-setup input,
+        .player-setup select {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.75);
+            color: #ffffff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .player-setup input {
+            width: 170px;
         }
 
         .pet-arena {
             position: relative;
             width: 100%;
-            height: 270px;
+            height: 290px;
             border-radius: 16px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(16, 185, 129, 0.22) 72%, rgba(21, 128, 61, 0.42) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(16, 185, 129, 0.22) 72%, rgba(21, 128, 61, 0.45) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.22);
             overflow: hidden;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             user-select: none;
+            cursor: crosshair;
         }
 
         .pet {
@@ -261,13 +277,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            cursor: pointer;
-            transition: transform 0.15s ease;
             will-change: left, top;
+            transition: left 0.08s linear, top 0.08s linear;
         }
 
-        .pet:active {
-            transform: scale(1.2);
+        .pet.is-player {
+            z-index: 8;
         }
 
         .pet-emoji {
@@ -279,17 +294,23 @@
 
         @keyframes petBounce {
             from { transform: translateY(0); }
-            to { transform: translateY(-5px); }
+            to { transform: translateY(-4px); }
         }
 
         .pet-name {
-            font-size: 0.7rem;
-            background: rgba(15, 23, 42, 0.65);
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.72);
             color: #fef08a;
-            padding: 1px 6px;
+            padding: 1px 7px;
             border-radius: 999px;
             margin-top: 2px;
             white-space: nowrap;
+        }
+
+        .pet.is-player .pet-name {
+            background: #facc15;
+            color: #1e1b4b;
         }
 
         .pet-bubble {
@@ -299,14 +320,17 @@
             transform: translateX(-50%);
             background: #ffffff;
             color: #0f172a;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 5px 10px;
             border-radius: 12px;
             white-space: nowrap;
+            max-width: 190px;
+            overflow: hidden;
+            text-overflow: ellipsis;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
             pointer-events: none;
-            z-index: 10;
+            z-index: 12;
         }
 
         .pet-bubble::after {
@@ -319,11 +343,26 @@
             border-top-color: #ffffff;
         }
 
-        .pet-controls {
+        /* แถบพิมพ์แชทในเกม */
+        .game-chat-form {
             display: flex;
+            gap: 8px;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        }
+
+        .game-chat-form input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 0.96rem;
+            outline: none;
+        }
+
+        .game-chat-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
         }
 
         /* ================= ส่วนกิจกรรมฝากคำอวยพร ================= */
@@ -445,7 +484,7 @@
             .countdown-grid { gap: 8px; }
             .time-num { font-size: 1.75rem; }
             .wish-board { grid-template-columns: 1fr; }
-            .pet-arena { height: 240px; }
+            .pet-arena { height: 250px; }
         }
     </style>
 </head>
@@ -492,17 +531,32 @@
             <button type="button" class="btn-gold" id="fire-btn">กดจุดพลุฉลองปีใหม่ 🎆</button>
         </section>
 
-        <!-- ส่วนที่ 2: มินิเกม ลานสัตว์น้อยเคาท์ดาวน์ -->
+        <!-- ส่วนที่ 2: มินิเกม ลานสัตว์น้อยเคาท์ดาวน์ (ควบคุมเอง + ตั้งชื่อ + พิมพ์คุย) -->
         <section class="card pet-card">
             <h2>🐾 ลานสัตว์น้อยเคาท์ดาวน์ 2570</h2>
-            <p class="desc">ลองกดจิ้มที่ตัวสัตว์ดูสิ! น้องๆ จะเดินคุยเล่นกันเอง และทักทายคุณด้วยข้อความน่ารักๆ</p>
+            <p class="desc">ตั้งชื่อและเลือกตัวละคร แล้วใช้ <b>ปุ่มลูกศร / WASD</b> หรือ <b>คลิก/แตะบนพื้นสนาม</b> เพื่อเดินคุยกับเพื่อนๆ ได้เลย!</p>
+
+            <div class="player-setup">
+                <select id="player-emoji-select" aria-label="เลือกตัวละคร">
+                    <option value="🐱">🐱 แมว</option>
+                    <option value="🐶">🐶 หมา</option>
+                    <option value="🐰">🐰 กระต่าย</option>
+                    <option value="🐻">🐻 หมี</option>
+                    <option value="🐼">🐼 แพนด้า</option>
+                    <option value="🦊">🦊 จิ้งจอก</option>
+                    <option value="🐧">🐧 เพนกวิน</option>
+                    <option value="🐥">🐥 ลูกเจี๊ยบ</option>
+                </select>
+                <input type="text" id="player-name-input" maxlength="16" placeholder="ตั้งชื่อตัวเอง..." value="นักเรียน ส.ม.พ.">
+                <button type="button" class="btn-gold" id="apply-player-btn" style="padding: 7px 16px; font-size: 0.88rem;">อัปเดตตัวละคร</button>
+            </div>
 
             <div class="pet-arena" id="pet-arena"></div>
 
-            <div class="pet-controls">
-                <button type="button" class="btn-soft" id="spawn-pet-btn">+ เรียกสัตว์เพิ่ม</button>
-                <button type="button" class="btn-soft" id="chat-all-btn">💬 ให้ทุกตัวทักทายพร้อมกัน</button>
-            </div>
+            <form class="game-chat-form" id="game-chat-form">
+                <input type="text" id="game-chat-input" maxlength="45" placeholder="พิมพ์ข้อความคุยบนหัวตัวละคร...">
+                <button type="submit" class="btn-gold" style="padding: 9px 18px; font-size: 0.92rem;">พูด 💬</button>
+            </form>
         </section>
 
         <!-- ส่วนที่ 3: กิจกรรมฝากคำอวยพร / เป้าหมายปี 2570 -->
@@ -546,8 +600,6 @@
             if (!ctxAudio) return;
 
             const now = ctxAudio.currentTime;
-
-            // เสียงพลุพุ่งขึ้น ("ฟิ้ว")
             const whooshOsc = ctxAudio.createOscillator();
             const whooshGain = ctxAudio.createGain();
             whooshOsc.type = 'sine';
@@ -560,7 +612,6 @@
             whooshOsc.start(now);
             whooshOsc.stop(now + 0.18);
 
-            // เสียงพลุระเบิด ("ปัง!") ด้วย Noise burst
             const bufferSize = ctxAudio.sampleRate * 0.45;
             const noiseBuffer = ctxAudio.createBuffer(1, bufferSize, ctxAudio.sampleRate);
             const output = noiseBuffer.getChannelData(0);
@@ -570,7 +621,6 @@
 
             const noise = ctxAudio.createBufferSource();
             noise.buffer = noiseBuffer;
-
             const filter = ctxAudio.createBiquadFilter();
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(950, now + 0.14);
@@ -599,12 +649,11 @@
             }
         });
 
-        // ปลดล็อกเสียงอัตโนมัติทันทีที่มีการแตะหน้าจอครั้งแรก
         window.addEventListener('pointerdown', () => {
             if (soundEnabled) getAudioCtx();
         }, { once: true });
 
-        // สร้างดาวพื้นหลัง
+        // ดาวพื้นหลัง
         const starsEl = document.getElementById('stars');
         for (let i = 0; i < 65; i++) {
             const s = document.createElement('div');
@@ -632,7 +681,6 @@
 
         function launchFirework(withSound = true) {
             if (withSound) playFireworkSound();
-
             const x = Math.random() * (canvas.width * 0.72) + canvas.width * 0.14;
             const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.08;
             const colors = ['#fde047', '#f59e0b', '#60a5fa', '#f472b6', '#ffffff', '#34d399'];
@@ -679,137 +727,190 @@
             setTimeout(() => launchFirework(true), 220);
         });
 
-        // ================= มินิเกม: ลานสัตว์น้อยเคาท์ดาวน์ =================
+        // ================= มินิเกม: ลานสัตว์น้อย (ควบคุมเอง + ตั้งชื่อ + พิมพ์คุย) =================
         const petArena = document.getElementById('pet-arena');
-        const petTypes = [
-            { emoji: '🐱', name: 'เหมียว' },
-            { emoji: '🐶', name: 'โฮ่ง' },
-            { emoji: '🐰', name: 'ปุ๊กปิ๊ก' },
-            { emoji: '🐻', name: 'หมีอ้วน' },
-            { emoji: '🐼', name: 'แพนด้า' },
+        const playerEmojiSelect = document.getElementById('player-emoji-select');
+        const playerNameInput = document.getElementById('player-name-input');
+        const applyPlayerBtn = document.getElementById('apply-player-btn');
+        const gameChatForm = document.getElementById('game-chat-form');
+        const gameChatInput = document.getElementById('game-chat-input');
+
+        const npcList = [
+            { emoji: '🐰', name: 'น้องปุ๊กปิ๊ก' },
+            { emoji: '🐻', name: 'พี่หมี' },
             { emoji: '🦊', name: 'จิ้งจอก' },
-            { emoji: '🐧', name: 'เพนกวิน' },
-            { emoji: '🐥', name: 'เจี๊ยบ' }
+            { emoji: '🐧', name: 'เพนกวิน' }
         ];
-        const petPhrases = [
+        const npcPhrases = [
             'สวัสดีปีใหม่ 2570!',
             'ปีหน้าเกรด 4 รัวๆ นะ',
             'รอดูพลุพร้อมกัน~',
             'กินอะไรดีคืนนี้?',
             'ขอให้มีความสุขมากๆ',
-            'เย้! จะปีใหม่แล้ว',
-            'กอดๆ ส่งท้ายปีเก่า',
-            'ส.ม.พ. สู้ๆ!'
+            'เย้! จะปีใหม่แล้ว'
         ];
 
-        const pets = [];
-
-        function showPetBubble(pet, text) {
-            if (pet.bubbleEl) pet.bubbleEl.remove();
+        function showBubble(entity, text, duration = 3800) {
+            if (entity.bubbleEl) entity.bubbleEl.remove();
             const b = document.createElement('div');
             b.className = 'pet-bubble';
             b.textContent = text;
-            pet.el.appendChild(b);
-            pet.bubbleEl = b;
-            clearTimeout(pet.bubbleTimer);
-            pet.bubbleTimer = setTimeout(() => {
-                if (pet.bubbleEl) {
-                    pet.bubbleEl.remove();
-                    pet.bubbleEl = null;
+            entity.el.appendChild(b);
+            entity.bubbleEl = b;
+            clearTimeout(entity.bubbleTimer);
+            entity.bubbleTimer = setTimeout(() => {
+                if (entity.bubbleEl) {
+                    entity.bubbleEl.remove();
+                    entity.bubbleEl = null;
                 }
-            }, 3000);
+            }, duration);
         }
 
-        function spawnPet() {
-            if (pets.length >= 12) return;
-            const info = petTypes[Math.floor(Math.random() * petTypes.length)];
+        // สร้างตัวละครของผู้เล่น
+        const playerEl = document.createElement('div');
+        playerEl.className = 'pet is-player';
+        playerEl.innerHTML = `<span class="pet-emoji">🐱</span><span class="pet-name">นักเรียน ส.ม.พ.</span>`;
+        petArena.appendChild(playerEl);
+
+        const player = {
+            el: playerEl,
+            x: 160,
+            y: 130,
+            targetX: null,
+            targetY: null,
+            speed: 3.4,
+            facing: 1,
+            bubbleEl: null,
+            bubbleTimer: null
+        };
+        playerEl.style.left = player.x + 'px';
+        playerEl.style.top = player.y + 'px';
+        showBubble(player, 'เดินมาเล่นกันได้เลย!', 4000);
+
+        applyPlayerBtn.addEventListener('click', () => {
+            const newName = playerNameInput.value.trim() || 'นักเรียน ส.ม.พ.';
+            const newEmoji = playerEmojiSelect.value;
+            player.el.querySelector('.pet-emoji').textContent = newEmoji;
+            player.el.querySelector('.pet-name').textContent = newName;
+            showBubble(player, 'สวัสดี! ฉันชื่อ ' + newName);
+        });
+
+        // แตะ/คลิกบนพื้นสนามเพื่อเดิน
+        petArena.addEventListener('pointerdown', (e) => {
+            const rect = petArena.getBoundingClientRect();
+            const maxX = Math.max(20, petArena.clientWidth - 54);
+            const maxY = Math.max(30, petArena.clientHeight - 62);
+            player.targetX = Math.min(maxX, Math.max(4, e.clientX - rect.left - 24));
+            player.targetY = Math.min(maxY, Math.max(34, e.clientY - rect.top - 24));
+        });
+
+        // ควบคุมด้วยคีย์บอร์ด (ลูกศร / WASD)
+        const keys = {};
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement.tagName.toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            keys[e.key.toLowerCase()] = true;
+            if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        // พิมพ์ข้อความแชทขึ้นบนหัวตัวละคร
+        gameChatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = gameChatInput.value.trim();
+            if (!text) return;
+            showBubble(player, text, 5000);
+            gameChatInput.value = '';
+        });
+
+        // สร้างเพื่อน NPC เดินคุยเล่นเป็นเพื่อน
+        const npcs = npcList.map((info) => {
             const el = document.createElement('div');
             el.className = 'pet';
             el.innerHTML = `<span class="pet-emoji">${info.emoji}</span><span class="pet-name">${info.name}</span>`;
-
-            const maxX = Math.max(40, petArena.clientWidth - 60);
-            const maxY = Math.max(40, petArena.clientHeight - 70);
-            const pet = {
+            petArena.appendChild(el);
+            const npc = {
                 el,
-                x: Math.random() * maxX,
-                y: Math.random() * maxY + 25,
-                vx: (Math.random() * 0.9 + 0.35) * (Math.random() < 0.5 ? 1 : -1),
-                vy: (Math.random() * 0.5 + 0.15) * (Math.random() < 0.5 ? 1 : -1),
+                x: Math.random() * Math.max(80, petArena.clientWidth - 80) + 20,
+                y: Math.random() * 140 + 60,
+                vx: (Math.random() * 0.8 + 0.3) * (Math.random() < 0.5 ? 1 : -1),
+                vy: (Math.random() * 0.4 + 0.1) * (Math.random() < 0.5 ? 1 : -1),
                 bubbleEl: null,
                 bubbleTimer: null,
-                chatCooldown: 0
+                chatCooldown: Math.floor(Math.random() * 200)
             };
-
-            el.style.left = pet.x + 'px';
-            el.style.top = pet.y + 'px';
-
+            el.style.left = npc.x + 'px';
+            el.style.top = npc.y + 'px';
             el.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const msg = petPhrases[Math.floor(Math.random() * petPhrases.length)];
-                showPetBubble(pet, msg);
-                launchFirework(true);
+                showBubble(npc, npcPhrases[Math.floor(Math.random() * npcPhrases.length)]);
             });
-
-            petArena.appendChild(el);
-            pets.push(pet);
-        }
-
-        // เริ่มต้นเรียกสัตว์ออกมาเดินเล่น 6 ตัว
-        for (let i = 0; i < 6; i++) spawnPet();
-
-        document.getElementById('spawn-pet-btn').addEventListener('click', spawnPet);
-        document.getElementById('chat-all-btn').addEventListener('click', () => {
-            pets.forEach((p, idx) => {
-                setTimeout(() => {
-                    showPetBubble(p, petPhrases[Math.floor(Math.random() * petPhrases.length)]);
-                }, idx * 140);
-            });
+            return npc;
         });
 
-        function updatePets() {
-            const w = Math.max(80, petArena.clientWidth - 52);
-            const h = Math.max(80, petArena.clientHeight - 62);
+        function gameLoop() {
+            const maxX = Math.max(40, petArena.clientWidth - 54);
+            const maxY = Math.max(40, petArena.clientHeight - 62);
 
-            for (let i = 0; i < pets.length; i++) {
-                const p = pets[i];
-                p.x += p.vx;
-                p.y += p.vy;
+            let dx = 0;
+            let dy = 0;
+            if (keys['arrowleft'] || keys['a']) dx -= 1;
+            if (keys['arrowright'] || keys['d']) dx += 1;
+            if (keys['arrowup'] || keys['w']) dy -= 1;
+            if (keys['arrowdown'] || keys['s']) dy += 1;
 
-                if (p.x <= 4 || p.x >= w) p.vx *= -1;
-                if (p.y <= 34 || p.y >= h) p.vy *= -1;
-
-                if (Math.random() < 0.004) {
-                    p.vx *= -1;
-                }
-                if (p.chatCooldown > 0) p.chatCooldown--;
-
-                p.el.style.left = p.x + 'px';
-                p.el.style.top = p.y + 'px';
-                p.el.querySelector('.pet-emoji').style.transform = p.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-            }
-
-            // เช็กเมื่อสัตว์เดินมาเจอกันให้คุยเล่นกัน
-            for (let i = 0; i < pets.length; i++) {
-                for (let j = i + 1; j < pets.length; j++) {
-                    const a = pets[i];
-                    const b = pets[j];
-                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
-                    if (dist < 62 && a.chatCooldown === 0 && b.chatCooldown === 0) {
-                        const m1 = petPhrases[Math.floor(Math.random() * petPhrases.length)];
-                        const m2 = petPhrases[Math.floor(Math.random() * petPhrases.length)];
-                        showPetBubble(a, m1);
-                        setTimeout(() => showPetBubble(b, m2), 500);
-                        a.chatCooldown = 360;
-                        b.chatCooldown = 360;
-                    }
+            if (dx !== 0 || dy !== 0) {
+                player.targetX = null;
+                player.targetY = null;
+                player.x = Math.min(maxX, Math.max(4, player.x + dx * player.speed));
+                player.y = Math.min(maxY, Math.max(34, player.y + dy * player.speed));
+                if (dx < 0) player.facing = -1;
+                if (dx > 0) player.facing = 1;
+            } else if (player.targetX !== null && player.targetY !== null) {
+                const tx = player.targetX - player.x;
+                const ty = player.targetY - player.y;
+                const dist = Math.hypot(tx, ty);
+                if (dist > 3) {
+                    player.x += (tx / dist) * player.speed;
+                    player.y += (ty / dist) * player.speed;
+                    if (tx < -1) player.facing = -1;
+                    if (tx > 1) player.facing = 1;
+                } else {
+                    player.targetX = null;
+                    player.targetY = null;
                 }
             }
 
-            requestAnimationFrame(updatePets);
+            player.el.style.left = player.x + 'px';
+            player.el.style.top = player.y + 'px';
+            player.el.querySelector('.pet-emoji').style.transform = player.facing < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+
+            npcs.forEach((n) => {
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x <= 4 || n.x >= maxX) n.vx *= -1;
+                if (n.y <= 34 || n.y >= maxY) n.vy *= -1;
+                n.el.style.left = n.x + 'px';
+                n.el.style.top = n.y + 'px';
+                n.el.querySelector('.pet-emoji').style.transform = n.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+
+                if (n.chatCooldown > 0) {
+                    n.chatCooldown--;
+                } else if (Math.hypot(n.x - player.x, n.y - player.y) < 75) {
+                    showBubble(n, npcPhrases[Math.floor(Math.random() * npcPhrases.length)]);
+                    n.chatCooldown = 360;
+                }
+            });
+
+            requestAnimationFrame(gameLoop);
         }
-        updatePets();
+        gameLoop();
 
-        // ================= นับถอยหลังสู่เที่ยงคืน 1 ม.ค. 2570 + จุดพลุอัตโนมัติพร้อมเสียง =================
+        // ================= นับถอยหลังสู่เที่ยงคืน 1 ม.ค. 2570 =================
         const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
         let fireworkInterval = null;
 
@@ -823,7 +924,8 @@
                 document.getElementById('timer-area').innerHTML = '<div class="celebrate-text">HAPPY NEW YEAR 2027</div>';
                 if (!fireworkInterval) {
                     launchFirework(true);
-                    pets.forEach((p) => showPetBubble(p, 'สวัสดีปีใหม่ 2570!!'));
+                    showBubble(player, 'สวัสดีปีใหม่ 2570!!', 6000);
+                    npcs.forEach((n) => showBubble(n, 'สวัสดีปีใหม่ 2570!!', 6000));
                     fireworkInterval = setInterval(() => launchFirework(true), 1100);
                 }
                 return;
@@ -981,6 +1083,7 @@
                     nameInput.value = '';
                     msgInput.value = '';
                     launchFirework(true);
+                    showBubble(player, entry.message, 5000);
                     await loadWishes();
                 } else {
                     alert(result.message || 'ส่งข้อความไม่สำเร็จ กรุณาลองใหม่');
