@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>สร้างการ์ดจดหมายปีใหม่ 2027 - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
+    <title>สร้างการ์ดจดหมายปีใหม่ 2027 (Photobooth) - สภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</title>
     <link rel="icon" type="image/png" href="images/LogoSchool/logoschool.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <!-- โหลดไลบรารีสำหรับแคปเจอร์การ์ดเป็นไฟล์รูปภาพ PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
             --bg-cream: #f6f3ed;
@@ -16,7 +18,8 @@
             --muted: #6f6c64;
             --border: #dfd9cc;
             --accent: #141FA0;
-            --stamp-red: #9b2c2c;
+            --frame-bg: #fffdf9;
+            --frame-text: #1f1f1c;
         }
 
         * {
@@ -30,12 +33,12 @@
             min-height: 100vh;
             background-color: var(--bg-cream);
             color: var(--ink);
-            padding: 28px 16px 60px;
+            padding: 24px 16px 60px;
         }
 
         .top-nav {
-            max-width: 1040px;
-            margin: 0 auto 28px;
+            max-width: 960px;
+            margin: 0 auto 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -45,7 +48,7 @@
         .back-link {
             text-decoration: none;
             color: var(--ink);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             border: 1px solid var(--border);
             background: var(--paper);
@@ -58,65 +61,158 @@
             font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: 0.08em;
-            color: var(--ink);
         }
 
         .hero {
             text-align: center;
-            max-width: 600px;
-            margin: 0 auto 36px;
+            max-width: 580px;
+            margin: 0 auto 28px;
         }
 
         .hero h1 {
             font-family: 'Cormorant Garamond', 'Sarabun', serif;
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--ink);
+            margin-bottom: 6px;
         }
 
         .hero p {
             color: var(--muted);
-            font-size: 1rem;
-            line-height: 1.6;
+            font-size: 0.98rem;
         }
 
-        .layout {
-            max-width: 1040px;
+        /* ================= ขั้นตอนที่ 1: หน้าฟอร์มกรอกข้อมูล & ตกแต่ง ================= */
+        .view {
+            max-width: 680px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 36px;
-            align-items: start;
         }
 
-        /* ================= ฝั่งฟอร์มกรอกข้อความ ================= */
-        .editor-panel {
+        .view.hidden {
+            display: none;
+        }
+
+        .editor-card {
             background: var(--paper);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(31, 31, 28, 0.05);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 32px rgba(31, 31, 28, 0.06);
         }
 
-        .editor-panel h2 {
-            font-size: 1.12rem;
+        .section-title {
+            font-size: 0.95rem;
             font-weight: 700;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
+            margin: 18px 0 8px;
+            color: var(--ink);
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* ปุ่มเลือกเลย์เอาต์ สีกรอบ ฟิลเตอร์ สติกเกอร์ */
+        .option-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .opt-btn {
+            border: 1px solid var(--border);
+            background: #faf8f4;
+            color: var(--ink);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .opt-btn.active {
+            background: var(--ink);
+            color: #ffffff;
+            border-color: var(--ink);
+        }
+
+        .color-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .color-dot.active {
+            transform: scale(1.18);
+            border: 3px solid var(--accent);
+        }
+
+        .upload-box {
+            display: block;
+            text-align: center;
+            padding: 14px;
+            border: 1.5px dashed #b9b2a3;
+            border-radius: 10px;
+            background: #faf8f4;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .upload-box:hover {
+            background: #f0ece2;
+        }
+
+        .mini-preview-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .mini-thumb {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .mini-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-del {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(220, 38, 38, 0.92);
+            color: #fff;
+            font-size: 0.72rem;
+            cursor: pointer;
+            line-height: 1;
         }
 
         .field {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .field label {
             display: block;
             font-size: 0.88rem;
             font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .field input[type="text"],
@@ -131,89 +227,47 @@
             outline: none;
         }
 
-        .field input[type="text"]:focus,
-        .field textarea:focus {
-            border-color: var(--ink);
-        }
-
         .field textarea {
-            height: 110px;
+            height: 95px;
             resize: vertical;
-            line-height: 1.6;
         }
 
-        .file-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 14px;
-            border: 1px dashed #b9b2a3;
-            border-radius: 8px;
-            background: #faf8f4;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
+        .btn-primary {
             width: 100%;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-
-        .file-btn:hover {
-            background: #f0ece2;
-        }
-
-        .btn-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .btn-dark {
-            flex: 1;
             border: none;
             background: var(--ink);
             color: #ffffff;
-            padding: 11px 16px;
+            padding: 13px 20px;
             border-radius: 999px;
-            font-size: 0.94rem;
-            font-weight: 600;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
+            margin-top: 8px;
             transition: opacity 0.2s;
         }
 
-        .btn-dark:hover {
+        .btn-primary:hover {
             opacity: 0.88;
         }
 
-        .btn-outline {
-            border: 1px solid var(--ink);
-            background: transparent;
-            color: var(--ink);
-            padding: 11px 16px;
-            border-radius: 999px;
-            font-size: 0.94rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* ================= ฝั่งการ์ด 3D พลิกได้ ================= */
-        .stage {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        /* ================= ขั้นตอนที่ 2: หน้าแสดงการ์ดสวยๆ + ดาวน์โหลด ================= */
+        .result-view {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .flip-hint {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             color: var(--muted);
             margin-bottom: 14px;
-            letter-spacing: 0.02em;
         }
 
         .scene {
             width: 100%;
             max-width: 520px;
-            aspect-ratio: 3 / 2;
+            aspect-ratio: 3 / 2.2;
+            margin: 0 auto 22px;
             perspective: 1400px;
             cursor: pointer;
         }
@@ -235,86 +289,118 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            background: var(--paper);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            box-shadow: 0 18px 40px rgba(31, 31, 28, 0.14);
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgba(31, 31, 28, 0.16);
             overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.08);
         }
 
-        /* ด้านหน้า: รูปภาพ */
+        /* ด้านหน้า: ตู้ถ่ายรูป Photobooth */
         .card-front {
+            background-color: var(--frame-bg);
+            color: var(--frame-text);
             padding: 14px;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
-        .photo-frame {
+        .photo-grid {
             flex: 1;
+            display: grid;
+            gap: 8px;
             width: 100%;
-            background: #ebe6db;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .photo-grid.layout-1 { grid-template-columns: 1fr; }
+        .photo-grid.layout-2 { grid-template-columns: 1fr 1fr; }
+        .photo-grid.layout-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .photo-grid.layout-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+        .photo-slot {
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.08);
             border-radius: 4px;
             overflow: hidden;
             position: relative;
         }
 
-        .photo-frame img {
+        .photo-slot img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .front-caption {
+        .filter-normal img { filter: none; }
+        .filter-vintage img { filter: sepia(0.32) contrast(1.05) saturate(0.9); }
+        .filter-bw img { filter: grayscale(1) contrast(1.1); }
+
+        .front-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding-top: 9px;
-            font-size: 0.74rem;
-            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .sticker-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .sticker-item {
+            position: absolute;
+            font-size: 1.9rem;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
         }
 
         /* ด้านหลัง: จดหมาย + ตราประทับ */
         .card-back {
             transform: rotateY(180deg);
+            background: var(--paper);
+            color: var(--ink);
             padding: 22px 24px;
             display: grid;
             grid-template-columns: 1.35fr 1fr;
             gap: 18px;
-            background:
-                radial-gradient(circle at top right, rgba(20, 31, 160, 0.04), transparent 55%),
-                var(--paper);
+            text-align: left;
         }
 
         .letter-left {
             display: flex;
             flex-direction: column;
             border-right: 1px solid var(--border);
-            padding-right: 18px;
+            padding-right: 16px;
         }
 
         .post-date {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.08em;
             color: var(--muted);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             text-transform: uppercase;
         }
 
         .letter-to {
             font-family: 'Cormorant Garamond', 'Sarabun', serif;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .letter-body {
             font-size: 0.92rem;
             line-height: 1.65;
-            color: #2f2e2a;
             white-space: pre-line;
             word-break: break-word;
             overflow-y: auto;
@@ -331,30 +417,28 @@
 
         .stamp-wrap {
             display: flex;
-            align-items: flex-start;
             gap: 8px;
         }
 
         .postmark {
-            width: 58px;
-            height: 58px;
+            width: 54px;
+            height: 54px;
             border: 1.5px dashed rgba(31, 31, 28, 0.45);
             border-radius: 50%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             font-weight: 700;
             color: rgba(31, 31, 28, 0.68);
-            letter-spacing: 0.04em;
             transform: rotate(-10deg);
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .stamp {
-            width: 48px;
-            height: 58px;
+            width: 44px;
+            height: 54px;
             border: 1.5px solid var(--border);
             background: #f1ede4;
             padding: 4px;
@@ -365,16 +449,14 @@
         }
 
         .stamp img {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             object-fit: contain;
         }
 
         .stamp span {
-            font-size: 0.5rem;
+            font-size: 0.48rem;
             font-weight: 700;
-            color: var(--ink);
-            letter-spacing: 0.04em;
         }
 
         .address-lines {
@@ -385,41 +467,51 @@
 
         .addr-line {
             border-bottom: 1px solid #d7d0c2;
-            padding: 5px 0 3px;
-            font-size: 0.82rem;
-            color: var(--ink);
+            padding: 4px 0 2px;
+            font-size: 0.8rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .addr-label {
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             color: var(--muted);
-            letter-spacing: 0.06em;
             text-transform: uppercase;
             margin-top: 2px;
         }
 
-        .post-footer {
-            margin-top: 10px;
-            font-size: 0.65rem;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-            text-transform: uppercase;
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 860px) {
-            .layout {
-                grid-template-columns: 1fr;
-            }
-            .card-back {
-                padding: 16px;
-                gap: 12px;
-            }
-            .letter-left {
-                padding-right: 12px;
-            }
+        .btn-action {
+            border: 1px solid var(--ink);
+            background: var(--paper);
+            color: var(--ink);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-action.solid {
+            background: var(--ink);
+            color: #ffffff;
+        }
+
+        .btn-action:hover {
+            opacity: 0.88;
+        }
+
+        @media (max-width: 600px) {
+            .scene { aspect-ratio: 4 / 3.2; }
+            .card-back { padding: 14px; gap: 10px; }
         }
     </style>
 </head>
@@ -427,159 +519,317 @@
 
     <div class="top-nav">
         <a href="index.html" class="back-link">← กลับหน้าหลัก</a>
-        <div class="brand-mark">SMSC POST 2027</div>
+        <div class="brand-mark">SMSC PHOTOBOOTH</div>
     </div>
 
     <header class="hero">
-        <h1>Send a New Year Letter</h1>
-        <p>รูปภาพความทรงจำอยู่ด้านหน้า คำอวยพรปีใหม่อยู่ด้านหลัง แตะที่การ์ดเพื่อพลิกดูทั้งสองด้านได้ทันที</p>
+        <h1>New Year Postcard 2027</h1>
+        <p id="hero-desc">เลือกรูปและตกแต่งสไตล์ตู้ถ่ายรูป กรอกคำอวยพร แล้วกดสร้างการ์ดสวยๆ ได้เลย</p>
     </header>
 
-    <main class="layout">
-        <!-- ฝั่งซ้าย: แก้ไขข้อความและรูปภาพ -->
-        <section class="editor-panel">
-            <h2>ออกแบบโปสการ์ดของคุณ</h2>
-
-            <div class="field">
-                <label>1. รูปภาพหน้าการ์ด</label>
-                <label class="file-btn" for="photo-input">
-                    เลือกรูปภาพจากเครื่อง
-                </label>
-                <input type="file" id="photo-input" accept="image/*" style="display: none;">
+    <!-- ================= ขั้นตอนที่ 1: หน้ากรอกข้อมูลและตกแต่ง ================= -->
+    <section class="view" id="setup-view">
+        <div class="editor-card">
+            <div class="section-title">1. เลือกจำนวนรูป (เลย์เอาต์ตู้ถ่ายรูป)</div>
+            <div class="option-row" id="layout-options">
+                <button type="button" class="opt-btn active" data-layout="1">1 รูป</button>
+                <button type="button" class="opt-btn" data-layout="2">2 รูป</button>
+                <button type="button" class="opt-btn" data-layout="3">3 รูป</button>
+                <button type="button" class="opt-btn" data-layout="4">4 รูป (2×2)</button>
             </div>
 
+            <div class="section-title">2. อัปโหลดรูปภาพ (เลือกได้หลายรูปพร้อมกัน)</div>
+            <label class="upload-box" for="photo-input">กดเพื่อเลือกรูปจากเครื่อง (สูงสุด 4 รูป)</label>
+            <input type="file" id="photo-input" accept="image/*" multiple style="display: none;">
+            <div class="mini-preview-list" id="mini-preview-list"></div>
+
+            <div class="section-title">3. สีกรอบการ์ด</div>
+            <div class="option-row" id="color-options">
+                <button type="button" class="color-dot active" data-bg="#fffdf9" data-text="#1f1f1c" style="background: #fffdf9;" title="ครีมวินเทจ"></button>
+                <button type="button" class="color-dot" data-bg="#ffffff" data-text="#111827" style="background: #ffffff;" title="ขาวคลาสสิก"></button>
+                <button type="button" class="color-dot" data-bg="#141FA0" data-text="#ffffff" style="background: #141FA0;" title="น้ำเงินสภา"></button>
+                <button type="button" class="color-dot" data-bg="#18181b" data-text="#fafafa" style="background: #18181b;" title="ดำฟิล์ม"></button>
+                <button type="button" class="color-dot" data-bg="#fce7f3" data-text="#831843" style="background: #fce7f3;" title="ชมพูพาสเทล"></button>
+            </div>
+
+            <div class="section-title">4. ฟิลเตอร์รูป</div>
+            <div class="option-row" id="filter-options">
+                <button type="button" class="opt-btn active" data-filter="filter-normal">สีปกติ</button>
+                <button type="button" class="opt-btn" data-filter="filter-vintage">ฟิล์มวินเทจ</button>
+                <button type="button" class="opt-btn" data-filter="filter-bw">ขาวดำ</button>
+            </div>
+
+            <div class="section-title">5. แปะสติกเกอร์ตกแต่งบนกรอบ</div>
+            <div class="option-row" id="sticker-options">
+                <button type="button" class="opt-btn" data-sticker="💖">💖</button>
+                <button type="button" class="opt-btn" data-sticker="✨">✨</button>
+                <button type="button" class="opt-btn" data-sticker="🎀">🎀</button>
+                <button type="button" class="opt-btn" data-sticker="🎆">🎆</button>
+                <button type="button" class="opt-btn" data-sticker="❄️">❄️</button>
+                <button type="button" class="opt-btn" data-sticker="🕶️">🕶️</button>
+                <button type="button" class="opt-btn" id="clear-stickers-btn">ล้างสติกเกอร์</button>
+            </div>
+
+            <div class="section-title">6. ข้อความในการ์ด</div>
             <div class="field">
-                <label for="input-to">2. ถึงใคร (ผู้รับ)</label>
+                <label for="input-to">ถึงใคร (ผู้รับ)</label>
                 <input type="text" id="input-to" value="เพื่อนๆ ชาว ส.ม.พ." maxlength="30">
             </div>
-
             <div class="field">
-                <label for="input-msg">3. ข้อความอวยพรปีใหม่</label>
-                <textarea id="input-msg" maxlength="220">สวัสดีปีใหม่ 2570! ขอบคุณสำหรับทุกความทรงจำดีๆ ในปีที่ผ่านมา ขอให้ปี 2027 นี้เต็มไปด้วยรอยยิ้ม ความสุข และประสบความสำเร็จในทุกเรื่องที่ตั้งใจนะ</textarea>
+                <label for="input-msg">ข้อความอวยพรปีใหม่</label>
+                <textarea id="input-msg" maxlength="220">สวัสดีปีใหม่ 2570! ขอบคุณสำหรับทุกความทรงจำดีๆ ในปีที่ผ่านมา ขอให้ปี 2027 นี้เต็มไปด้วยรอยยิ้ม ความสุข และสมหวังในทุกเรื่องที่ตั้งใจนะ</textarea>
             </div>
-
             <div class="field">
-                <label for="input-from">4. จากใคร (ผู้ส่ง)</label>
+                <label for="input-from">จากใคร (ผู้ส่ง)</label>
                 <input type="text" id="input-from" value="สภานักเรียน" maxlength="28">
             </div>
 
-            <div class="btn-row">
-                <button type="button" class="btn-dark" id="flip-btn">พลิกการ์ดดูด้านหลัง</button>
-                <button type="button" class="btn-outline" id="reset-btn">ล้างค่า</button>
-            </div>
-        </section>
+            <button type="button" class="btn-primary" id="confirm-btn">ยืนยันข้อมูลและสร้างการ์ด →</button>
+        </div>
+    </section>
 
-        <!-- ฝั่งขวา: แสดงตัวอย่างการ์ด 3D -->
-        <section class="stage">
-            <div class="flip-hint">แตะที่การ์ดเพื่อพลิกกลับด้านไป-มา</div>
+    <!-- ================= ขั้นตอนที่ 2: หน้าแสดงการ์ดสวยๆ + ดาวน์โหลด ================= -->
+    <section class="view result-view hidden" id="result-view">
+        <div class="flip-hint">แตะที่การ์ดเพื่อพลิกดูด้านหน้า (ตู้ถ่ายรูป) และด้านหลัง (จดหมาย)</div>
 
-            <div class="scene" id="card-scene" title="แตะเพื่อพลิกการ์ด">
-                <div class="card-3d" id="card-3d">
-                    <!-- ด้านหน้า: รูปภาพ -->
-                    <div class="card-face card-front">
-                        <div class="photo-frame">
-                            <img id="preview-photo" src="images/Background/background1.png" alt="รูปภาพหน้าการ์ด">
-                        </div>
-                        <div class="front-caption">
-                            <span id="front-route">สภานักเรียน to เพื่อนๆ ชาว ส.ม.พ.</span>
-                            <span>31 DEC 2026</span>
-                        </div>
+        <div class="scene" id="card-scene">
+            <div class="card-3d" id="card-3d">
+                <!-- ด้านหน้า: Photobooth -->
+                <div class="card-face card-front" id="capture-front">
+                    <div class="photo-grid layout-1 filter-normal" id="photo-grid"></div>
+                    <div class="sticker-layer" id="sticker-layer"></div>
+                    <div class="front-footer">
+                        <span id="front-route">สภานักเรียน to เพื่อนๆ ชาว ส.ม.พ.</span>
+                        <span>31 DEC 2026</span>
                     </div>
+                </div>
 
-                    <!-- ด้านหลัง: จดหมาย -->
-                    <div class="card-face card-back">
-                        <div class="letter-left">
-                            <div class="post-date">31 December 2026</div>
-                            <div class="letter-to" id="preview-to">Dear เพื่อนๆ ชาว ส.ม.พ.,</div>
-                            <div class="letter-body" id="preview-msg">สวัสดีปีใหม่ 2570! ขอบคุณสำหรับทุกความทรงจำดีๆ ในปีที่ผ่านมา ขอให้ปี 2027 นี้เต็มไปด้วยรอยยิ้ม ความสุข และประสบความสำเร็จในทุกเรื่องที่ตั้งใจนะ</div>
+                <!-- ด้านหลัง: จดหมาย -->
+                <div class="card-face card-back" id="capture-back">
+                    <div class="letter-left">
+                        <div class="post-date">31 December 2026</div>
+                        <div class="letter-to" id="preview-to">Dear เพื่อนๆ ชาว ส.ม.พ.,</div>
+                        <div class="letter-body" id="preview-msg"></div>
+                    </div>
+                    <div class="letter-right">
+                        <div class="stamp-wrap">
+                            <div class="postmark">
+                                <span>SMSC</span>
+                                <span>31 DEC</span>
+                                <span>2026</span>
+                            </div>
+                            <div class="stamp">
+                                <img src="images/LogoSchool/logoschool.png" alt="ตราโรงเรียน">
+                                <span>2027</span>
+                            </div>
                         </div>
-
-                        <div class="letter-right">
-                            <div class="stamp-wrap">
-                                <div class="postmark">
-                                    <span>SMSC</span>
-                                    <span>31 DEC</span>
-                                    <span>2026</span>
-                                </div>
-                                <div class="stamp">
-                                    <img src="images/LogoSchool/logoschool.png" alt="ตราโรงเรียน">
-                                    <span>2027</span>
-                                </div>
-                            </div>
-
-                            <div class="address-lines">
-                                <div class="addr-line" id="preview-from">From สภานักเรียน</div>
-                                <div class="addr-label">Sender</div>
-                                <div class="addr-line" id="preview-to-line">To เพื่อนๆ ชาว ส.ม.พ.</div>
-                                <div class="addr-label">Recipient</div>
-                            </div>
-
-                            <div class="post-footer">SMSC POST • 2027</div>
+                        <div class="address-lines">
+                            <div class="addr-line" id="preview-from">From สภานักเรียน</div>
+                            <div class="addr-label">Sender</div>
+                            <div class="addr-line" id="preview-to-line">To เพื่อนๆ ชาว ส.ม.พ.</div>
+                            <div class="addr-label">Recipient</div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+
+        <div class="action-bar">
+            <button type="button" class="btn-action" id="flip-btn">พลิกการ์ด</button>
+            <button type="button" class="btn-action solid" id="dl-front-btn">ดาวน์โหลดด้านหน้า (PNG)</button>
+            <button type="button" class="btn-action solid" id="dl-back-btn">ดาวน์โหลดด้านหลัง (PNG)</button>
+            <button type="button" class="btn-action" id="edit-btn">กลับไปแก้ไข</button>
+        </div>
+    </section>
 
     <script>
+        let selectedLayout = 1;
+        let selectedFilter = 'filter-normal';
+        let selectedFrameBg = '#fffdf9';
+        let selectedFrameText = '#1f1f1c';
+        let uploadedPhotos = [];
+        let selectedStickers = [];
+
+        const setupView = document.getElementById('setup-view');
+        const resultView = document.getElementById('result-view');
+        const heroDesc = document.getElementById('hero-desc');
+        const miniList = document.getElementById('mini-preview-list');
+        const photoGrid = document.getElementById('photo-grid');
+        const stickerLayer = document.getElementById('sticker-layer');
         const card3d = document.getElementById('card-3d');
-        const flipBtn = document.getElementById('flip-btn');
-        const photoInput = document.getElementById('photo-input');
-        const previewPhoto = document.getElementById('preview-photo');
 
-        const inputTo = document.getElementById('input-to');
-        const inputMsg = document.getElementById('input-msg');
-        const inputFrom = document.getElementById('input-from');
-
-        const previewTo = document.getElementById('preview-to');
-        const previewToLine = document.getElementById('preview-to-line');
-        const previewMsg = document.getElementById('preview-msg');
-        const previewFrom = document.getElementById('preview-from');
-        const frontRoute = document.getElementById('front-route');
-
-        function toggleFlip() {
-            const flipped = card3d.classList.toggle('is-flipped');
-            flipBtn.textContent = flipped ? 'พลิกการ์ดกลับด้านหน้า' : 'พลิกการ์ดดูด้านหลัง';
-        }
-
-        document.getElementById('card-scene').addEventListener('click', toggleFlip);
-        flipBtn.addEventListener('click', toggleFlip);
-
-        function updateText() {
-            const toVal = inputTo.value.trim() || 'คุณ';
-            const fromVal = inputFrom.value.trim() || 'ไม่ระบุชื่อ';
-            const msgVal = inputMsg.value.trim() || 'สวัสดีปีใหม่ 2570!';
-
-            previewTo.textContent = `Dear ${toVal},`;
-            previewToLine.textContent = `To ${toVal}`;
-            previewFrom.textContent = `From ${fromVal}`;
-            previewMsg.textContent = msgVal;
-            frontRoute.textContent = `${fromVal} to ${toVal}`;
-        }
-
-        inputTo.addEventListener('input', updateText);
-        inputMsg.addEventListener('input', updateText);
-        inputFrom.addEventListener('input', updateText);
-
-        photoInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                previewPhoto.src = ev.target.result;
-                card3d.classList.remove('is-flipped');
-                flipBtn.textContent = 'พลิกการ์ดดูด้านหลัง';
-            };
-            reader.readAsDataURL(file);
+        // เลือกเลย์เอาต์
+        document.querySelectorAll('#layout-options .opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#layout-options .opt-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedLayout = Number(btn.dataset.layout);
+            });
         });
 
-        document.getElementById('reset-btn').addEventListener('click', () => {
-            inputTo.value = '';
-            inputMsg.value = '';
-            inputFrom.value = '';
-            previewPhoto.src = 'images/Background/background1.png';
-            updateText();
+        // เลือกสีกรอบ
+        document.querySelectorAll('#color-options .color-dot').forEach((dot) => {
+            dot.addEventListener('click', () => {
+                document.querySelectorAll('#color-options .color-dot').forEach((d) => d.classList.remove('active'));
+                dot.classList.add('active');
+                selectedFrameBg = dot.dataset.bg;
+                selectedFrameText = dot.dataset.text;
+            });
+        });
+
+        // เลือกฟิลเตอร์
+        document.querySelectorAll('#filter-options .opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#filter-options .opt-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedFilter = btn.dataset.filter;
+            });
+        });
+
+        // เลือกสติกเกอร์
+        const stickerPositions = [
+            { top: '6%', left: '3%' },
+            { top: '6%', right: '4%' },
+            { bottom: '12%', left: '4%' },
+            { bottom: '12%', right: '4%' },
+            { top: '42%', left: '2%' },
+            { top: '42%', right: '2%' }
+        ];
+
+        document.querySelectorAll('#sticker-options .opt-btn[data-sticker]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (selectedStickers.length >= 6) return;
+                selectedStickers.push(btn.dataset.sticker);
+                btn.classList.add('active');
+            });
+        });
+
+        document.getElementById('clear-stickers-btn').addEventListener('click', () => {
+            selectedStickers = [];
+            document.querySelectorAll('#sticker-options .opt-btn[data-sticker]').forEach((b) => b.classList.remove('active'));
+        });
+
+        // อัปโหลดรูป
+        function renderMiniPreviews() {
+            miniList.innerHTML = '';
+            uploadedPhotos.forEach((src, idx) => {
+                const box = document.createElement('div');
+                box.className = 'mini-thumb';
+                box.innerHTML = `<img src="${src}" alt="รูปที่ ${idx + 1}"><button type="button" class="mini-del">×</button>`;
+                box.querySelector('.mini-del').addEventListener('click', () => {
+                    uploadedPhotos.splice(idx, 1);
+                    renderMiniPreviews();
+                });
+                miniList.appendChild(box);
+            });
+        }
+
+        document.getElementById('photo-input').addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach((file) => {
+                if (uploadedPhotos.length >= 4) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    uploadedPhotos.push(ev.target.result);
+                    renderMiniPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        });
+
+        // กดยืนยันข้อมูล -> แสดงหน้าการ์ด
+        document.getElementById('confirm-btn').addEventListener('click', () => {
+            const toVal = document.getElementById('input-to').value.trim() || 'คุณ';
+            const fromVal = document.getElementById('input-from').value.trim() || 'ไม่ระบุชื่อ';
+            const msgVal = document.getElementById('input-msg').value.trim() || 'สวัสดีปีใหม่ 2570!';
+
+            document.documentElement.style.setProperty('--frame-bg', selectedFrameBg);
+            document.documentElement.style.setProperty('--frame-text', selectedFrameText);
+
+            photoGrid.className = `photo-grid layout-${selectedLayout} ${selectedFilter}`;
+            photoGrid.innerHTML = '';
+
+            const fallback = 'images/Background/background1.png';
+            for (let i = 0; i < selectedLayout; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'photo-slot';
+                const imgSrc = uploadedPhotos[i] || uploadedPhotos[0] || fallback;
+                slot.innerHTML = `<img src="${imgSrc}" alt="photo-${i + 1}">`;
+                photoGrid.appendChild(slot);
+            }
+
+            stickerLayer.innerHTML = '';
+            selectedStickers.forEach((emoji, i) => {
+                const el = document.createElement('span');
+                el.className = 'sticker-item';
+                el.textContent = emoji;
+                const pos = stickerPositions[i % stickerPositions.length];
+                Object.assign(el.style, pos);
+                stickerLayer.appendChild(el);
+            });
+
+            document.getElementById('front-route').textContent = `${fromVal} to ${toVal}`;
+            document.getElementById('preview-to').textContent = `Dear ${toVal},`;
+            document.getElementById('preview-to-line').textContent = `To ${toVal}`;
+            document.getElementById('preview-from').textContent = `From ${fromVal}`;
+            document.getElementById('preview-msg').textContent = msgVal;
+
+            card3d.classList.remove('is-flipped');
+            setupView.classList.add('hidden');
+            resultView.classList.remove('hidden');
+            heroDesc.textContent = 'การ์ดของคุณพร้อมแล้ว! แตะเพื่อพลิกดูทั้งสองด้าน หรือกดดาวน์โหลดได้เลย';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // กลับไปแก้ไข
+        document.getElementById('edit-btn').addEventListener('click', () => {
+            resultView.classList.add('hidden');
+            setupView.classList.remove('hidden');
+            heroDesc.textContent = 'เลือกรูปและตกแต่งสไตล์ตู้ถ่ายรูป กรอกคำอวยพร แล้วกดสร้างการ์ดสวยๆ ได้เลย';
+        });
+
+        // พลิกการ์ด
+        function toggleFlip() {
+            card3d.classList.toggle('is-flipped');
+        }
+        document.getElementById('card-scene').addEventListener('click', toggleFlip);
+        document.getElementById('flip-btn').addEventListener('click', toggleFlip);
+
+        // ดาวน์โหลดรูปภาพ PNG
+        async function downloadCardSide(elementId, filename) {
+            const el = document.getElementById(elementId);
+            const isBack = elementId === 'capture-back';
+
+            // ปลด transform ชั่วคราวเพื่อให้ html2canvas แคปเจอร์ได้ตรงไม่กลับด้าน
+            const oldTransform = el.style.transform;
+            el.style.transform = 'none';
+            if (isBack) {
+                el.style.backfaceVisibility = 'visible';
+                card3d.classList.remove('is-flipped');
+            }
+
+            try {
+                const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } finally {
+                el.style.transform = oldTransform;
+                if (isBack) {
+                    el.style.backfaceVisibility = 'hidden';
+                    card3d.classList.add('is-flipped');
+                }
+            }
+        }
+
+        document.getElementById('dl-front-btn').addEventListener('click', () => {
+            downloadCardSide('capture-front', 'smsc-postcard-front-2027.png');
+        });
+
+        document.getElementById('dl-back-btn').addEventListener('click', () => {
+            downloadCardSide('capture-back', 'smsc-postcard-letter-2027.png');
         });
     </script>
 </body>
