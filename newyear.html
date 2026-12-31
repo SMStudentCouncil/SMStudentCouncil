@@ -61,27 +61,41 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 20px;
-            background: rgba(5, 8, 31, 0.45);
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(5, 8, 31, 0.55);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
         .top-btn {
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.92);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
             background: rgba(255, 255, 255, 0.12);
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .top-btn:hover {
             background: rgba(255, 255, 255, 0.25);
+        }
+
+        .top-btn.sound-on {
+            background: rgba(16, 185, 129, 0.35);
+            border-color: #34d399;
         }
 
         .top-btn.admin-active {
@@ -186,6 +200,22 @@
             cursor: not-allowed;
         }
 
+        .btn-soft {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-soft:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
         .celebrate-text {
             font-size: 2.2rem;
             font-weight: 800;
@@ -193,6 +223,107 @@
             text-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
             grid-column: 1 / -1;
             padding: 16px 0;
+        }
+
+        /* ================= ส่วนมินิเกม: ลานสัตว์น้อยเคาท์ดาวน์ ================= */
+        .pet-card {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .pet-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fde047;
+            margin-bottom: 4px;
+        }
+
+        .pet-card .desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 14px;
+        }
+
+        .pet-arena {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(16, 185, 129, 0.22) 72%, rgba(21, 128, 61, 0.42) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            margin-bottom: 14px;
+            user-select: none;
+        }
+
+        .pet {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            will-change: left, top;
+        }
+
+        .pet:active {
+            transform: scale(1.2);
+        }
+
+        .pet-emoji {
+            font-size: 2.3rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+            animation: petBounce 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes petBounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        .pet-name {
+            font-size: 0.7rem;
+            background: rgba(15, 23, 42, 0.65);
+            color: #fef08a;
+            padding: 1px 6px;
+            border-radius: 999px;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .pet-bubble {
+            position: absolute;
+            bottom: 105%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .pet-bubble::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #ffffff;
+        }
+
+        .pet-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         /* ================= ส่วนกิจกรรมฝากคำอวยพร ================= */
@@ -314,6 +445,7 @@
             .countdown-grid { gap: 8px; }
             .time-num { font-size: 1.75rem; }
             .wish-board { grid-template-columns: 1fr; }
+            .pet-arena { height: 240px; }
         }
     </style>
 </head>
@@ -324,7 +456,10 @@
 
     <div class="top-bar">
         <a href="index.html" class="top-btn">← กลับหน้าหลัก</a>
-        <button type="button" class="top-btn" id="admin-toggle-btn">โหมดแอดมินสภา</button>
+        <div class="top-actions">
+            <button type="button" class="top-btn sound-on" id="sound-toggle-btn">🔊 เสียงพลุ: เปิด</button>
+            <button type="button" class="top-btn" id="admin-toggle-btn">โหมดแอดมินสภา</button>
+        </div>
     </div>
 
     <main class="wrapper">
@@ -333,7 +468,7 @@
             <img src="images/LogoSchool/logoschool.png" alt="โลโก้สภานักเรียน" class="logo">
             <div class="badge">STREEMANDAPITAK STUDENT COUNCIL</div>
             <h1 id="main-heading">นับถอยหลังสู่ปีใหม่ 2570</h1>
-            <p class="subtitle" id="sub-heading">ร่วมส่งท้ายปีเก่า ต้อนรับปีใหม่ พร้อมชมพลุฉลองเที่ยงคืนไปด้วยกัน</p>
+            <p class="subtitle" id="sub-heading">ร่วมส่งท้ายปีเก่า ต้อนรับปีใหม่ พร้อมชมพลุและฟังเสียงฉลองเที่ยงคืนไปด้วยกัน</p>
 
             <div id="timer-area" class="countdown-grid">
                 <div class="time-box">
@@ -354,10 +489,23 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-gold" id="fire-btn">กดจุดพลุฉลองปีใหม่</button>
+            <button type="button" class="btn-gold" id="fire-btn">กดจุดพลุฉลองปีใหม่ 🎆</button>
         </section>
 
-        <!-- ส่วนที่ 2: กิจกรรมฝากคำอวยพร / เป้าหมายปี 2570 -->
+        <!-- ส่วนที่ 2: มินิเกม ลานสัตว์น้อยเคาท์ดาวน์ -->
+        <section class="card pet-card">
+            <h2>🐾 ลานสัตว์น้อยเคาท์ดาวน์ 2570</h2>
+            <p class="desc">ลองกดจิ้มที่ตัวสัตว์ดูสิ! น้องๆ จะเดินคุยเล่นกันเอง และทักทายคุณด้วยข้อความน่ารักๆ</p>
+
+            <div class="pet-arena" id="pet-arena"></div>
+
+            <div class="pet-controls">
+                <button type="button" class="btn-soft" id="spawn-pet-btn">+ เรียกสัตว์เพิ่ม</button>
+                <button type="button" class="btn-soft" id="chat-all-btn">💬 ให้ทุกตัวทักทายพร้อมกัน</button>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: กิจกรรมฝากคำอวยพร / เป้าหมายปี 2570 -->
         <section class="card wish-section-card">
             <h2>บอร์ดฝากคำอวยพร & เป้าหมายปี 2570</h2>
             <p class="desc">มาร่วมเขียนข้อความอวยพรเพื่อนๆ ความในใจส่งท้ายปี หรือเป้าหมายที่อยากทำให้สำเร็จในปี 2570 กันครับ</p>
@@ -377,6 +525,85 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ-RBZwOSp4lcJXKYJs7B9a3aqQLNI9a8CZtA2jIaEA3XK3I9AshFcXJx-R90BfsA36Q/exec';
 
+        // ================= ระบบเสียงพลุ (Web Audio API) =================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playFireworkSound() {
+            if (!soundEnabled) return;
+            const ctxAudio = getAudioCtx();
+            if (!ctxAudio) return;
+
+            const now = ctxAudio.currentTime;
+
+            // เสียงพลุพุ่งขึ้น ("ฟิ้ว")
+            const whooshOsc = ctxAudio.createOscillator();
+            const whooshGain = ctxAudio.createGain();
+            whooshOsc.type = 'sine';
+            whooshOsc.frequency.setValueAtTime(220, now);
+            whooshOsc.frequency.exponentialRampToValueAtTime(720, now + 0.16);
+            whooshGain.gain.setValueAtTime(0.05, now);
+            whooshGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            whooshOsc.connect(whooshGain);
+            whooshGain.connect(ctxAudio.destination);
+            whooshOsc.start(now);
+            whooshOsc.stop(now + 0.18);
+
+            // เสียงพลุระเบิด ("ปัง!") ด้วย Noise burst
+            const bufferSize = ctxAudio.sampleRate * 0.45;
+            const noiseBuffer = ctxAudio.createBuffer(1, bufferSize, ctxAudio.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctxAudio.sampleRate * 0.11));
+            }
+
+            const noise = ctxAudio.createBufferSource();
+            noise.buffer = noiseBuffer;
+
+            const filter = ctxAudio.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(950, now + 0.14);
+            filter.frequency.exponentialRampToValueAtTime(160, now + 0.55);
+
+            const boomGain = ctxAudio.createGain();
+            boomGain.gain.setValueAtTime(0.32, now + 0.14);
+            boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+            noise.connect(filter);
+            filter.connect(boomGain);
+            boomGain.connect(ctxAudio.destination);
+            noise.start(now + 0.14);
+        }
+
+        const soundBtn = document.getElementById('sound-toggle-btn');
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                getAudioCtx();
+                soundBtn.textContent = '🔊 เสียงพลุ: เปิด';
+                soundBtn.classList.add('sound-on');
+            } else {
+                soundBtn.textContent = '🔇 เสียงพลุ: ปิด';
+                soundBtn.classList.remove('sound-on');
+            }
+        });
+
+        // ปลดล็อกเสียงอัตโนมัติทันทีที่มีการแตะหน้าจอครั้งแรก
+        window.addEventListener('pointerdown', () => {
+            if (soundEnabled) getAudioCtx();
+        }, { once: true });
+
         // สร้างดาวพื้นหลัง
         const starsEl = document.getElementById('stars');
         for (let i = 0; i < 65; i++) {
@@ -391,7 +618,7 @@
             starsEl.appendChild(s);
         }
 
-        // ระบบพลุ Canvas
+        // ================= ระบบพลุ Canvas =================
         const canvas = document.getElementById('fireworks-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -403,7 +630,9 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        function launchFirework() {
+        function launchFirework(withSound = true) {
+            if (withSound) playFireworkSound();
+
             const x = Math.random() * (canvas.width * 0.72) + canvas.width * 0.14;
             const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.08;
             const colors = ['#fde047', '#f59e0b', '#60a5fa', '#f472b6', '#ffffff', '#34d399'];
@@ -446,11 +675,141 @@
         animateFireworks();
 
         document.getElementById('fire-btn').addEventListener('click', () => {
-            launchFirework();
-            setTimeout(launchFirework, 180);
+            launchFirework(true);
+            setTimeout(() => launchFirework(true), 220);
         });
 
-        // นับถอยหลังสู่เที่ยงคืน 1 ม.ค. 2570 + จุดพลุอัตโนมัติ
+        // ================= มินิเกม: ลานสัตว์น้อยเคาท์ดาวน์ =================
+        const petArena = document.getElementById('pet-arena');
+        const petTypes = [
+            { emoji: '🐱', name: 'เหมียว' },
+            { emoji: '🐶', name: 'โฮ่ง' },
+            { emoji: '🐰', name: 'ปุ๊กปิ๊ก' },
+            { emoji: '🐻', name: 'หมีอ้วน' },
+            { emoji: '🐼', name: 'แพนด้า' },
+            { emoji: '🦊', name: 'จิ้งจอก' },
+            { emoji: '🐧', name: 'เพนกวิน' },
+            { emoji: '🐥', name: 'เจี๊ยบ' }
+        ];
+        const petPhrases = [
+            'สวัสดีปีใหม่ 2570!',
+            'ปีหน้าเกรด 4 รัวๆ นะ',
+            'รอดูพลุพร้อมกัน~',
+            'กินอะไรดีคืนนี้?',
+            'ขอให้มีความสุขมากๆ',
+            'เย้! จะปีใหม่แล้ว',
+            'กอดๆ ส่งท้ายปีเก่า',
+            'ส.ม.พ. สู้ๆ!'
+        ];
+
+        const pets = [];
+
+        function showPetBubble(pet, text) {
+            if (pet.bubbleEl) pet.bubbleEl.remove();
+            const b = document.createElement('div');
+            b.className = 'pet-bubble';
+            b.textContent = text;
+            pet.el.appendChild(b);
+            pet.bubbleEl = b;
+            clearTimeout(pet.bubbleTimer);
+            pet.bubbleTimer = setTimeout(() => {
+                if (pet.bubbleEl) {
+                    pet.bubbleEl.remove();
+                    pet.bubbleEl = null;
+                }
+            }, 3000);
+        }
+
+        function spawnPet() {
+            if (pets.length >= 12) return;
+            const info = petTypes[Math.floor(Math.random() * petTypes.length)];
+            const el = document.createElement('div');
+            el.className = 'pet';
+            el.innerHTML = `<span class="pet-emoji">${info.emoji}</span><span class="pet-name">${info.name}</span>`;
+
+            const maxX = Math.max(40, petArena.clientWidth - 60);
+            const maxY = Math.max(40, petArena.clientHeight - 70);
+            const pet = {
+                el,
+                x: Math.random() * maxX,
+                y: Math.random() * maxY + 25,
+                vx: (Math.random() * 0.9 + 0.35) * (Math.random() < 0.5 ? 1 : -1),
+                vy: (Math.random() * 0.5 + 0.15) * (Math.random() < 0.5 ? 1 : -1),
+                bubbleEl: null,
+                bubbleTimer: null,
+                chatCooldown: 0
+            };
+
+            el.style.left = pet.x + 'px';
+            el.style.top = pet.y + 'px';
+
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const msg = petPhrases[Math.floor(Math.random() * petPhrases.length)];
+                showPetBubble(pet, msg);
+                launchFirework(true);
+            });
+
+            petArena.appendChild(el);
+            pets.push(pet);
+        }
+
+        // เริ่มต้นเรียกสัตว์ออกมาเดินเล่น 6 ตัว
+        for (let i = 0; i < 6; i++) spawnPet();
+
+        document.getElementById('spawn-pet-btn').addEventListener('click', spawnPet);
+        document.getElementById('chat-all-btn').addEventListener('click', () => {
+            pets.forEach((p, idx) => {
+                setTimeout(() => {
+                    showPetBubble(p, petPhrases[Math.floor(Math.random() * petPhrases.length)]);
+                }, idx * 140);
+            });
+        });
+
+        function updatePets() {
+            const w = Math.max(80, petArena.clientWidth - 52);
+            const h = Math.max(80, petArena.clientHeight - 62);
+
+            for (let i = 0; i < pets.length; i++) {
+                const p = pets[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x <= 4 || p.x >= w) p.vx *= -1;
+                if (p.y <= 34 || p.y >= h) p.vy *= -1;
+
+                if (Math.random() < 0.004) {
+                    p.vx *= -1;
+                }
+                if (p.chatCooldown > 0) p.chatCooldown--;
+
+                p.el.style.left = p.x + 'px';
+                p.el.style.top = p.y + 'px';
+                p.el.querySelector('.pet-emoji').style.transform = p.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+            }
+
+            // เช็กเมื่อสัตว์เดินมาเจอกันให้คุยเล่นกัน
+            for (let i = 0; i < pets.length; i++) {
+                for (let j = i + 1; j < pets.length; j++) {
+                    const a = pets[i];
+                    const b = pets[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 62 && a.chatCooldown === 0 && b.chatCooldown === 0) {
+                        const m1 = petPhrases[Math.floor(Math.random() * petPhrases.length)];
+                        const m2 = petPhrases[Math.floor(Math.random() * petPhrases.length)];
+                        showPetBubble(a, m1);
+                        setTimeout(() => showPetBubble(b, m2), 500);
+                        a.chatCooldown = 360;
+                        b.chatCooldown = 360;
+                    }
+                }
+            }
+
+            requestAnimationFrame(updatePets);
+        }
+        updatePets();
+
+        // ================= นับถอยหลังสู่เที่ยงคืน 1 ม.ค. 2570 + จุดพลุอัตโนมัติพร้อมเสียง =================
         const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
         let fireworkInterval = null;
 
@@ -463,8 +822,9 @@
                 document.getElementById('sub-heading').textContent = 'ขอให้ปีใหม่นี้เต็มไปด้วยรอยยิ้ม ความสุข และความสำเร็จของชาว ส.ม.พ. ทุกคน';
                 document.getElementById('timer-area').innerHTML = '<div class="celebrate-text">HAPPY NEW YEAR 2027</div>';
                 if (!fireworkInterval) {
-                    launchFirework();
-                    fireworkInterval = setInterval(launchFirework, 900);
+                    launchFirework(true);
+                    pets.forEach((p) => showPetBubble(p, 'สวัสดีปีใหม่ 2570!!'));
+                    fireworkInterval = setInterval(() => launchFirework(true), 1100);
                 }
                 return;
             }
@@ -482,7 +842,7 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // โหมดแอดมินสำหรับสภาลบข้อความหยาบคาย
+        // ================= โหมดแอดมินสำหรับสภาลบข้อความหยาบคาย =================
         let adminPassword = sessionStorage.getItem('smsc_admin_pass') || '';
         const adminBtn = document.getElementById('admin-toggle-btn');
 
@@ -516,7 +876,6 @@
         });
         updateAdminState();
 
-        // ป้องกัน XSS เมื่อแสดงข้อความที่นักเรียนพิมพ์เข้ามา
         function escapeHTML(str) {
             return String(str).replace(/[&<>"']/g, (m) => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -589,7 +948,6 @@
             });
         }
 
-        // ส่งข้อความคำอวยพรใหม่
         document.getElementById('wish-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const sendBtn = document.getElementById('send-wish-btn');
@@ -622,7 +980,7 @@
                 if (result.status === 'success') {
                     nameInput.value = '';
                     msgInput.value = '';
-                    launchFirework();
+                    launchFirework(true);
                     await loadWishes();
                 } else {
                     alert(result.message || 'ส่งข้อความไม่สำเร็จ กรุณาลองใหม่');

@@ -36,6 +36,42 @@
             transform: translateY(1px);
         }
 
+        /* ปุ่มกิจกรรมเคาท์ดาวน์ปีใหม่ 2570 */
+        .nav-ny-btn {
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            color: #1e1b4b !important;
+            font-weight: 700 !important;
+            padding: 6px 14px !important;
+            border-radius: 999px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-ny-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.45);
+        }
+
+        .ny-cover-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            color: #1e1b4b;
+            font-size: 1rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ny-cover-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.5);
+        }
+
         /* ================= ส่วนกิจกรรมล่าสุด ================= */
         .activities-section {
             background-color: var(--bg-page);
@@ -582,6 +618,7 @@
         <ul class="nav-links">
             <li><a href="index.html" class="active">หน้าหลัก</a></li>
             <li><a href="complain.html">เสียงจากนักเรียน</a></li>
+            <li><a href="newyear.html" class="nav-ny-btn">เคาท์ดาวน์ 2570</a></li>
             <li class="dropdown">
                 <a href="javascript:void(0)" style="cursor: default;">เกี่ยวกับเรา <span class="caret">▾</span></a>
                 <ul class="dropdown-menu">
@@ -606,6 +643,7 @@
             <div class="text-group">
                 <h1 class="title">STREEMANDAPITAK<br>STUDENT COUNCIL</h1>
                 <p class="description">คณะกรรมการสภานักเรียนโรงเรียนสตรีมารดาพิทักษ์</p>
+                <a href="newyear.html" class="ny-cover-cta">ร่วมกิจกรรมเคาท์ดาวน์ปีใหม่ 2570 →</a>
             </div>
         </div>
     </header>
@@ -742,7 +780,16 @@
         async function loadActivities() {
             try {
                 const res = await fetch(SCRIPT_URL + '?type=activities');
-                activities = await res.json();
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    activities = [...data].sort((a, b) => {
+                        const timeA = parseInt(String(a.id).replace(/\D/g, ''), 10) || 0;
+                        const timeB = parseInt(String(b.id).replace(/\D/g, ''), 10) || 0;
+                        return timeB - timeA;
+                    });
+                } else {
+                    activities = [];
+                }
                 renderActivities();
             } catch (err) {
                 activityGrid.innerHTML = '<div class="loading-state">ไม่สามารถโหลดข้อมูลกิจกรรมได้ กรุณารีเฟรชหน้าเว็บอีกครั้ง</div>';
@@ -1080,3 +1127,4 @@
 
 </body>
 </html>
+```[cite: 5]
